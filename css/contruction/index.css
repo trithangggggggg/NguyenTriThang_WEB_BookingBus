@@ -1,0 +1,464 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+
+
+
+/* Phần tiêu đề của bài */
+.top-bar {
+    background-color: #1295DB;
+    color: white;
+    font-size: 14px;
+    padding: 6px 0;
+}
+
+.top-bar .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contact-info span {
+    margin-left: 10px;
+}
+
+.main-header {
+    background-color: white;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.main-header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.logo img {
+    height: 60px;
+    object-fit: contain;
+    padding-right: 175px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+   
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #008cdb;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 35px;
+}
+
+.nav-menu a.active {
+    background-color: #008cdb;
+    color: white;
+    padding: 8px 5px;
+    border-radius: 8px;
+}
+
+.search-box .search-btn {
+    background-color: orange;
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+/* thân bài */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F0F8FF;
+    color: #333333;
+    margin: 0;
+    padding: 0;
+}
+.heroSection {
+    background-color: #D6FAFF;
+    padding: 40px 50px 40px 175px;
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heroContent {
+    /* max-width: 1400px; */
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 100px;
+}
+
+/* .heroText {
+    flex: 1;
+} */
+
+.heroText .font  {
+    font-size: 75px;
+    line-height: 1.1;
+    color: #333333;
+}
+
+.followUsText {
+    font-size: 20px;
+    color: #000000;
+    margin-bottom: 15px;
+}
+
+.socialLinks {
+    display: flex;
+    gap: 20px;
+}
+
+.socialLinks img {
+    width: 48px;
+    height: 48px;
+}
+
+.heroImageWrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.heroImageWrapper img {
+    height: auto;
+    width: 900px;
+}
+
+/* System Info Section */
+    .statsContainer .safetyCard{
+        background-color: #0094DE;
+        color: #FFFFFF;
+    }
+    .statsContainer .supportCard{
+        background-color: #00B3DB;
+        color: #FFFFFF;
+    }
+    .statsContainer .varietyCard{
+        background-color: white;
+    }
+        .systemInfoSection {
+            padding: 80px 20px;
+            text-align: left;
+        }
+
+        .systemInfoContent {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sectionTitle {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1F2A44;
+        }
+
+        .sectionDescription {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666666;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+
+        .statsContainer {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .statCard {
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+        }
+
+        .safetyCard {
+            background-color: #E6F0FA;
+        }
+
+        .supportCard {
+            background-color: #E6FAF0;
+        }
+
+        .varietyCard {
+            background-color: #FFF5E6;
+        }
+
+        .statTitle {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1F2A44;
+        }
+
+        .statDescription {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #2b2b2c;
+            margin-bottom: 20px;
+        }
+
+        .statLink {
+            font-size: 14px;
+            font-weight: 700;
+            color: #FF6200;
+            text-decoration: none;
+        }
+
+        .statLink:hover {
+            text-decoration: underline;
+        }
+/* giới thiệu về các chức năng */
+        .reasonsSection {
+            background: #fff;
+            padding: 40px 170px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+      
+          .sectionTitle {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+          }
+      
+          .highlight {
+            color: #f7941e;
+          }
+      
+          .reasonsContent {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+          }
+      
+          .text-block {
+            width: 34%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+          }
+      
+          .text-item h3 {
+            color: #f7941e;
+            font-size: 20px;
+            margin-bottom: 12px;
+          }
+      
+          .text-item p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.5;
+          }
+      
+          .text-block.right .text-item h3 {
+            color: #ff7a00;
+          }
+      
+          .center-img {
+            width: 280px;
+            height: 345px;
+            background: url('https://s3-alpha-sig.figma.com/img/fbb5/46e6/d246960afda6640bef5e86ebac2a73e0?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=mqoAKWWG7nklB-R1Xqy5gVnh9~wAuFZ5-FOlf6bMmFFSdj-etUZWefih1BOhk8zOJV1gb47XIMhX7othMjkAS-DzW20TXDhTAJjLgUqqVsvkZwDctIEuU1pVE855E5bQXcdHAel0kMBoIn2nS6m9uH60mhvBkE1-e96pzsOz2a8wV47a~dj1C1Lrs7TZCsfSFdR0YBNRB8IraU~J7JwRMiLqW8naaa-os9if60Il2lCJqTJ3Lu3-jtl8JmLnz~2O7BoLKBB~u9~Snvl-HQCtWQObUYp57dpCGmpmJMsrxtkGW8EBO-blOpO4Hn-OnCAcJacNPAy1IfgAeDNkScWLkA__') center/contain no-repeat;
+          }
+
+/* Customer Section */
+.customerSection {
+    padding: 40px 170px;
+    background-color: #FFFFFF;
+}
+
+.customerContent p{
+    max-width: 1200px;
+    text-align: left;
+}
+
+
+/* Contact Section */
+.contactSection {
+    padding: 0 5%;  /* Để căn chỉnh linh hoạt với các màn hình khác nhau */
+}
+
+.contactContent {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.contactForm {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.formGroup {
+    margin-bottom: 20px;
+    text-align: left;  /* Đảm bảo các input được căn lề trái */
+}
+
+.formLabel {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333333;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.formInput,
+.formTextarea {
+    width: 100%;  /* Đặt lại chiều rộng để chiếm toàn bộ không gian có sẵn */
+    max-width: 1000px;  /* Giới hạn chiều rộng tối đa cho các input */
+    padding: 12px;
+    border: 1px solid #CCCCCC;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #333333;
+    margin: 0 auto;  /* Căn giữa các input */
+    display: block;
+}
+
+.formTextarea {
+    height: 120px;
+    resize: none;
+}
+
+.submitButton {
+    background-color: #007BFF;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 40px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto 0;  /* Căn giữa và có khoảng cách trên */
+}
+
+.submitButton:hover {
+    background-color: #0056B3;
+}
+
+
+
+.footer {
+    background-color: #f5f5f5;
+    padding: 40px 20px;
+  }
+  
+  .footer-container {
+    max-width: 1100px; /* Giống phần card phía trên */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  
+  .footer-row-1,
+  .footer-row-2,
+  .footer-row-3 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  
+  .footer-row-1 .col-span-2 {
+    grid-column: span 2;
+  }
+  
+  .footer-column h4 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+  
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-column ul li {
+    margin-bottom: 6px;
+  }
+  
+  .footer-column a {
+    text-decoration: none;
+    color: #333;
+  }
+  
+  .footer-divider {
+    height: 1px;
+    background-color: #ccc;
+    margin: 20px 0;
+  }
+  
+  
+  .footer-row-1 .footer-column.col-span-2 {
+    grid-column: span 2;
+  }
+  
+  .footer-column.certificates img {
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+  @media screen and (max-width: 768px) {
+    
+    
+    .contactSection {
+        padding: 0 20px;
+    }
+
+    .contactContent {
+        max-width: 100%;  
+    }
+
+    .contactForm {
+        max-width: 100%;  
+    }
+
+    .formInput,
+    .formTextarea {
+        width: 100%;  
+        padding: 10px;  
+    }
+
+    .submitButton {
+        padding: 10px 30px;  
+        font-size: 14px;  
+    }
+}
+
+ 
