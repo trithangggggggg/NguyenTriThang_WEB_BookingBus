@@ -1,11 +1,478 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Đặt vé xe khách </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../../css/bookTicket/index.css">
 </head>
+
 <body>
+    <header>
+        <div class="header-wrapper">
+            <div class="top-bar">
+                <div class="container">
+                    <span><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn Quốc</span>
+                    <div class="contact-info">
+                        <span><i class="fa-solid fa-square-envelope"></i> info.vivutoday@gmail.com</span>
+                        <span>|</span>
+                        <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-header">
+                <div class="container">
+                    <div class="logo">
+                        <img src="../bookTicket/img/anhvivu.png" alt="Vivu Today Logo">
+                    </div>
+                    <nav class="nav-menu">
+                        <a href="#" class="active">TRANG CHỦ</a>
+                        <a href="#">GIỚI THIỆU</a>
+                        <a href="#">THÔNG TIN NHÀ XE</a>
+                        <a href="#">BẾN XE</a>
+                        <a href="#">TUYẾN ĐƯỜNG</a>
+                        <a href="#">KIỂM TRA VÉ</a>
+                        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div>
+            <div class="info">
+                <span class="goTo"><span>Hà Nội </span><span class="to">Đến</span><span> Hải Dương</span></span>
+            </div>
+            <div class="searchScroll">
+                <form action="">
+                    <div class="search-container">
+                        <div class="search-box">
+                            <label>Điểm khởi hành</label>
+                            <input type="text" placeholder="Chọn Điểm Khởi Hành">
+                        </div>
+                        <div class="search-box">
+                            <label>Điểm đến</label>
+                            <input type="text" placeholder="Chọn Điểm Đến">
+                        </div>
+                        <div class="search-box">
+                            <label>Ngày khởi hành</label>
+                            <div class="date-input">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                <span>21-04-2025</span>
+                            </div>
+                        </div>
+                        <button class="search-btn-main">
+                            <i class="fa-solid fa-magnifying-glass"></i> TÌM CHUYẾN XE
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sắp xếp theo tuyến đường -->
+        <div class="softOfRoute">
+            <span>Sắp xếp theo tuyến đường</span>
+            <div class="timeAndPrice">
+                <button>Giờ đi <i class="fa-solid fa-caret-down"></i></button>
+                <button>Mức giá <i class="fa-solid fa-caret-down"></i></button>
+            </div>
+        </div>
+
+        <!-- Order Container -->
+        <div class="orderContainer">
+            <!-- Sidebar: Thanh lọc -->
+            <div class="sidebar">
+                <h3>Tiêu chí phổ biến</h3>
+                <label><input type="checkbox"> Chuyến giảm giá (370)</label><br>
+                <label><input type="checkbox"> Xe VIP Limousine (433)</label><br>
+
+                <h3>Giờ đi</h3>
+                <input type="range" min="0" max="2359" value="0">
+                <div class="time-range">
+                    <span>00:00</span>
+                    <span>23:59</span>
+                </div>
+
+                <h3>Giá vé</h3>
+                <input type="range" min="0" max="2000000" value="0">
+                <div class="price-range">
+                    <span>0</span>
+                    <span>2.000.000</span>
+                </div>
+
+                <h3>Nhà xe</h3>
+                <label><input type="checkbox"> Anh Huy (Hải Dương)</label><br>
+                <label><input type="checkbox"> Hoàng Anh</label><br>
+                <label><input type="checkbox"> Anh Huy Travel</label><br>
+                <label><input type="checkbox"> Bằng Phấn</label><br>
+                <label><input type="checkbox"> Cát Bà Express</label><br>
+                <label><input type="checkbox"> Cát Bà Go Easy Limousine</label><br>
+            </div>
+
+            <!-- Content: Danh sách chuyến xe -->
+            <div class="content">
+                <!-- Trip Card 1 -->
+                <div class="trip-card">
+                    <div class="contact">
+                        <div class="trip-image">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image">
+                        </div>
+                        <div class="content-info">
+                            <div class="trip-header">
+                                <span class="bus-name"><b>Vip Phương Huy Luxury</b></span>
+                                <span class="rating">★ 4.8</span> •
+                                <span class="reviews">21 Đánh giá</span>
+                            </div>
+                            <p class="bus-type">Limousine 9 chỗ</p>
+                            <div class="time-go-to">
+                                <div class="time-info">
+                                    <span class="time">21:00</span>
+                                    <span class="location">Hà Nội Office - Cổ Linh</span>
+                                </div>
+                                <div class="duration">
+                                    <span>1h30'</span>
+                                    <img src="../bookTicket/img/muiten.png" alt="Arrow" width="43px" height="16px">
+                                </div>
+                                <div class="time-info">
+                                    <span class="time">22:30</span>
+                                    <span class="location">Hải Dương</span>
+                                </div>
+                            </div>
+                            <div class="trip-details">
+                                <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
+                                <a href="javascript:void(0)" class="details-link" onclick="hienChiTiet(this)">Thông tin
+                                    chi tiết</a>
+                            </div>
+                        </div>
+                        <div class="trip-action">
+                            <span class="price">Từ 220.000 đ</span>
+                            <span class="seats">10 Còn trống</span>
+                            <button class="select-btn">Chọn xe</button>
+                        </div>
+                    </div>
+
+                    <!-- Phần chi tiết -->
+                    <div class="chi-tiet" style="display: none; margin-top: 10px;">
+                        <div class="tab">
+                            <button onclick="showTab(this, 'hinhAnh')">Hình ảnh</button>
+                            <button onclick="showTab(this, 'phiHuy')">Phí hủy</button>
+                        </div>
+                        <div class="tab-content hinhAnh">
+                            <img src="../bookTicket/img/47c945d74c6e2d6e16b3fe85eb9a90b839155e82.png" alt="Bus Image" width="200px">
+                        </div>
+                        <div class="tab-content phiHuy" style="display: none;">
+                            <table border="1" style="width: 100%; text-align: center;">
+                                <tr>
+                                    <th>Hủy từ</th>
+                                    <th>Đến trước</th>
+                                    <th>Phí hủy</th>
+                                </tr>
+                                <tr>
+                                    <td>Sau khi đặt</td>
+                                    <td>06:45 25/11/2024</td>
+                                    <td>0%</td>
+                                </tr>
+                                <tr>
+                                    <td>06:45 25/11/2024</td>
+                                    <td>Giờ khởi hành</td>
+                                    <td>100%</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trip Card 2 -->
+                <div class="trip-card">
+                    <div class="contact">
+                        <div class="trip-image">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px"
+                                height="100px">
+                        </div>
+                        <div class="content-info">
+                            <div class="trip-header">
+                                <span class="bus-name"><b>Vip Phương Huy Luxury</b></span>
+                                <span class="rating">★ 4.8</span> •
+                                <span class="reviews">21 Đánh giá</span>
+                            </div>
+                            <p class="bus-type">Limousine 9 chỗ</p>
+                            <div class="time-go-to">
+                                <div class="time-info">
+                                    <span class="time">21:00</span>
+                                    <span class="location">Hà Nội Office - Cổ Linh</span>
+                                </div>
+                                <div class="duration">
+                                    <span>1h30'</span>
+                                    <img src="../bookTicket/img/muiten.png" alt="Arrow" width="43px" height="16px">
+                                </div>
+                                <div class="time-info">
+                                    <span class="time">22:30</span>
+                                    <span class="location">Hải Dương</span>
+                                </div>
+                            </div>
+                            <div class="trip-details">
+                                <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
+                                <a href="#" class="details-link">Thông tin chi tiết</a>
+                            </div>
+                        </div>
+                        <div class="trip-action">
+                            <span class="price">Từ 220.000 đ</span>
+                            <span class="seats">10 Còn trống</span>
+                            <button class="select-btn">Chọn xe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trip Card 3 -->
+                <div class="trip-card">
+                    <div class="contact">
+                        <div class="trip-image">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px"
+                                height="100px">
+                        </div>
+                        <div class="content-info">
+                            <div class="trip-header">
+                                <span class="bus-name"><b>Vip Phương Huy Luxury</b></span>
+                                <span class="rating">★ 4.8</span> •
+                                <span class="reviews">21 Đánh giá</span>
+                            </div>
+                            <p class="bus-type">Limousine 9 chỗ</p>
+                            <div class="time-go-to">
+                                <div class="time-info">
+                                    <span class="time">21:00</span>
+                                    <span class="location">Hà Nội Office - Cổ Linh</span>
+                                </div>
+                                <div class="duration">
+                                    <span>1h30'</span>
+                                    <img src="../bookTicket/img/muiten.png" alt="Arrow" width="43px" height="16px">
+                                </div>
+                                <div class="time-info">
+                                    <span class="time">22:30</span>
+                                    <span class="location">Hải Dương</span>
+                                </div>
+                            </div>
+                            <div class="trip-details">
+                                <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
+                                <a href="#" class="details-link">Thông tin chi tiết</a>
+                            </div>
+                        </div>
+                        <div class="trip-action">
+                            <span class="price">Từ 220.000 đ</span>
+                            <span class="seats">10 Còn trống</span>
+                            <button class="select-btn">Chọn xe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trip Card 4 -->
+                <div class="trip-card">
+                    <div class="contact">
+                        <div class="trip-image">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px"
+                                height="100px">
+                        </div>
+                        <div class="content-info">
+                            <div class="trip-header">
+                                <span class="bus-name"><b>Vip Phương Huy Luxury</b></span>
+                                <span class="rating">★ 4.8 </span> •
+                                <span class="reviews"> 21 Đánh giá</span>
+                            </div>
+                            <p class="bus-type">Limousine 9 chỗ</p>
+                            <div class="time-go-to">
+                                <div class="time-info">
+                                    <span class="time">21:01</span>
+                                    <span class="location">Hà Nội Office - Cổ Linh</span>
+                                </div>
+                                <div class="duration">
+                                    <span>1h30'</span>
+                                    <img src="../bookTicket/img/muiten.png" alt="Arrow" width="43px" height="16px">
+                                </div>
+                                <div class="time-info">
+                                    <span class="time">22:31</span>
+                                    <span class="location">Hải Dương</span>
+                                </div>
+                            </div>
+                            <div class="trip-details">
+                                <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
+                                <a href="#" class="details-link">Thông tin chi tiết</a>
+                            </div>
+                        </div>
+                        <div class="trip-action">
+                            <span class="price">Từ 220.000 đ</span>
+                            <span class="seats">10 Còn trống</span>
+                            <button class="select-btn">Chọn xe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-img">
+            <img src="../bookTicket/img/anhduoi.png" alt="">
+        </div>
+    </main>
+    <div class="footer">
+        <div class="footer-container">
+
+            <div class="footer-row-1">
+                <div class="footer-column col-span-2">
+                    <h4>Tin tức</h4>
+                    <ul>
+                        <li><a href="#">Xe Limousine – Đẳng cấp hạng thương gia thời đại mới</a></li>
+                        <li><a href="#">Tổng quan các bến xe Vũng Tàu – Giới thiệu thông tin lịch trình nhà xe</a></li>
+                        <li><a href="#">Top 31 nhà xe limousine, xe giường nằm đi Đà Lạt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Tuyến đường</h4>
+                    <ul>
+                        <li><a href="#">Xe đi Buôn Mê Thuột từ Sài Gòn</a></li>
+                        <li><a href="#">Xe đi Vũng Tàu từ Sài Gòn</a></li>
+                        <li><a href="#">Xe đi Nha Trang từ Sài Gòn</a></li>
+                        <li><a href="#">Xe đi Đà Lạt từ Sài Gòn</a></li>
+                        <li><a href="#">Xe đi Sapa từ Hà Nội</a></li>
+                        <li><a href="#">Xe đi Hải Phòng từ Hà Nội</a></li>
+                        <li><a href="#">Xe đi Vinh từ Hà Nội</a></li>
+
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Xe Limousine</h4>
+                    <ul>
+                        <li><a href="#">Xe Limousine đi Đà Lạt từ Sài Gòn</a></li>
+                        <li><a href="#">Xe Limousine đi Vũng Tàu từ Sài Gòn</a></li>
+                        <li><a href="#">Xe Limousine đi Nha Trang từ Sài Gòn</a></li>
+                        <li><a href="#">Xe Limousine đi Hải Phòng từ Hà Nội</a></li>
+                        <li><a href="#">Xe Limousine đi Hạ Long từ Hà Nội</a></li>
+                        <li><a href="#">Xe Limousine đi Sapa Từ Hà Nội</a></li>
+                        <li><a href="#">Xe Limousine đi Quảng Ninh từ Hà Nội</a></li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <div class="footer-row-2">
+                <div class="footer-column">
+                    <h4>Bến xe</h4>
+                    <ul>
+                        <li><a href="#">Bến xe Miền Đông</a></li>
+                        <li><a href="#">Bến xe Trung tâm Đà Nẵng</a></li>
+                        <li><a href="#">Bến xe Gia Lâm</a></li>
+                        <li><a href="#">Bến xe Mỹ Đình</a></li>
+                        <li><a href="#">Bến xe An Sương</a></li>
+                        <li><a href="#">Bến xe Nước Ngầm</a></li>
+                        <li><a href="#">Bến xe Miền Tây</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Nhà xe</h4>
+                    <ul>
+                        <li><a href="#">Xe Sao Việt</a></li>
+                        <li><a href="#">Xe Hoa Mai</a></li>
+                        <li><a href="#">Xe Hạ Long Travel</a></li>
+                        <li><a href="#">Xe Quốc Đạt</a></li>
+                        <li><a href="#">Xe Thanh Bình Xanh</a></li>
+                        <li><a href="#">Xe Thiện Thành limousine</a></li>
+                        <li><a href="#">Xe Hồng Sơn Phú Yên</a></li>
+                        <li><a href="#">Xe Tiến Oanh</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Xe Hải Âu </a></li>
+                        <li><a href="#">Xe Chín Nghĩa</a></li>
+                        <li><a href="#">Xe Hưng Long</a></li>
+                        <li><a href="#">Xe Kim Mạnh Hùng</a></li>
+                        <li><a href="#">Xe Tuấn Hưng</a></li>
+                        <li><a href="#">Xe Khanh Phong</a></li>
+                        <li><a href="#">Xe An Anh (Quê Hương)</a></li>
+                        <li><a href="#">Xe Minh Quốc</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <ul>
+                        <li><a href="#">Xe Văn Minh</a></li>
+                        <li><a href="#">Xe Anh Tuyên</a></li>
+                        <li><a href="#">Xe Điền Linh</a></li>
+                        <li><a href="#">Xe Hạnh Cafe</a></li>
+                        <li><a href="#">Xe Tuấn Nga</a></li>
+                        <li><a href="#">Xe Ngọc Ánh Sài Gòn</a></li>
+                        <li><a href="#">Xe Hùng Cường</a></li>
+                        <li><a href="#">Xe Thuận Tiến</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <!-- HÀNG 3 -->
+            <div class="footer-row-3">
+                <div class="footer-column">
+                    <h4>Về chúng tôi</h4>
+                    <ul>
+                        <li><a href="#">Giới Thiệu Vivutoday</a></li>
+                        <li><a href="#">Liên Hệ</a></li>
+                        <li><a href="#">Giá trị cốt lõi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Chính sách điều khoản và giao dịch
+                                chung</a></li>
+                        <li><a href="#">Chính sách đổi trả và hoàn tiền</a></li>
+                        <li><a href="#">Chính sách thanh toán</a></li>
+                        <li><a href="#">Quy chế hoạt động</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Liên hệ</h4>
+                    <div class="hotline">
+                        Hotline: 1900 1234
+                        <small>(Cước phí: 3.000 đồng/phút)</small>
+                        <ul>
+                            <li><a href="#">Hotline: 1900.996.678</a></li>
+                            <small>(Cước phí: 1.000 đồng/phút)</small>
+                            <li><a href="#">Hotline: 1900.0179</a></li>
+                            <small>Cước phí: 8000đ/phút (dịch Vụ đặt vé nhanh 24/7)</small>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-column certificates">
+                    <h4>Chứng nhận</h4>
+                    <img src="../bookTicket/img/98e7d94c572314a7d35e07defadc5445df77cb85.png" width="98px"
+                        height="55.060001373291016px" max-width="98px" alt="DMCA"><br>
+                    <img src="../bookTicket/img/3860e670b98071cf11f4a846f80810e31190c9de.png" width="98px"
+                        height="55.060001373291016px" max-width="98px" alt="NCSC"><br>
+                    <img src="../bookTicket/img/0e4d2aca4062abc41c0587b8f4a88650b08e7b63.png" width="98px"
+                        height="55.060001373291016px" max-width="98px" alt="Bộ Công Thương">
+                </div>
+            </div>
+        </div>
+    </div>
     
+    <script>
+        function hienChiTiet(el) {
+            var chiTietDiv = el.closest(".contact").nextElementSibling;
+            if (chiTietDiv.style.display === "none") {
+                chiTietDiv.style.display = "block";
+            } else {
+                chiTietDiv.style.display = "none";
+            }
+        }
+        
+        function showTab(btn, tabName) {
+            var container = btn.closest(".chi-tiet");
+            var tabs = container.querySelectorAll(".tab-content");
+            tabs.forEach(function(tab) {
+                tab.style.display = "none";
+            });
+            container.querySelector("." + tabName).style.display = "block";
+        }
+        </script>
+        
 </body>
+
 </html>
