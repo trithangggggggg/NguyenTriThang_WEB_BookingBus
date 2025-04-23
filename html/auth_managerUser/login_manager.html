@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet">
+    <title>Modern Login Form</title>
+    <link rel="stylesheet" href="../../css/auth_managerUser/loginUser.css">
+  </head>
+  <body>
+    <form id="formLogin">
+        <input type="email" id="emailLogin" placeholder="Email" required>
+        <input type="password" id="passwordLogin" placeholder="Password" required>
+        <span id="loginEmailError" class="error"></span>
+        <span id="loginPasswordError" class="error"></span>
+        <button type="submit">Login</button>
+      </form>
+      
+      <script src="../../js/loginUser.js"></script>      
+  </body>
 </html>
