@@ -28,7 +28,10 @@
                     <div class="logo">
                         <img src="../bookTicket/img/anhvivu.png" alt="Vivu Today Logo">
                     </div>
-                    <nav class="nav-menu">
+                    <div class="hamburger" onclick="toggleMenu()">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <nav class="nav-menu" id="nav-menu">
                         <a href="#" class="active">TRANG CHỦ</a>
                         <a href="#">GIỚI THIỆU</a>
                         <a href="#">THÔNG TIN NHÀ XE</a>
@@ -73,7 +76,6 @@
             </div>
         </div>
 
-        <!-- Sắp xếp theo tuyến đường -->
         <div class="softOfRoute">
             <span>Sắp xếp theo tuyến đường</span>
             <div class="timeAndPrice">
@@ -82,28 +84,23 @@
             </div>
         </div>
 
-        <!-- Order Container -->
         <div class="orderContainer">
-            <!-- Sidebar: Thanh lọc -->
             <div class="sidebar">
                 <h3>Tiêu chí phổ biến</h3>
                 <label><input type="checkbox"> Chuyến giảm giá (370)</label><br>
                 <label><input type="checkbox"> Xe VIP Limousine (433)</label><br>
-
                 <h3>Giờ đi</h3>
                 <input type="range" min="0" max="2359" value="0">
                 <div class="time-range">
                     <span>00:00</span>
                     <span>23:59</span>
                 </div>
-
                 <h3>Giá vé</h3>
                 <input type="range" min="0" max="2000000" value="0">
                 <div class="price-range">
                     <span>0</span>
                     <span>2.000.000</span>
                 </div>
-
                 <h3>Nhà xe</h3>
                 <label><input type="checkbox"> Anh Huy (Hải Dương)</label><br>
                 <label><input type="checkbox"> Hoàng Anh</label><br>
@@ -113,9 +110,7 @@
                 <label><input type="checkbox"> Cát Bà Go Easy Limousine</label><br>
             </div>
 
-            <!-- Content: Danh sách chuyến xe -->
             <div class="content">
-                <!-- Trip Card 1 -->
                 <div class="trip-card">
                     <div class="contact">
                         <div class="trip-image">
@@ -144,8 +139,7 @@
                             </div>
                             <div class="trip-details">
                                 <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
-                                <a href="javascript:void(0)" class="details-link" onclick="hienChiTiet(this)">Thông tin
-                                    chi tiết</a>
+                                <a href="javascript:void(0)" class="details-link" onclick="hienChiTiet(this)">Thông tin chi tiết</a>
                             </div>
                         </div>
                         <div class="trip-action">
@@ -154,8 +148,6 @@
                             <button class="select-btn">Chọn xe</button>
                         </div>
                     </div>
-
-                    <!-- Phần chi tiết -->
                     <div class="chi-tiet" style="display: none; margin-top: 10px;">
                         <div class="tab">
                             <button onclick="showTab(this, 'hinhAnh')">Hình ảnh</button>
@@ -185,13 +177,10 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Trip Card 2 -->
                 <div class="trip-card">
                     <div class="contact">
                         <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px"
-                                height="100px">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px" height="100px">
                         </div>
                         <div class="content-info">
                             <div class="trip-header">
@@ -226,13 +215,10 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Trip Card 3 -->
                 <div class="trip-card">
                     <div class="contact">
                         <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px"
-                                height="100px">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px" height="100px">
                         </div>
                         <div class="content-info">
                             <div class="trip-header">
@@ -267,13 +253,10 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Trip Card 4 -->
                 <div class="trip-card">
                     <div class="contact">
                         <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px"
-                                height="100px">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px" height="100px">
                         </div>
                         <div class="content-info">
                             <div class="trip-header">
@@ -316,7 +299,6 @@
     </main>
     <div class="footer">
         <div class="footer-container">
-
             <div class="footer-row-1">
                 <div class="footer-column col-span-2">
                     <h4>Tin tức</h4>
@@ -336,7 +318,6 @@
                         <li><a href="#">Xe đi Sapa từ Hà Nội</a></li>
                         <li><a href="#">Xe đi Hải Phòng từ Hà Nội</a></li>
                         <li><a href="#">Xe đi Vinh từ Hà Nội</a></li>
-
                     </ul>
                 </div>
                 <div class="footer-column">
@@ -352,7 +333,6 @@
                     </ul>
                 </div>
             </div>
-
 
             <div class="footer-row-2">
                 <div class="footer-column">
@@ -406,7 +386,6 @@
                 </div>
             </div>
             <div class="footer-divider"></div>
-            <!-- HÀNG 3 -->
             <div class="footer-row-3">
                 <div class="footer-column">
                     <h4>Về chúng tôi</h4>
@@ -420,8 +399,7 @@
                     <h4>Hỗ trợ</h4>
                     <ul>
                         <li><a href="#">Chính sách bảo mật</a></li>
-                        <li><a href="#">Chính sách điều khoản và giao dịch
-                                chung</a></li>
+                        <li><a href="#">Chính sách điều khoản và giao dịch chung</a></li>
                         <li><a href="#">Chính sách đổi trả và hoàn tiền</a></li>
                         <li><a href="#">Chính sách thanh toán</a></li>
                         <li><a href="#">Quy chế hoạt động</a></li>
@@ -442,18 +420,20 @@
                 </div>
                 <div class="footer-column certificates">
                     <h4>Chứng nhận</h4>
-                    <img src="../bookTicket/img/98e7d94c572314a7d35e07defadc5445df77cb85.png" width="98px"
-                        height="55.060001373291016px" max-width="98px" alt="DMCA"><br>
-                    <img src="../bookTicket/img/3860e670b98071cf11f4a846f80810e31190c9de.png" width="98px"
-                        height="55.060001373291016px" max-width="98px" alt="NCSC"><br>
-                    <img src="../bookTicket/img/0e4d2aca4062abc41c0587b8f4a88650b08e7b63.png" width="98px"
-                        height="55.060001373291016px" max-width="98px" alt="Bộ Công Thương">
+                    <img src="../bookTicket/img/98e7d94c572314a7d35e07defadc5445df77cb85.png" width="98px" height="55.060001373291016px" max-width="98px" alt="DMCA"><br>
+                    <img src="../bookTicket/img/3860e670b98071cf11f4a846f80810e31190c9de.png" width="98px" height="55.060001373291016px" max-width="98px" alt="NCSC"><br>
+                    <img src="../bookTicket/img/0e4d2aca4062abc41c0587b8f4a88650b08e7b63.png" width="98px" height="55.060001373291016px" max-width="98px" alt="Bộ Công Thương">
                 </div>
             </div>
         </div>
     </div>
     
     <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('active');
+        }
+
         function hienChiTiet(el) {
             var chiTietDiv = el.closest(".contact").nextElementSibling;
             if (chiTietDiv.style.display === "none") {
@@ -471,8 +451,6 @@
             });
             container.querySelector("." + tabName).style.display = "block";
         }
-        </script>
-        
+    </script>
 </body>
-
 </html>
