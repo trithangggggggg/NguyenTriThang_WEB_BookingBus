@@ -24,3 +24,10 @@ $(function () {
         changeYear: true
     });
 });
+
+function scrollSlider(sliderId, direction) {
+    const slider = document.getElementById(sliderId);
+    const cardWidth = slider.querySelector('.route-card, .bus-card, .promo-banner').offsetWidth + 15;
+    const scrollAmount = cardWidth * direction;
+    slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+}
