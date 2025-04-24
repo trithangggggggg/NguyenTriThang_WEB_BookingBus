@@ -45,7 +45,6 @@
             </div>
             <div class="auth-buttons">
                 <button class="login-btn">Đăng Nhập</button>
-                <button class="signup-btn">Đăng Ký</button>
             </div>
         </div>
     </div>
@@ -126,8 +125,9 @@
             <div class="section-title"><span></span>Tuyến Đường Phổ Biến</div>
         </div>
         <div class="slider-container">
-            <button class="slider-btn left"><i class="fas fa-arrow-circle-left"></i></button>
-            <div class="slider">
+            <button class="slider-btn left" onclick="scrollSlider('route-slider', -1)"><i
+                    class="fas fa-arrow-circle-left"></i></button>
+            <div class="slider" id="route-slider">
                 <div class="route-card">
                     <img src="https://s3-alpha-sig.figma.com/img/41ff/22b7/31cabd9f8324d3d645fdad3efb01c150?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=eq0KliUNE5g5rCXxmU7xjACraCZRcb~G3YQHZl47lpVtZshBdgcv2Jy6sHgVuLtMjqCj9Dusk63uJ-S~0JW7oAV9d4GS96MiCVmPxhzVdKoK9wM-tTZVoozXbCF0wO9lXffsRAQzV~RbE8otobliTP0MTds7R49lNb~UajUsQrHRSyh53EBFyEEPTsftH9MD5evnfv4H6T46aUK1C4sQRDWLiVkXKRqFz2Ehf6TyELjNAf1p0QBpsFlW1M9Dmt3mcOXDz-CAcwT26KxblFDBra8wnUluh-iPD4VsBqiPQAO3cjCywWJwgWOA6qvS3UjCBiPXs80yjyD5WHctNYUnyg__"
                         alt="Sài Gòn - Vũng Tàu" />
@@ -160,8 +160,25 @@
                         <p>200.000đ</p>
                     </div>
                 </div>
+                <div class="route-card">
+                    <img src="https://s3-alpha-sig.figma.com/img/41ff/22b7/31cabd9f8324d3d645fdad3efb01c150?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=eq0KliUNE5g5rCXxmU7xjACraCZRcb~G3YQHZl47lpVtZshBdgcv2Jy6sHgVuLtMjqCj9Dusk63uJ-S~0JW7oAV9d4GS96MiCVmPxhzVdKoK9wM-tTZVoozXbCF0wO9lXffsRAQzV~RbE8otobliTP0MTds7R49lNb~UajUsQrHRSyh53EBFyEEPTsftH9MD5evnfv4H6T46aUK1C4sQRDWLiVkXKRqFz2Ehf6TyELjNAf1p0QBpsFlW1M9Dmt3mcOXDz-CAcwT26KxblFDBra8wnUluh-iPD4VsBqiPQAO3cjCywWJwgWOA6qvS3UjCBiPXs80yjyD5WHctNYUnyg__"
+                        alt="Sài Gòn - Đà Lạt" />
+                    <div class="card-text">
+                        <h3>Sài Gòn - Đà Lạt</h3>
+                        <p>220.000đ</p>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://s3-alpha-sig.figma.com/img/dbea/9240/1565c42f0eb9ca547fe5b23b7321e741?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=KBGxnbMasBX-BEhL94erGb3CraDdZIv-V0gx7UkXyR-osW88IugiZCD-yEi34KnIUnX7jDKKEXkfPi-uMATfj45sS~AGYZsYm8SvGUWPJPGJqBwaep9M-3Vm2NT38f~mToYqw2OPaBbDBsVg71jaLFjSQ49OmD3-pn9muSB~VCnXsggAXvAIaJt0XHqX5szss00y2yU6DHZqzXS6C2GVpgZdBjFduRunJgYlV2DxYC-kowSNyjYnlrX7q4Y~uznUaYgXk0pWH-qtV8M968OA0o45PPLCWAp~3hSkeVSOliGXkWriGuvdnD8vAEIuuTTSTnIzbmUKQI6dhe8FBjbN-A__"
+                        alt="Sài Gòn - Cần Thơ" />
+                    <div class="card-text">
+                        <h3>Sài Gòn - Cần Thơ</h3>
+                        <p>170.000đ</p>
+                    </div>
+                </div>
             </div>
-            <button class="slider-btn right"><i class="fas fa-arrow-circle-right"></i></button>
+            <button class="slider-btn right" onclick="scrollSlider('route-slider', 1)"><i
+                    class="fas fa-arrow-circle-right"></i></button>
         </div>
     </div>
 
@@ -170,14 +187,24 @@
             <div class="section-title"><span></span>Ưu Đãi Nổi Bật</div>
         </div>
         <div class="slider-container">
-            <button class="slider-btn left"><i class="fas fa-arrow-circle-left"></i></button>
-            <div class="slider">
+            <button class="slider-btn left" onclick="scrollSlider('promo-slider', -1)"><i
+                    class="fas fa-arrow-circle-left"></i></button>
+            <div class="slider" id="promo-slider">
                 <div class="promo-banner">
                     <img src="https://s3-alpha-sig.figma.com/img/1b63/21e3/dacc97e6e9750c96402e8b907f13696c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=NXyzOMbfAOTODnZHMLO5HXP~18i2XbtUCDIRG7e5czPtQG4AiUxuRJVkfj9kD9BDfMRRHhlgK3MzPxRCvlN~4bODL87HjePfkau1~8kPYHtvbj9pQq-ArM2j~CK4h6K3pQnGI4Z~gAizy~DxDjUE7ddWLgsC0SJPbBYurETcHirqxw0c-aoBRwCMtau33DNI0X0SzEc3BYPx9yWwWI7CQRFg83xX1XZ3uSGbNGLoKcncyAOnVCI7ZCHWWaeo2-KhLD0~uj93QFSKZwVM-k2YIY~dSVh~NJdm5HtaxDIuGcB74sfi4KJPpkngoT35aSMcdm5RD1laGTUSYY8mDl3utw__"
                         alt="Ưu đãi khứ hồi" />
                 </div>
+                <div class="promo-banner">
+                    <img src="https://s3-alpha-sig.figma.com/img/1b63/21e3/dacc97e6e9750c96402e8b907f13696c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=NXyzOMbfAOTODnZHMLO5HXP~18i2XbtUCDIRG7e5czPtQG4AiUxuRJVkfj9kD9BDfMRRHhlgK3MzPxRCvlN~4bODL87HjePfkau1~8kPYHtvbj9pQq-ArM2j~CK4h6K3pQnGI4Z~gAizy~DxDjUE7ddWLgsC0SJPbBYurETcHirqxw0c-aoBRwCMtau33DNI0X0SzEc3BYPx9yWwWI7CQRFg83xX1XZ3uSGbNGLoKcncyAOnVCI7ZCHWWaeo2-KhLD0~uj93QFSKZwVM-k2YIY~dSVh~NJdm5HtaxDIuGcB74sfi4KJPpkngoT35aSMcdm5RD1laGTUSYY8mDl3utw__"
+                        alt="Ưu đãi mùa hè" />
+                </div>
+                <div class="promo-banner">
+                    <img src="https://s3-alpha-sig.figma.com/img/1b63/21e3/dacc97e6e9750c96402e8b907f13696c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=NXyzOMbfAOTODnZHMLO5HXP~18i2XbtUCDIRG7e5czPtQG4AiUxuRJVkfj9kD9BDfMRRHhlgK3MzPxRCvlN~4bODL87HjePfkau1~8kPYHtvbj9pQq-ArM2j~CK4h6K3pQnGI4Z~gAizy~DxDjUE7ddWLgsC0SJPbBYurETcHirqxw0c-aoBRwCMtau33DNI0X0SzEc3BYPx9yWwWI7CQRFg83xX1XZ3uSGbNGLoKcncyAOnVCI7ZCHWWaeo2-KhLD0~uj93QFSKZwVM-k2YIY~dSVh~NJdm5HtaxDIuGcB74sfi4KJPpkngoT35aSMcdm5RD1laGTUSYY8mDl3utw__"
+                        alt="Ưu đãi lễ hội" />
+                </div>
             </div>
-            <button class="slider-btn right"><i class="fas fa-arrow-circle-right"></i></button>
+            <button class="slider-btn right" onclick="scrollSlider('promo-slider', 1)"><i
+                    class="fas fa-arrow-circle-right"></i></button>
         </div>
     </div>
 
@@ -186,8 +213,9 @@
             <div class="section-title"><span></span>Nhà Xe Phổ Biến</div>
         </div>
         <div class="slider-container">
-            <button class="slider-btn left"><i class="fas fa-arrow-circle-left"></i></button>
-            <div class="slider">
+            <button class="slider-btn left" onclick="scrollSlider('bus-slider', -1)"><i
+                    class="fas fa-arrow-circle-left"></i></button>
+            <div class="slider" id="bus-slider">
                 <div class="bus-card">
                     <img src="https://s3-alpha-sig.figma.com/img/68fd/1153/2268b78487f70ea9b60feb5c5ba894d8?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=KUYEFwuPJMeWT8SeJRpuOo~N16ko0-6d9UB7DBCQZIFlmvvlM1WfZlSdjygWD7U~ljSoeKy8n1l2oQmfNijyNacuyOTBJO-Q3kfUgimqeFj2rcQy30FQ2h2qU4JttMPnf1TtS1VoIN41YhpDSJJBuuAI3yfc0ocgJx3-pKf5lBHdtslTuV2m9~IwMcnPb0HPQEKGKX~nzFpa1MUf2M9ktzCbsINjTBUHpmbu2NGy~gdwado6J~YkwrDDx8mrdZ664hVu1je4RU4TcGnWCAxxJxDdGkYbmsrnXZ96CJH8oUgJBzPpwDU0M~xo~FG06eNGvCYcyDg0tnLRhLPczCR8jg__"
                         alt="Nhà xe An Hòa Hiệp" />
@@ -204,20 +232,35 @@
                 </div>
                 <div class="bus-card">
                     <img src="https://s3-alpha-sig.figma.com/img/5081/2109/cad881720e1dcad13cd418a261c09e1c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=cyiHKuuRp8c4D9xc4~LGpivIW9mehP9VCduKWWa~5SIxaDsxTqk6uJGmrXD-hXb8klT8mHNSC8R36MnbpUC6W92UbbJyuLpsSSUgdJOZjNaQOWo1g4g-Z0UQ4Bh1KGuCRkXgSUk1nITxTe0UKkily2flPH5acvJqosojFsOFFg5xxaQL12oE7bBupnrvKVzQk7ZFPSy2tRLx4~3r6Wb8RsDsVyhawEtgpFu5lBA9iKHou5kmzaW6lCD5877DRySEzEteorfS7TWXZK4IoPiXXVZVVq1sMwCWLt5OnZJqk2d7kQRTkx1XItQiyNdFn9fONrYh4Y0n1pTHxBiuTGsV-w__"
-                        alt="Nhà xe Futa Hà Sơn" />
+                        alt="Nhà xe Vũ Linh" />
                     <div class="bus-text">
                         <h3>Nhà xe Vũ Linh</h3>
                     </div>
                 </div>
                 <div class="bus-card">
                     <img src="https://s3-alpha-sig.figma.com/img/66df/fc5f/50fa32d2273a7270926b605867f4ca26?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=gZI4Ba82Z6LHiT-zYsijq2jkdxoE-uMLyP3V18D4H4YLowK~tWAva3xYHgVd1ngl16m5P9plXK-vYyIz-ZoD7WjF1aJW~1GAA5m2NqoB2tnRfbIPXz4Rr6Q8mOK9yILfnnn4w9dGYO9BzjTPr3UnyJY8XvJUqxeFcHzLUSkowydpgJxkYp7wBWp48bPal8-cxZPmr782IyYdmg~AJ37gFSr1fhz~tj3KQfwt43fCAIxlscAWzj6L8wXpLb~SzY4bytolHPFoXAa88HBXlXniec0cKCmj9V0I6KER~KtztDJEHsl4YwDPjtbPJd-rQZuxlk1Wg-cPQR~n0jdKCC128w__"
-                        alt="Nhà xe Futa Hà Sơn" />
+                        alt="Nhà xe Toàn Thắng" />
                     <div class="bus-text">
                         <h3>Nhà xe Toàn Thắng</h3>
                     </div>
                 </div>
+                <div class="bus-card">
+                    <img src="https://s3-alpha-sig.figma.com/img/68fd/1153/2268b78487f70ea9b60feb5c5ba894d8?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=KUYEFwuPJMeWT8SeJRpuOo~N16ko0-6d9UB7DBCQZIFlmvvlM1WfZlSdjygWD7U~ljSoeKy8n1l2oQmfNijyNacuyOTBJO-Q3kfUgimqeFj2rcQy30FQ2h2qU4JttMPnf1TtS1VoIN41YhpDSJJBuuAI3yfc0ocgJx3-pKf5lBHdtslTuV2m9~IwMcnPb0HPQEKGKX~nzFpa1MUf2M9ktzCbsINjTBUHpmbu2NGy~gdwado6J~YkwrDDx8mrdZ664hVu1je4RU4TcGnWCAxxJxDdGkYbmsrnXZ96CJH8oUgJBzPpwDU0M~xo~FG06eNGvCYcyDg0tnLRhLPczCR8jg__"
+                        alt="Nhà xe Minh Tâm" />
+                    <div class="bus-text">
+                        <h3>Nhà xe Minh Tâm</h3>
+                    </div>
+                </div>
+                <div class="bus-card">
+                    <img src="https://s3-alpha-sig.figma.com/img/34de/cecd/2fb15d050f28b4c34539c696d17ca303?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=GhZ0SyY2Lo71xNz5cbpjcgAZZjywDZ2KjZhlzeAf0xA2~9fjUPp9MIFLGWMCbAYzR8rEOonse9HoViu5Oyx-yEa4W3Cg4gjjVELob5Fofp9lSRP3xPXvBfcCrKkshaVTNYp1a4W5Pbm1iADHR3vuezvbGWg0Zw0VQ-gSIrG9qs-M6FqrdrhyH6v2DD~GWAFx9Sr3qAL~8JD7k~wteEv0Gns-4vt6mGp08aPy-UjLnlSyBIUi5jX9yGMCVdxhJYRd0NIv7M~zayPT5T71Bb3Bz4rRgrOpFOy3SeoZ92BVMRn5xFp-0NFsolxzWgHA6pv8nx3N86JQ-fnsdUSibd--xw__"
+                        alt="Nhà xe Hoàng Long" />
+                    <div class="bus-text">
+                        <h3>Nhà xe Hoàng Long</h3>
+                    </div>
+                </div>
             </div>
-            <button class="slider-btn right"><i class="fas fa-arrow-circle-right"></i></button>
+            <button class="slider-btn right" onclick="scrollSlider('bus-slider', 1)"><i
+                    class="fas fa-arrow-circle-right"></i></button>
         </div>
     </div>
 

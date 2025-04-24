@@ -126,6 +126,10 @@ body {
     align-items: center;
 }
 
+.contact-info {
+    margin-left: 500px;
+}
+
 .contact-info span {
     margin-left: 10px;
 }
@@ -318,8 +322,8 @@ body {
 .slider {
     display: flex;
     gap: 15px;
-    overflow-x: auto;
-    justify-content: center;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
     padding-bottom: 10px;
     padding-left: 40px;
     padding-right: 40px;
@@ -335,30 +339,37 @@ body {
     color: #FFA901;
     cursor: pointer;
     z-index: 1;
+    padding: 10px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 .slider-btn.left {
-    left: 0;
+    left: 10px;
 }
 
 .slider-btn.right {
-    right: 0;
+    right: 10px;
 }
 
-.route-card {
-    min-width: 200px;
+.route-card,
+.bus-card {
+    flex: 0 0 200px;
     background-color: white;
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
-.route-card img {
+.route-card img,
+.bus-card img {
     width: 100%;
     height: 130px;
+    object-fit: cover;
 }
 
-.card-text {
+.card-text,
+.bus-text {
     padding: 10px;
 }
 
@@ -374,34 +385,18 @@ body {
     margin: 0;
 }
 
+.bus-text h3 {
+    font-size: 14px;
+    margin: 0;
+}
+
 .promo-banner {
-    min-width: 100%;
+    flex: 0 0 100%;
 }
 
 .promo-banner img {
     width: 100%;
-}
-
-.bus-card {
-    min-width: 200px;
-    background-color: white;
     border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.bus-card img {
-    width: 100%;
-    height: 130px;
-}
-
-.bus-text {
-    padding: 10px;
-}
-
-.bus-text h3 {
-    font-size: 14px;
-    margin: 0;
 }
 
 .section-wrapper {
@@ -644,6 +639,23 @@ body {
         justify-content: center;
         gap: 10px;
     }
+
+    .slider {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-gap: 15px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .route-card,
+    .bus-card {
+        flex: 0 0 calc(33.33% - 10px);
+    }
+
+    .promo-banner {
+        flex: 0 0 100%;
+    }
 }
 
 @media (max-width: 480px) {
@@ -681,5 +693,14 @@ body {
         display: flex;
         justify-content: center;
         gap: 10px;
+    }
+
+    .route-card,
+    .bus-card {
+        flex: 0 0 100%;
+    }
+
+    .slider {
+        grid-template-columns: 1fr;
     }
 }
