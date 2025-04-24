@@ -1,16 +1,13 @@
-/* Đặt kiểu chung cho tất cả các phần tử */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Cấu hình font cho toàn bộ trang */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Phần menu điều hướng chính */
 .nav-menu {
     display: block;
 }
@@ -19,26 +16,69 @@ body {
     display: none !important;
 }
 
-/* Phần menu ẩn bên trái (offcanvas) */
 .offcanvas-menu {
     position: fixed;
     top: 0;
     left: -280px;
-    width: 260px;
+    width: 280px;
     height: 100vh;
     background-color: #007bff;
     z-index: 1003;
     transition: all 0.3s ease;
-    padding: 20px 15px;
+    padding: 20px;
     color: white;
     overflow-y: auto;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
 }
 
 .offcanvas-menu.active {
     left: 0;
 }
 
-/* Phần overlay khi menu mở */
+.menu-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.menu-header input {
+    width: 100%;
+    padding: 10px 40px 10px 15px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+}
+
+.menu-header .search-icon {
+    position: absolute;
+    right: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #333;
+}
+
+.menu-list {
+    list-style: none;
+}
+
+.menu-list li {
+    margin: 15px 0;
+}
+
+.menu-list a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.menu-list a:hover {
+    color: #ffd700;
+}
+
 .overlay {
     position: fixed;
     top: 0;
@@ -54,7 +94,6 @@ body {
     display: block;
 }
 
-/* Phần nút mở menu */
 .menu-toggle {
     display: none;
     position: fixed;
@@ -67,14 +106,15 @@ body {
     font-size: 22px;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-/* Phần header chính trên cùng */
 .top-bar {
     background-color: #1295DB;
     color: white;
     font-size: 14px;
-    padding: 6px 0;
+    padding: 6px 10px;
 }
 
 .top-bar .container {
@@ -90,11 +130,27 @@ body {
     margin-left: 10px;
 }
 
-/* Phần header logo và menu điều hướng */
 .main-header {
     background-color: white;
     padding: 10px 0;
     border-bottom: 1px solid #eee;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.login-btn,
+.signup-btn {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
 }
 
 .main-header .container {
@@ -102,7 +158,7 @@ body {
     margin: 0 auto;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 40px;
 }
 
@@ -133,7 +189,6 @@ body {
     border-radius: 8px;
 }
 
-/* Phần thanh tìm kiếm trên header */
 .search-box .search-btn {
     background-color: orange;
     border: none;
@@ -144,7 +199,6 @@ body {
     font-size: 16px;
 }
 
-/* Phần hero banner */
 .hero-section {
     position: relative;
     text-align: center;
@@ -155,10 +209,8 @@ body {
     display: block;
 }
 
-/* Phần form tìm chuyến xe */
 .form-background {
     position: absolute;
-    /* Đặt form nằm trên ảnh */
     top: 130px;
     left: 50%;
     transform: translateX(-50%);
@@ -196,6 +248,12 @@ body {
     display: flex;
     flex-direction: column;
     height: 100%;
+}
+
+.form-card input {
+    border: none;
+    text-align: center;
+    margin-top: 10px;
 }
 
 .form-card label {
@@ -541,12 +599,17 @@ body {
 
 @media (max-width: 768px) {
 
-    .nav-menu {
+    .main-header .nav-menu,
+    .main-header .search-box {
         display: none;
     }
 
     .menu-toggle {
         display: flex;
+    }
+
+    .main-header .container {
+        justify-content: center;
     }
 
     .form-background {
@@ -571,16 +634,12 @@ body {
 
     .post-item {
         width: 30%;
-        /* Mỗi bài chiếm 1/3 chiều rộng */
     }
 
     .slider-nav {
         position: absolute;
-        /* Đặt vị trí mũi tên dưới */
         bottom: 10px;
-        /* Đặt mũi tên cách đáy 10px */
         width: 100%;
-        /* Mở rộng rộng toàn bộ chiều ngang */
         display: flex;
         justify-content: center;
         gap: 10px;
