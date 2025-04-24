@@ -177,8 +177,8 @@ body {
 .description-section {
   padding: 1.5rem;
   border-radius: 10px;
-  text-align: center;
-  font-size: 0.95rem;
+  text-align: left;
+  font-size: 1.25rem;
   color: #333;
   font-weight: 500;
 }
