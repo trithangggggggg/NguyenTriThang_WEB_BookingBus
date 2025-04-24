@@ -50,6 +50,13 @@
     height: 60px;
 }
 
+.hamburger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #1190D4;
+}
+
 .nav-menu {
     display: flex;
     align-items: center;
@@ -87,7 +94,6 @@
     margin-right: 6px;
 }
 
-/* Main */
 .info {
     display: block;
     width: 100%;
@@ -186,7 +192,6 @@
     background-color: #e69800;
 }
 
-/* Sort by Route */
 .softOfRoute {
     display: flex;
     flex-direction: row;
@@ -224,7 +229,6 @@
     background-color: #e0e0e0;
 }
 
-/* Order Container */
 .orderContainer {
     display: flex;
     flex-direction: row;
@@ -233,7 +237,6 @@
     margin: 30px auto;
 }
 
-/* Sidebar */
 .sidebar {
     width: 30%;
     max-width: 300px;
@@ -267,12 +270,10 @@
     color: #565656;
 }
 
-/* Content */
 .content {
     width: 70%;
 }
 
-/* Trip Card */
 .trip-card {
     border: 1px solid #ccc;
     border-radius: 8px;
@@ -424,14 +425,12 @@
     background-color: #e69800;
 }
 
-/* chitiet */
 .tab {
     margin-top: 10px;
 }
 
 .tab button {
     margin-right: 10px;
-    /* padding: 6px 12px; */
     cursor: pointer;
     border: 1px solid #ccc;
     background-color: #f7f7f7;
@@ -447,7 +446,6 @@
     margin-top: 10px;
 }
 
-/* Thông tin chi tiết mở rộng */
 .chi-tiet {
     background-color: #f9f9f9;
     border-top: 1px dashed #ccc;
@@ -455,7 +453,6 @@
     border-radius: 0 0 8px 8px;
 }
 
-/* Tab chuyển đổi */
 .tab {
     display: flex;
     gap: 0px;
@@ -463,7 +460,6 @@
 }
 
 .tab button {
-    /* padding: 6px 14px; */
     width: 386px;
     height: 32px;
     font-size: 13px;
@@ -477,7 +473,6 @@
     background-color: #ddd;
 }
 
-/* Tab nội dung */
 .tab-content {
     animation: fadeIn 0.3s ease-in-out;
 }
@@ -498,20 +493,24 @@
 }
 
 .tab-content table th,
-.tab-content table td { 
+.tab-content table td {
     padding: 8px;
     border: 1px solid #ccc;
     text-align: center;
 }
 
-/* Hiệu ứng hiển thị mượt */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-
-/* Footer Image */
 .footer-img img {
     width: 100%;
     max-width: 1200px;
@@ -521,291 +520,386 @@
     border-radius: 10px;
 }
 
-/* Footer */
 .footer {
     background-color: #f5f5f5;
     padding: 40px 20px;
     margin-top: 50px;
-  }
+}
 
-  .footer-container {
-    max-width: 1100px; /* Giống phần card phía trên */
+.footer-container {
+    max-width: 1100px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 40px;
-  }
+}
 
-
-  .footer-row-1,
-  .footer-row-2,
-  .footer-row-3 {
+.footer-row-1,
+.footer-row-2,
+.footer-row-3 {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-  }
+}
 
-  .footer-row-1 .col-span-2 {
+.footer-row-1 .col-span-2 {
     grid-column: span 2;
-  }
+}
 
-  .footer-column h4 {
+.footer-column h4 {
     margin-bottom: 10px;
     font-size: 1.1rem;
-  }
+}
 
-  .footer-column ul {
+.footer-column ul {
     list-style: none;
     padding: 0;
-  }
+}
 
-  .footer-column ul li {
+.footer-column ul li {
     margin-bottom: 6px;
-  }
+}
 
-  .footer-column a {
+.footer-column a {
     text-decoration: none;
     color: #333;
-  }
+}
 
-  .footer-divider {
+.footer-divider {
     height: 1px;
     background-color: #ccc;
     margin: 20px 0;
-  }
+}
 
-
-  .footer-row-1 .footer-column.col-span-2 {
+.footer-row-1 .footer-column.col-span-2 {
     grid-column: span 2;
-  }
+}
 
-  .footer-column.certificates img {
+.footer-column.certificates img {
     max-width: 100%;
     margin-bottom: 10px;
-  }
+}
 
-
-
-
-
-/* Responsive */
+/* Responsive cho Tablet (≤768px) */
+/* Responsive cho Tablet (≤768px) */
 @media (max-width: 768px) {
     .orderContainer {
-        flex-direction: column;
+        flex-direction: column; /* Xếp chồng sidebar và nội dung chính */
     }
 
-    .sidebar,
+    .sidebar {
+        display: none; /* Ẩn sidebar trên tablet, theo ảnh không thấy sidebar */
+    }
+
     .content {
-        width: 100%;
+        width: 100%; /* Nội dung chính chiếm toàn bộ chiều rộng */
     }
 
     .search-container {
-        flex-direction: column;
+        flex-direction: column; /* Xếp chồng các ô nhập trong thanh tìm kiếm */
+        flex-wrap: nowrap;
         gap: 10px;
     }
 
     .search-box,
     .search-btn-main {
-        width: 100%;
+        width: 100%; /* Ô nhập và nút tìm kiếm chiếm toàn bộ chiều rộng */
         max-width: 100%;
+        height: 70px; /* Giảm chiều cao cho phù hợp tablet */
+        font-size: 14px;
     }
 
     .contact {
-        flex-direction: column;
+        flex-direction: row; /* Giữ hình ảnh và thông tin nằm ngang trên tablet */
+        align-items: flex-start;
+        text-align: left;
+        gap: 15px;
+    }
+
+    .trip-image img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .content-info {
+        flex: 1;
         align-items: flex-start;
     }
 
     .time-go-to {
-        flex-direction: column;
+        flex-direction: row; /* Giữ thời gian và địa điểm nằm ngang */
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .time-info {
         align-items: flex-start;
-        gap: 15px;
     }
 
     .trip-action {
-        align-items: flex-start;
-        margin-top: 15px;
+        align-items: flex-end; /* Căn giá và nút "Chọn xe" sang phải */
+        margin-top: 0;
     }
 
-    .footer-container {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        text-align: left;
+    .price,
+    .seats {
+        font-size: 14px;
     }
 
-    .footer-column {
-        text-align: left;
+    .select-btn {
+        padding: 6px 12px;
+        font-size: 12px;
     }
 
-    .certification-logos {
-        flex-direction: row;
-        flex-wrap: wrap;
+    .footer-row-1,
+    .footer-row-2,
+    .footer-row-3 {
+        grid-template-columns: repeat(2, 1fr); /* Footer xếp thành 2 cột */
         gap: 15px;
+    }
+
+    .footer-row-1 .col-span-2 {
+        grid-column: span 1; /* Điều chỉnh cho tablet */
+    }
+
+    .hamburger {
+        display: block; /* Hiển thị hamburger menu */
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100px;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        padding: 20px;
+        border-top: 1px solid #ccc;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu a {
+        padding: 10px 0;
+        text-align: center;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+    }
+
+    .nav-menu .search-btn {
+        width: 100%;
+        margin-top: 10px;
     }
 }
 
-/* Responsive cho Tablet (≤768px) */
-@media (max-width: 768px) {
-    .container {
-      padding: 15px;
+/* Responsive cho Mobile (≤576px) */
+@media (max-width: 576px) {
+    .info {
+        display: none;
     }
-  
-    .booking-form {
-      flex-direction: column;
-      gap: 15px;
-      padding: 15px;
-      border-radius: 8px;
+
+    .sidebar {
+        display: none; 
     }
-  
-    .form-group {
-      width: 100%;
+
+    .content {
+        width: 100%; 
     }
-  
-    .form-group label {
-      font-size: 1rem;
-      margin-bottom: 5px;
+
+    .search-container {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 8px;
     }
-  
-    .form-group input,
-    .form-group select {
-      padding: 10px;
-      font-size: 1rem;
-      border-radius: 4px;
+
+    .search-box,
+    .search-btn-main {
+        width: 100%; 
+        max-width: 100%;
+        height: 60px; 
+        font-size: 12px;
     }
-  
-    .search-btn {
-      width: 100%;
-      padding: 12px;
-      font-size: 1rem;
-      background-color: #f28c38; /* Màu cam giống trong hình */
-      border-radius: 4px;
+
+    .search-box label {
+        font-size: 12px;
     }
-  
-    /* Danh sách vé */
-    .ticket-list {
-      margin-top: 20px;
+
+    .trip-card {
+        padding: 10px; 
+        margin-bottom: 15px;
     }
-  
-    .ticket {
-      display: flex;
-      flex-direction: column;
-      padding: 15px;
-      border: 1px solid #e0e0e0;
-      margin-bottom: 15px;
-      border-radius: 8px;
-      background-color: white;
+
+    .contact {
+        display: block; 
     }
-  
-    .ticket img {
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-      margin-bottom: 10px;
+
+    .trip-image {
+        float: left; 
+        margin-right: 10px; 
     }
-  
-    .ticket .info {
-      font-size: 1rem;
+
+    .trip-image img {
+        width: 50px; 
+        height: 50px;
     }
-  
-    .ticket .price {
-      color: #f28c38;
-      font-weight: bold;
-      margin: 10px 0;
+
+    .content-info {
     }
-  
-    .ticket .choose-btn {
-      width: 100%;
-      padding: 10px;
-      background-color: #f28c38;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      font-size: 1rem;
+
+    .trip-header {
+        display: block; 
     }
-  
-    /* Footer */
-    .footer {
-      padding: 20px;
-      background-color: #f9e6e6;
-      border-radius: 8px;
-      font-size: 0.95rem;
+
+    .bus-name {
+        font-size: 14px; 
     }
-  
-    .footer h3 {
-      font-size: 1.1rem;
-      margin-bottom: 10px;
+
+    .rating {
+        font-size: 12px;
+        padding: 1px 4px;
     }
-  
-    .footer ul {
-      list-style: none;
-      padding: 0;
+
+    .reviews {
+        font-size: 10px;
     }
-  
-    .footer ul li {
-      margin-bottom: 8px;
+
+    .bus-type {
+        font-size: 10px;
     }
-  }
-  
-  /* Responsive cho Mobile (<576px) */
-  @media (max-width: 576px) {
-    .container {
-      padding: 10px;
+
+    .time-go-to {
+        display: block; 
+        margin: 5px 0;
     }
-  
-    .booking-form {
-      padding: 10px;
-      gap: 10px;
+
+    .time-info {
+        display: inline-block; 
+        vertical-align: middle;
     }
-  
-    .form-group label {
-      font-size: 0.9rem;
+
+    .time {
+        font-size: 14px;
     }
-  
-    .form-group input,
-    .form-group select {
-      padding: 8px;
-      font-size: 0.9rem;
+
+    .location {
+        font-size: 12px;
     }
-  
-    .search-btn {
-      padding: 10px;
-      font-size: 0.9rem;
+
+    .duration {
+        display: inline-block;
+        vertical-align: middle;
+        margin: 0 5px;
     }
-  
-    /* Danh sách vé */
-    .ticket {
-      padding: 10px;
-      margin-bottom: 10px;
+
+    .duration span {
+        font-size: 12px;
     }
-  
-    .ticket img {
-      width: 100%;
-      height: auto;
+
+    .duration img {
+        width: 30px; 
+        height: 12px;
     }
-  
-    .ticket .info {
-      font-size: 0.9rem;
+
+    .trip-details {
+        display: block;
+        font-size: 10px;
     }
-  
-    .ticket .price {
-      font-size: 0.95rem;
+
+    .details-link {
+        font-size: 10px;
     }
-  
-    .ticket .choose-btn {
-      padding: 8px;
-      font-size: 0.9rem;
+
+    .trip-action {
+        display: block;
+        text-align: right; 
     }
-  
-    /* Footer */
-    .footer {
-      padding: 15px;
-      font-size: 0.85rem;
+
+    .price {
+        font-size: 14px;
     }
-  
-    .footer h3 {
-      font-size: 1rem;
+
+    .seats {
+        font-size: 10px;
     }
-  
-    .footer ul li {
-      margin-bottom: 6px;
+
+    .select-btn {
+        padding: 5px 10px;
+        font-size: 12px;
     }
-  }
+
+    /* Điều chỉnh footer: căn trái, thu nhỏ */
+    .footer-row-1,
+    .footer-row-2,
+    .footer-row-3 {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .footer-column {
+        text-align: left; 
+    }
+
+    .footer-column h4 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .footer-column ul li {
+        margin-bottom: 6px;
+    }
+
+    .footer-column a {
+        font-size: 12px;
+    }
+
+    .footer-column.certificates img {
+        width: 80px;
+        height: auto;
+    }
+
+    .hotline {
+        font-size: 12px;
+    }
+
+    .hotline small {
+        font-size: 10px;
+    }
+
+    .hamburger {
+        display: block; /* Hiển thị hamburger menu */
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100px;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        padding: 15px;
+        border-top: 1px solid #ccc;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu a {
+        padding: 8px 0;
+        text-align: center;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+    }
+
+    .nav-menu .search-btn {
+        width: 100%;
+        margin-top: 8px;
+    }
+}
