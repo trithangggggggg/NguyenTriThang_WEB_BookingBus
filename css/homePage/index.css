@@ -8,108 +8,6 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.nav-menu {
-    display: block;
-}
-
-.nav-hidden {
-    display: none !important;
-}
-
-.offcanvas-menu {
-    position: fixed;
-    top: 0;
-    left: -280px;
-    width: 280px;
-    height: 100vh;
-    background-color: #007bff;
-    z-index: 1003;
-    transition: all 0.3s ease;
-    padding: 20px;
-    color: white;
-    overflow-y: auto;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
-}
-
-.offcanvas-menu.active {
-    left: 0;
-}
-
-.menu-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px;
-    position: relative;
-}
-
-.menu-header input {
-    width: 100%;
-    padding: 10px 40px 10px 15px;
-    border: none;
-    border-radius: 20px;
-    font-size: 14px;
-    outline: none;
-}
-
-.menu-header .search-icon {
-    position: absolute;
-    right: 15px;
-    font-size: 18px;
-    cursor: pointer;
-    color: #333;
-}
-
-.menu-list {
-    list-style: none;
-}
-
-.menu-list li {
-    margin: 15px 0;
-}
-
-.menu-list a {
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 500;
-    transition: color 0.2s ease;
-}
-
-.menu-list a:hover {
-    color: #ffd700;
-}
-
-.overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: none;
-    z-index: 1002;
-}
-
-.overlay.active {
-    display: block;
-}
-
-.menu-toggle {
-    display: none;
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 1004;
-    background: white;
-    padding: 8px;
-    border-radius: 50%;
-    font-size: 22px;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
 .top-bar {
     background-color: #1295DB;
     color: white;
@@ -120,18 +18,23 @@ body {
 .top-bar .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: nowrap;
 }
 
 .contact-info {
     margin-left: 500px;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
 }
 
 .contact-info span {
     margin-left: 10px;
+    white-space: nowrap;
 }
 
 .main-header {
@@ -143,6 +46,8 @@ body {
 .auth-buttons {
     display: flex;
     gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
 }
 
 .login-btn,
@@ -155,6 +60,7 @@ body {
     cursor: pointer;
     font-size: 14px;
     transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
 .main-header .container {
@@ -162,8 +68,7 @@ body {
     margin: 0 auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 40px;
+    gap: 20px;
 }
 
 .logo img {
@@ -175,7 +80,7 @@ body {
     display: flex;
     align-items: center;
     gap: 20px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .nav-menu a {
@@ -184,6 +89,7 @@ body {
     font-weight: 700;
     font-size: 16px;
     line-height: 35px;
+    white-space: nowrap;
 }
 
 .nav-menu a.active {
@@ -191,6 +97,11 @@ body {
     color: white;
     padding: 8px 12px;
     border-radius: 8px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
 }
 
 .search-box .search-btn {
@@ -201,6 +112,88 @@ body {
     border-radius: 6px;
     cursor: pointer;
     font-size: 16px;
+}
+
+.container .logo {
+    margin-right: 140px;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+    color: #008cdb;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.offcanvas-menu {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100%;
+    background-color: #1295DB;
+    z-index: 10;
+    transition: left 0.3s ease-in-out;
+}
+
+.offcanvas-menu.active {
+    left: 0;
+}
+
+.menu-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu-header input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.menu-header .search-icon {
+    margin-left: -30px;
+    color: #666;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+}
+
+.menu-list li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu-list li a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9;
+}
+
+.overlay.active {
+    display: block;
 }
 
 .hero-section {
@@ -287,26 +280,6 @@ body {
     height: 100%;
 }
 
-.section-wrapper {
-    padding: 20px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-}
-
-.section-title {
-    font-size: 20px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-}
-
 .section-title span {
     width: 4px;
     height: 20px;
@@ -321,13 +294,20 @@ body {
 
 .slider {
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     gap: 15px;
-    overflow-x: hidden;
+    overflow-x: auto;
     scroll-behavior: smooth;
     padding-bottom: 10px;
     padding-left: 40px;
     padding-right: 40px;
     white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+.slider::-webkit-scrollbar {
+    display: none;
 }
 
 .slider-btn {
@@ -345,11 +325,11 @@ body {
 }
 
 .slider-btn.left {
-    left: 10px;
+    left: 0;
 }
 
 .slider-btn.right {
-    right: 10px;
+    right: 0;
 }
 
 .route-card,
@@ -595,17 +575,37 @@ body {
 
 @media (max-width: 768px) {
 
-    .main-header .nav-menu,
-    .main-header .search-box {
+    .nav-menu,
+    .search-box {
         display: none;
     }
 
     .menu-toggle {
-        display: flex;
+        display: block;
     }
 
-    .main-header .container {
-        justify-content: center;
+    .contact-info {
+        margin-left: auto;
+        gap: 5px;
+    }
+
+    .contact-info span {
+        margin-left: 5px;
+        font-size: 12px;
+    }
+
+    .top-bar .container>span {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .login-btn {
+        font-size: 12px;
+        padding: 4px 12px;
+    }
+
+    .container .logo {
+        margin-right: 0;
     }
 
     .form-background {
@@ -632,37 +632,45 @@ body {
         width: 30%;
     }
 
-    .slider-nav {
-        position: absolute;
-        bottom: 10px;
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-    }
-
     .slider {
-        padding-left: 10px;
-        padding-right: 10px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-left: 40px;
+        padding-right: 40px;
     }
 
-    .route-card {
-        flex: 0 0 calc(50% - 7.5px);
-    }
-
+    .route-card,
     .bus-card {
-        flex: 0 0 calc(100% - 15px);
+        flex: 0 0 200px;
+        /* Fixed width for single row */
     }
 
     .promo-banner {
-        flex: 0 0 100%;
+        flex: 0 0 calc(100% - 80px);
+        /* Adjust for padding */
+    }
+
+    .slider-btn.left,
+    .slider-btn.right {
+        display: block;
     }
 }
 
 @media (max-width: 480px) {
 
-    .top-bar {
-        font-size: 12px;
+    .top-bar .container>span {
+        font-size: 10px;
+    }
+
+    .contact-info span {
+        font-size: 10px;
+    }
+
+    .login-btn {
+        font-size: 10px;
+        padding: 3px 8px;
     }
 
     .main-header .container {
@@ -687,22 +695,26 @@ body {
         width: 100%;
     }
 
-    .slider-nav {
-        position: absolute;
-        bottom: 10px;
-        width: 100%;
+    .slider {
         display: flex;
-        justify-content: center;
-        gap: 10px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-left: 40px;
+        padding-right: 40px;
     }
 
     .route-card,
     .bus-card {
-        flex: 0 0 calc(100% - 15px);
+        flex: 0 0 200px;
     }
 
-    .slider {
-        padding-left: 5px;
-        padding-right: 5px;
+    .promo-banner {
+        flex: 0 0 calc(100% - 80px);
+    }
+
+    .slider-btn.left,
+    .slider-btn.right {
+        display: block;
     }
 }
