@@ -9,34 +9,33 @@
       
   </head>
   <body>
-    <div class="main">  	
-      <input type="checkbox" id="chk" aria-hidden="true">
+    <div class="main">
+      <input type="checkbox" id="chk" aria-label="Toggle between login and signup forms" />
       <div class="signup">
-        <form id="formRegister" novalidate>
-          <label for="chk" aria-hidden="true">Sign up</label>
-          <input type="text" id="userName" placeholder="User name">
-          <span id="userNameError" class="error-message"></span>
-          <input type="email" id="emailRegister" placeholder="Email">
-          <span id="emailRegisterError" class="error-message"></span>
-          <input type="password" id="passwordRegister" placeholder="Password">
-          <span id="passwordRegisterError" class="error-message"></span>
-          <input type="password" id="confirmPassword" placeholder="Confirm Password">
-          <span id="confirmError" class="error-message"></span>
-          <button>Sign up</button>
-        </form>
-      </div>
-
-      <div class="login">
-        <form id="formLogin" novalidate>
-          <label for="chk" aria-hidden="true">Login</label>
-          <input type="email" id="emailLogin" placeholder="Email">
+        <form id="formLogin">
+          <label for="chk">Login</label>
+          <input type="email" id="emailLogin" placeholder="Email" />
           <span id="emailLoginError" class="error-message"></span>
-          <input type="password" id="passwordLogin" placeholder="Password">
+          <input type="password" id="passwordLogin" placeholder="Password" />
           <span id="passwordLoginError" class="error-message"></span>
-          <button>Login</button>
+          <button type="submit">Login</button>
         </form>
       </div>
-    </div> 
+      <div class="login">
+        <form id="formRegister">
+          <label for="chk">Sign up</label>
+          <input type="text" id="userName" placeholder="User name" />
+          <span id="userNameError" class="error-message"></span>
+          <input type="email" id="emailRegister" placeholder="Email" />
+          <span id="emailRegisterError" class="error-message"></span>
+          <input type="password" id="passwordRegister" placeholder="Password" />
+          <span id="passwordRegisterError" class="error-message"></span>
+          <input type="password" id="confirmPassword" placeholder="Confirm Password" />
+          <span id="confirmError" class="error-message"></span>
+          <button type="submit">Sign up</button>
+        </form>
+      </div>
+    </div>
   </body>
   <script src="../../js/loginUser.js"></script>
 </html>
