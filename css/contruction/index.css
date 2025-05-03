@@ -3,21 +3,18 @@
     padding: 0;
     margin: 0;
 }
-*{
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-}
-
-
 
 
 /* Phần tiêu đề của bài */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 .top-bar {
     background-color: #1295DB;
     color: white;
     font-size: 14px;
-    padding: 6px 0;
+    padding: 6px 10px;
 }
 
 .top-bar .container {
@@ -27,6 +24,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.contact-info {
+    margin-left: 500px;
 }
 
 .contact-info span {
@@ -39,19 +40,35 @@
     border-bottom: 1px solid #eee;
 }
 
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    margin-left: auto; /* Đẩy sang phải */
+}
+
+.login-btn,
+.signup-btn {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
 .main-header .container {
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 40px;
+    gap: 20px; /* Cho khoảng cách hợp lý giữa các phần */
 }
 
 .logo img {
     height: 60px;
     object-fit: contain;
-    padding-right: 175px;
 }
 
 .nav-menu {
@@ -59,7 +76,6 @@
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
-   
 }
 
 .nav-menu a {
@@ -73,8 +89,13 @@
 .nav-menu a.active {
     background-color: #008cdb;
     color: white;
-    padding: 8px 5px;
+    padding: 8px 12px;
     border-radius: 8px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
 }
 
 .search-box .search-btn {
@@ -86,6 +107,10 @@
     cursor: pointer;
     font-size: 16px;
 }
+.container .logo {
+    margin-right: 140px;
+}
+
 
 
 /* thân bài */
@@ -114,10 +139,6 @@ body {
     align-items: center;
     gap: 100px;
 }
-
-/* .heroText {
-    flex: 1;
-} */
 
 .heroText .font  {
     font-size: 75px;
@@ -436,6 +457,16 @@ body {
   }
   @media screen and (max-width: 768px) {
     
+    .contact-info{
+        display: none;
+    }
+    .contact-main {
+        display: flex;
+        justify-content: center; 
+        align-items: center; 
+        width: 100%; 
+        height: 36px;
+    }
     
     .contactSection {
         padding: 0 20px;

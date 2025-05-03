@@ -74,7 +74,7 @@ formRegister.addEventListener("submit", (e) => {
     localStorage.setItem("users", JSON.stringify(users));
     alert("Đăng ký thành công!");
     formRegister.reset();
-    document.getElementById("chk").checked = false; // chuyển về login
+    // document.getElementById("chk").checked = false; // chuyển về login
   }
 });
 
