@@ -57,6 +57,7 @@ formRegister.addEventListener("submit", (e) => {
 
   if (isValid) {
     const isExist = users.some(user => user.email === emailRegister.value);
+    console.log(isExist);
     if (isExist) {
       emailRegisterError.textContent = "Email đã tồn tại";
       emailRegisterError.style.display = "block";
