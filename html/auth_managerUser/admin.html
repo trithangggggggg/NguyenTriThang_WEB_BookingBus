@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Quản lý hệ thống đặt vé xe khách</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/auth_managerUser/admin.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <div class="logo">
+          <img src="../../html/bookTicket/img/anhvivu.png" alt="vivutoday.com" width="120" height="50">
+        </div>
+        <nav class="menu">
+          <a href="#chuyenxe" class="menu-item">
+            <i class="fas fa-bus"></i>
+            <span>Quản lý chuyến xe</span>
+          </a>
+          <a href="#xe" class="menu-item">
+            <i class="fas fa-truck"></i>
+            <span>Quản lý xe</span>
+          </a>
+          <a href="#ve" class="menu-item">
+            <i class="fas fa-ticket-alt"></i>
+            <span>Quản lý vé</span>
+          </a>
+          <a href="#khachhang" class="menu-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Quản lý khách hàng</span>
+          </a>
+          <a href="#taikhoan" class="menu-item">
+            <i class="fas fa-user-cog"></i>
+            <span>Quản lý tài khoản</span>
+          </a>
+          <a href="#thongke" class="menu-item">
+            <i class="fas fa-chart-bar"></i>
+            <span>Thống kê & báo cáo</span>
+          </a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <hr>
+        <div class="user-info">
+          <img src="https://storage.googleapis.com/a1aa/image/b326de03-1abd-4e2b-a5b8-da9340b00284.jpg" alt="User profile photo of a cat face" width="40" height="40">
+          <div class="user-details">
+            <p class="user-name">Nguyễn Trí Thắng</p>
+            <p class="user-role">Admin hệ thống</p>
+          </div>
+        </div>
+        <button class="logout-button">
+          <i class="fas fa-redo-alt"></i> Đăng xuất
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <h1 class="page-title">Quản lý hệ thống đặt vé xe khách</h1>
+
+      <!-- Quản lý chuyến xe -->
+      <section id="chuyenxe" class="content-section">
+        <h2 class="section-title">
+          <i class="fas fa-bus"></i> Quản lý chuyến xe
+        </h2>
+        <div class="content-box">
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã chuyến</th>
+                  <th>Tên nhà xe</th>
+                  <th>Tuyến đường</th>
+                  <th>Ngày giờ khởi hành</th>
+                  <th>Số ghế</th>
+                  <th>Giá vé</th>
+                  <th>Trạng thái chuyến</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CX001</td>
+                  <td>Nhà xe Hạnh Phúc</td>
+                  <td>Hà Nội - Hải Phòng</td>
+                  <td>2024-06-10 08:00</td>
+                  <td>29</td>
+                  <td>150,000₫</td>
+                  <td>
+                    <span class="status-badge status-running">
+                      <i class="fas fa-play-circle"></i> Đang chạy
+                    </span>
+                  </td>
+                  <td class="action-column">
+                    <button class="edit-button" title="Sửa chuyến">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="delete-button" title="Xóa chuyến">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>CX002</td>
+                  <td>Nhà xe An Bình</td>
+                  <td>Hà Nội - Quảng Ninh</td>
+                  <td>2024-06-11 14:30</td>
+                  <td>16</td>
+                  <td>120,000₫</td>
+                  <td>
+                    <span class="status-badge status-upcoming">
+                      <i class="far fa-clock"></i> Sắp chạy
+                    </span>
+                  </td>
+                  <td class="action-column">
+                    <button class="edit-button" title="Sửa chuyến">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="delete-button" title="Xóa chuyến">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>CX003</td>
+                  <td>Nhà xe Thành Công</td>
+                  <td>Hà Nội - Thanh Hóa</td>
+                  <td>2024-06-09 10:00</td>
+                  <td>45</td>
+                  <td>200,000₫</td>
+                  <td>
+                    <span class="status-badge status-canceled">
+                      <i class="fas fa-ban"></i> Hủy
+                    </span>
+                  </td>
+                  <td class="action-column">
+                    <button class="edit-button" title="Sửa chuyến">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="delete-button" title="Xóa chuyến">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="action-bar">
+            <button class="add-button">Thêm chuyến</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quản lý xe -->
+      <section id="xe" class="content-section">
+        <h2 class="section-title">
+          <i class="fas fa-truck"></i> Quản lý xe
+        </h2>
+        <div class="content-box">
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã xe / Biển số</th>
+                  <th>Loại xe</th>
+                  <th>Số ghế</th>
+                  <th>Tài xế phụ trách</th>
+                  <th>Trạng thái xe</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>29B-12345</td>
+                  <td>29 chỗ</td>
+                  <td>29</td>
+                  <td>Nguyễn Văn A</td>
+                  <td>
+                    <span class="status-badge status-active">
+                      <i class="fas fa-check-circle"></i> Đang hoạt động
+                    </span>
+                  </td>
+                  <td class="action-column">
+                    <button class="edit-button" title="Sửa xe">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="delete-button" title="Xóa xe">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>16B-54321</td>
+                  <td>16 chỗ</td>
+                  <td>16</td>
+                  <td>Trần Thị B</td>
+                  <td>
+                    <span class="status-badge status-maintenance">
+                      <i class="fas fa-tools"></i> Bảo trì
+                    </span>
+                  </td>
+                  <td class="action-column">
+                    <button class="edit-button" title="Sửa xe">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="delete-button" title="Xóa xe">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="action-bar">
+            <button class="add-button">Thêm xe</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quản lý vé -->
+      <section id="ve" class="content-section">
+        <h2 class="section-title">
+          <i class="fas fa-ticket-alt"></i> Quản lý vé
+        </h2>
+        <div class="content-box">
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã vé</th>
+                  <th>Mã chuyến</th>
+                  <th>Mã xe / Biển số</th>
+                  <th>Vị trí ghế</th>
+                  <th>Tên khách hàng</th>
+                  <th>Số điện thoại</th>
+                  <th>Điểm lên xe</th>
+                  <th>Điểm xuống xe</th>
+                  <th>Giá vé</th>
+                  <th>Trạng thái vé</th>
+                  <th>Thời gian đặt vé</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="small-text">
+                <tr>
+                  <td>V001</td>
+                  <td>CX001</td>
+                  <td>29B-12345</td>
+                  <td>12</td>
+                  <td>Lê Văn C</td>
+                  <td>0987654321</td>
+                  <td>Bến Mỹ Đình</td>
+                  <td>Bến Hải Phòng</td>
+                  <td>150,000₫</td>
+                  <td>
+                    <span class="status-badge status-paid">
+                      <i class="fas fa-check-circle"></i> Đã thanh toán
+                    </span>
+                  </td>
+                  <td>2024-06-05 09:30</td>
+                  <td class="action-column">
+                    <button class="edit-button" title="Sửa vé">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="cancel-button" title="Hủy vé">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>V002</td>
+                  <td>CX002</td>
+                  <td>16B-54321</td>
+                  <td>5</td>
+                  <td>Phạm Thị D</td>
+                  <td>0912345678</td>
+                  <td>Bến Gia Lâm</td>
+                  <td>Bến Quảng Ninh</td>
+                  <td>120,000₫</td>
+                  <td>
+                    <span class="status-badge status-voided">
+                      <i class="fas fa-ban"></i> Đã hủy
+                    </span>
+                  </td>
+                  <td>2024-06-06 15:00</td>
+                  <td class="action-column">
+                    <button class="edit-button" title="Sửa vé">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="cancel-button" title="Hủy vé">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="action-bar">
+            <button class="add-button">Thêm vé</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quản lý khách hàng -->
+      <section id="khachhang" class="content-section">
+        <h2 class="section-title">
+          <i class="fas fa-user-friends"></i> Quản lý khách hàng
+        </h2>
+        <div class="content-box">
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã khách hàng</th>
+                  <th>Tên khách hàng</th>
+                  <th>Số điện thoại</th>
+                  <th>Lịch sử đặt vé (Mã vé - Mã chuyến)</th>
+                  <th>Tổng tiền đã chi trả</th>
+                  <th>Điểm lên xe thường dùng</th>
+                  <th>Điểm xuống xe thường dùng</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="small-text">
+                <tr>
+                  <td>KH001</td>
+                  <td>Nguyễn Văn E</td>
+                  <td>0988123456</td>
+                  <td class="history-column">V001 - CX001, V005 - CX002</td>
+                  <td>270,000₫</td>
+                  <td>Bến Mỹ Đình</td>
+                  <td>Bến Hải Phòng</td>
+                  <td class="action-column">
+                    <button class="edit-button" title="Sửa khách hàng">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="delete-button" title="Xóa khách hàng">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>KH002</td>
+                  <td>Trần Thị F</td>
+                  <td>0912345679</td>
+                  <td class="history-column">V003 - CX003</td>
+                  <td>200,000₫</td>
+                  <td>Bến Gia Lâm</td>
+                  <td>Bến Quảng Ninh</td>
+                  <td class="action-column">
+                    <button class="edit-button" title="Sửa khách hàng">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="delete-button" title="Xóa khách hàng">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="action-bar">
+            <button class="add-button">Thêm khách hàng</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quản lý tài khoản admin / nhân viên -->
+      <section id="taikhoan" class="content-section">
+        <h2 class="section-title">
+          <i class="fas fa-user-cog"></i> Quản lý tài khoản admin / nhân viên
+        </h2>
+        <div class="content-box">
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên đăng nhập</th>
+                  <th>Họ tên nhân viên</th>
+                  <th>Vai trò</th>
+                  <th>Trạng thái tài khoản</th>
+                  <th>Đổi mật khẩu / Phân quyền</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="small-text">
+                <tr>
+                  <td>admin01</td>
+                  <td>Nguyễn Trí Thắng</td>
+                  <td>Admin chính</td>
+                  <td>
+                    <span class="status-badge status-enabled">
+                      <i class="fas fa-check-circle"></i> Hoạt động
+                    </span>
+                  </td>
+                  <td>
+                    <button class="password-button">Đổi mật khẩu</button>
+                    <button class="permission-button">Phân quyền</button>
+                  </td>
+                  <td class="action-column">
+                    <button class="delete-button" title="Xóa tài khoản">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>nvbanve01</td>
+                  <td>Trần Văn B</td>
+                  <td>Nhân viên bán vé</td>
+                  <td>
+                    <span class="status-badge status-disabled">
+                      <i class="fas fa-lock"></i> Tạm khóa
+                    </span>
+                  </td>
+                  <td>
+                    <button class="password-button">Đổi mật khẩu</button>
+                    <button class="permission-button">Phân quyền</button>
+                  </td>
+                  <td class="action-column">
+                    <button class="delete-button" title="Xóa tài khoản">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="action-bar">
+            <button class="add-button">Thêm tài khoản</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Thống kê & báo cáo -->
+      <section id="thongke" class="content-section">
+        <h2 class="section-title">
+          <i class="fas fa-chart-bar"></i> Thống kê & báo cáo
+        </h2>
+        <div class="stats-grid">
+          <div class="stats-card">
+            <p class="stats-label">Số vé đã bán trong ngày</p>
+            <p class="stats-value">120</p>
+          </div>
+          <div class="stats-card">
+            <p class="stats-label">Số vé đã bán trong tuần</p>
+            <p class="stats-value">850</p>
+          </div>
+          <div class="stats-card">
+            <p class="stats-label">Số vé đã bán trong tháng</p>
+            <p class="stats-value">3,400</p>
+          </div>
+          <div class="stats-card">
+            <p class="stats-label">Doanh thu tháng</p>
+            <p class="stats-value">1,200,000,000₫</p>
+          </div>
+        </div>
+
+        <div class="upcoming-trips">
+          <h3 class="subsection-title">Các chuyến sắp chạy</h3>
+          <div class="content-box">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã chuyến</th>
+                    <th>Tên nhà xe</th>
+                    <th>Tuyến đường</th>
+                    <th>Ngày giờ khởi hành</th>
+                    <th>Số ghế trống</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>CX002</td>
+                    <td>Nhà xe An Bình</td>
+                    <td>Hà Nội - Quảng Ninh</td>
+                    <td>2024-06-11 14:30</td>
+                    <td>8</td>
+                  </tr>
+                  <tr>
+                    <td>CX004</td>
+                    <td>Nhà xe Minh Tâm</td>
+                    <td>Hà Nội - Nam Định</td>
+                    <td>2024-06-12 09:00</td>
+                    <td>15</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
