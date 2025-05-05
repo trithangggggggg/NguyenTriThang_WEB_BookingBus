@@ -1,3 +1,4 @@
+
 // ===== ĐĂNG KÝ =====
 const formRegister = document.getElementById("formRegister");
 const userName = document.getElementById("userName");
@@ -57,7 +58,6 @@ formRegister.addEventListener("submit", (e) => {
 
   if (isValid) {
     const isExist = users.some(user => user.email === emailRegister.value);
-    console.log(isExist);
     if (isExist) {
       emailRegisterError.textContent = "Email đã tồn tại";
       emailRegisterError.style.display = "block";
@@ -68,17 +68,17 @@ formRegister.addEventListener("submit", (e) => {
       userId: Date.now(),
       userName: userName.value.trim(),
       email: emailRegister.value,
-      password: passwordRegister.value, // Ghi chú: cần mã hóa nếu dùng thực tế
+      password: passwordRegister.value, // Ghi chú: nên mã hóa trong thực tế
     };
 
     users.push(newUser);
     localStorage.setItem("users", JSON.stringify(users));
-    alert("Đăng ký thành công!");
+    Swal.fire("Thành công!", "Đăng ký thành công!", "success");
     formRegister.reset();
   }
 });
 
-// Clear lỗi khi người dùng bắt đầu nhập lại
+// Xóa lỗi khi người dùng nhập lại
 [userName, emailRegister, passwordRegister, confirmPassword].forEach(input => {
   input.addEventListener("input", () => {
     document.getElementById(`${input.id}Error`).style.display = "none";
@@ -86,89 +86,94 @@ formRegister.addEventListener("submit", (e) => {
 });
 
 
-// đăng nhập
-// Lấy elements từ DOM
+// ===== ĐĂNG NHẬP =====
 const formLogin = document.getElementById("formLogin");
 const emailLoginInput = document.getElementById("emailLogin");
 const passwordLoginInput = document.getElementById("passwordLogin");
 const emailLoginError = document.getElementById("emailLoginError");
 const passwordLoginError = document.getElementById("passwordLoginError");
 
-// Xử lý sự kiện submit form
 formLogin.addEventListener("submit", function (e) {
-    e.preventDefault();
+  e.preventDefault();
 
-    // Lấy giá trị từ input
-    const emailUser = emailLoginInput.value.trim();
-    const passwordUser = passwordLoginInput.value.trim();
-    let isValid = true;
+  const emailUser = emailLoginInput.value.trim();
+  const passwordUser = passwordLoginInput.value.trim();
+  let isValid = true;
 
-    // Reset lỗi
-    emailLoginError.textContent = "";
-    passwordLoginError.textContent = "";
-    emailLoginError.style.display = "none";
-    passwordLoginError.style.display = "none";
-    emailLoginInput.style.border = "";
-    passwordLoginInput.style.border = "";
+  emailLoginError.textContent = "";
+  passwordLoginError.textContent = "";
+  emailLoginError.style.display = "none";
+  passwordLoginError.style.display = "none";
+  emailLoginInput.style.border = "";
+  passwordLoginInput.style.border = "";
 
-    // Validate email
-    if (!emailUser) {
-        emailLoginError.textContent = "Vui lòng nhập email";
-        emailLoginError.style.display = "block";
-        emailLoginInput.style.border = "1px solid red";
-        isValid = false;
-    }
+  if (!emailUser) {
+    emailLoginError.textContent = "Vui lòng nhập email";
+    emailLoginError.style.display = "block";
+    emailLoginInput.style.border = "1px solid red";
+    isValid = false;
+  }
 
-    // Validate password
-    if (!passwordUser) {
-        passwordLoginError.textContent = "Vui lòng nhập mật khẩu";
-        passwordLoginError.style.display = "block";
-        passwordLoginInput.style.border = "1px solid red";
-        isValid = false;
-    }
+  if (!passwordUser) {
+    passwordLoginError.textContent = "Vui lòng nhập mật khẩu";
+    passwordLoginError.style.display = "block";
+    passwordLoginInput.style.border = "1px solid red";
+    isValid = false;
+  }
 
-    if (!isValid) return;
+  if (!isValid) return;
 
-    // Lấy dữ liệu người dùng từ localStorage
-    const userLocal = JSON.parse(localStorage.getItem("users")) || [];
+  // ==== Admin login trước ====
+  if (emailUser === "nhom6@gmail.com" && passwordUser === "161616") {
+    Swal.fire({
+      position: "top-end",
+      icon: "success",
+      title: "Đăng nhập Admin thành công!",
+      showConfirmButton: false,
+      timer: 1000
+    });
 
-    // Tìm user trùng khớp
-    const foundUser = userLocal.find(user =>
-        user.email === emailUser &&
-        user.password === passwordUser
-    );
+    setTimeout(() => {
+      window.location.href = "../auth_managerUser/admin.html";
+    }, 1000);
+    return;
+  }
 
-    if (foundUser) {
-        // Lưu thông tin đăng nhập
-        localStorage.setItem("currentUser", JSON.stringify(foundUser));
+  // ==== Kiểm tra người dùng thường ====
+  const userLocal = JSON.parse(localStorage.getItem("users")) || [];
+  const foundUser = userLocal.find(user =>
+    user.email === emailUser &&
+    user.password === passwordUser
+  );
 
-        // Thông báo thành công
-        Swal.fire({
-            position: "top-end",
-            icon: "success",
-            title: "Login success!",
-            showConfirmButton: false,
-            timer: 500
-        });
+  if (foundUser) {
+    localStorage.setItem("currentUser", JSON.stringify(foundUser));
 
-        // Chuyển hướng sau 1s
-        setTimeout(() => {
-          window.location.href = "../homaPage/homepage.html";
-        }, 1000);
-    } else {
-        passwordLoginError.textContent = "Email hoặc mật khẩu không chính xác";
-        passwordLoginError.style.display = "block";
-        passwordLoginInput.style.border = "1px solid red";
-    }
+    Swal.fire({
+      position: "top-end",
+      icon: "success",
+      title: "Đăng nhập thành công!",
+      showConfirmButton: false,
+      timer: 500
+    });
+
+    setTimeout(() => {
+      window.location.href = "../homaPage/homepage.html";
+    }, 1000);
+  } else {
+    passwordLoginError.textContent = "Email hoặc mật khẩu không chính xác";
+    passwordLoginError.style.display = "block";
+    passwordLoginInput.style.border = "1px solid red";
+  }
 });
 
 // Ẩn lỗi khi người dùng nhập lại
 emailLoginInput.addEventListener("input", () => {
-    emailLoginError.style.display = "none";
-    emailLoginInput.style.border = "";
+  emailLoginError.style.display = "none";
+  emailLoginInput.style.border = "";
 });
 
 passwordLoginInput.addEventListener("input", () => {
-    passwordLoginError.style.display = "none";
-    passwordLoginInput.style.border = "";
+  passwordLoginError.style.display = "none";
+  passwordLoginInput.style.border = "";
 });
