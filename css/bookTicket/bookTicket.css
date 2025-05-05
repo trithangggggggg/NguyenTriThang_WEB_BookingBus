@@ -240,16 +240,18 @@
 .sidebar {
     width: 30%;
     max-width: 300px;
-    background-color: #f5f5f5;
     border: 1px solid #ccc;
     padding: 15px;
     border-radius: 10px;
+    padding-left: 3%;
+    padding-top: 3%;
 }
 
 .sidebar h3 {
     font-size: 16px;
     margin-bottom: 10px;
     font-weight: bold;
+    opacity: 0.7;
 }
 
 .sidebar label {
@@ -257,17 +259,101 @@
     line-height: 24px;
 }
 
-.sidebar input[type="range"] {
+/* Style cho slider */
+.slider-container {
+    position: relative;
     width: 100%;
-    margin: 10px 0;
+    height: 20px; /* Tăng chiều cao để có không gian cho nhãn bên dưới */
+    margin: 20px 0; /* Đảm bảo khoảng cách trên dưới */
 }
 
-.time-range,
-.price-range {
-    display: flex;
-    justify-content: space-between;
+.slider-track {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #ddd;
+    top: 10px; /* Căn giữa theo chiều dọc */
+    border-radius: 1px;
+}
+
+.slider-range {
+    position: absolute;
+    height: 2px;
+    background-color: #54b3e7;
+    top: 10px; /* Đồng bộ với track */
+    border-radius: 1px;
+    left: 8px; /* Điều chỉnh để không vượt qua nút kéo */
+    width: calc(100% - 16px); /* Đảm bảo không vượt ra ngoài */
+}
+
+.slider-thumb {
+    position: absolute;
+    width: 16px; /* Thu nhỏ nút kéo để khớp với hình ảnh */
+    height: 16px;
+    background-color: #fff;
+    border: 2px solid #1190D4;
+    border-radius: 50%;
+    top: 10px; /* Đồng bộ với track */
+    transform: translateY(-50%) translateX(-50%);
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.slider-thumb:hover {
+    transform: translateY(-50%) translateX(-50%) scale(1.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.slider-thumb.left {
+    left: 0;
+}
+
+.slider-thumb.right {
+    left: 100%;
+}
+
+.label {
+    position: absolute;
+    bottom: -20px; /* Đặt nhãn bên dưới */
     font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #565656;
+}
+
+.left-label {
+    left: 0;
+    transform: translateX(0); /* Căn trái */
+}
+
+.right-label {
+    right: 0;
+    transform: translateX(0); /* Căn phải */
+}
+
+.search-car{
+    width: 95%;
+    height: 5%;
+    border-radius: 4px;
+    border: 2px solid rgb(221, 221, 220);
+    
+}
+
+.delete-selected{
+    width: 60%;
+    height: 6%;
+    margin-left: 10%;
+    border: none;
+    border-radius: 4px;
+
+}
+
+.price-slider .slider-range {
+    width: calc(100% - 16px);
+}
+
+.price-slider .right-label {
+    content: "2.000.000";
 }
 
 .content {
@@ -365,6 +451,7 @@
     font-size: 14px;
     line-height: 20px;
     text-align: center;
+    color: rgb(56, 156, 249);
 }
 
 .duration {
@@ -372,6 +459,11 @@
     flex-direction: column;
     align-items: center;
     gap: 5px;
+}
+
+.duration span {
+    font-style: italic;
+    opacity: 0.6;
 }
 
 .trip-details {
@@ -581,36 +673,35 @@
 }
 
 /* Responsive cho Tablet (≤768px) */
-/* Responsive cho Tablet (≤768px) */
 @media (max-width: 768px) {
     .orderContainer {
-        flex-direction: column; /* Xếp chồng sidebar và nội dung chính */
+        flex-direction: column;
     }
 
     .sidebar {
-        display: none; /* Ẩn sidebar trên tablet, theo ảnh không thấy sidebar */
+        display: none;
     }
 
     .content {
-        width: 100%; /* Nội dung chính chiếm toàn bộ chiều rộng */
+        width: 100%;
     }
 
     .search-container {
-        flex-direction: column; /* Xếp chồng các ô nhập trong thanh tìm kiếm */
+        flex-direction: column;
         flex-wrap: nowrap;
         gap: 10px;
     }
 
     .search-box,
     .search-btn-main {
-        width: 100%; /* Ô nhập và nút tìm kiếm chiếm toàn bộ chiều rộng */
+        width: 100%;
         max-width: 100%;
-        height: 70px; /* Giảm chiều cao cho phù hợp tablet */
+        height: 70px;
         font-size: 14px;
     }
 
     .contact {
-        flex-direction: row; /* Giữ hình ảnh và thông tin nằm ngang trên tablet */
+        flex-direction: row;
         align-items: flex-start;
         text-align: left;
         gap: 15px;
@@ -627,7 +718,7 @@
     }
 
     .time-go-to {
-        flex-direction: row; /* Giữ thời gian và địa điểm nằm ngang */
+        flex-direction: row;
         justify-content: space-between;
         align-items: center;
         gap: 10px;
@@ -638,7 +729,7 @@
     }
 
     .trip-action {
-        align-items: flex-end; /* Căn giá và nút "Chọn xe" sang phải */
+        align-items: flex-end;
         margin-top: 0;
     }
 
@@ -655,16 +746,16 @@
     .footer-row-1,
     .footer-row-2,
     .footer-row-3 {
-        grid-template-columns: repeat(2, 1fr); /* Footer xếp thành 2 cột */
+        grid-template-columns: repeat(2, 1fr);
         gap: 15px;
     }
 
     .footer-row-1 .col-span-2 {
-        grid-column: span 1; /* Điều chỉnh cho tablet */
+        grid-column: span 1;
     }
 
     .hamburger {
-        display: block; /* Hiển thị hamburger menu */
+        display: block;
     }
 
     .nav-menu {
@@ -704,11 +795,11 @@
     }
 
     .sidebar {
-        display: none; 
+        display: none;
     }
 
     .content {
-        width: 100%; 
+        width: 100%;
     }
 
     .search-container {
@@ -719,9 +810,9 @@
 
     .search-box,
     .search-btn-main {
-        width: 100%; 
+        width: 100%;
         max-width: 100%;
-        height: 60px; 
+        height: 60px;
         font-size: 12px;
     }
 
@@ -730,21 +821,21 @@
     }
 
     .trip-card {
-        padding: 10px; 
+        padding: 10px;
         margin-bottom: 15px;
     }
 
     .contact {
-        display: block; 
+        display: block;
     }
 
     .trip-image {
-        float: left; 
-        margin-right: 10px; 
+        float: left;
+        margin-right: 10px;
     }
 
     .trip-image img {
-        width: 50px; 
+        width: 50px;
         height: 50px;
     }
 
@@ -752,11 +843,11 @@
     }
 
     .trip-header {
-        display: block; 
+        display: block;
     }
 
     .bus-name {
-        font-size: 14px; 
+        font-size: 14px;
     }
 
     .rating {
@@ -773,12 +864,12 @@
     }
 
     .time-go-to {
-        display: block; 
+        display: block;
         margin: 5px 0;
     }
 
     .time-info {
-        display: inline-block; 
+        display: inline-block;
         vertical-align: middle;
     }
 
@@ -801,7 +892,7 @@
     }
 
     .duration img {
-        width: 30px; 
+        width: 30px;
         height: 12px;
     }
 
@@ -816,7 +907,7 @@
 
     .trip-action {
         display: block;
-        text-align: right; 
+        text-align: right;
     }
 
     .price {
@@ -832,7 +923,6 @@
         font-size: 12px;
     }
 
-    /* Điều chỉnh footer: căn trái, thu nhỏ */
     .footer-row-1,
     .footer-row-2,
     .footer-row-3 {
@@ -841,7 +931,7 @@
     }
 
     .footer-column {
-        text-align: left; 
+        text-align: left;
     }
 
     .footer-column h4 {
@@ -871,7 +961,7 @@
     }
 
     .hamburger {
-        display: block; /* Hiển thị hamburger menu */
+        display: block;
     }
 
     .nav-menu {
