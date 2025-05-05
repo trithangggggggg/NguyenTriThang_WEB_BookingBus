@@ -1,6 +1,7 @@
 body {
   font-family: "Roboto", sans-serif;
 }
+
 .header-wrapper {
   background: #ffffff01;
   border-bottom: 2px solid rgba(0, 0, 0, 0.15);
@@ -61,6 +62,12 @@ body {
   white-space: nowrap;
 }
 
+.login-btn:hover,
+.signup-btn:hover {
+  background-color: white;
+  color: #1295DB;
+}
+
 .main-header .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -103,13 +110,17 @@ body {
 }
 
 .search-box .search-btn {
-  background-color: orange;
+  background-color: #f5a623;
   border: none;
   color: white;
   padding: 10px;
   border-radius: 6px;
   cursor: pointer;
   font-size: 16px;
+}
+
+.search-box .search-btn:hover {
+  background-color: #e69500;
 }
 
 .container .logo {
@@ -193,19 +204,52 @@ body {
 .overlay.active {
   display: block;
 }
+
 .main-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1rem;
 }
-.header-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #333;
-  text-align: center;
-  margin-bottom: 2rem;
+
+.title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
 }
-.bus-card {
+
+.title-bar {
+  width: 4px;
+  height: 40px;
+  background-color: #f28c38;
+  margin-right: 10px;
+}
+
+.title-text {
+  display: flex;
+  align-items: center;
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.title-text span:first-child {
+  color: #f28c38;
+  margin-right: 5px;
+}
+
+.title-text span:last-child {
+  color: #000000;
+}
+
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 260px);
+  gap: 12px;
+  justify-content: center;
+}
+
+.station-card {
   background-color: #fff;
   border: none;
   border-radius: 15px;
@@ -213,35 +257,43 @@ body {
   transition: transform 0.2s ease-in-out;
   overflow: hidden;
 }
-.bus-card:hover {
+
+.station-card:hover {
   transform: translateY(-5px);
 }
-.bus-card-img {
+
+.station-card-img {
   width: 100%;
   height: 180px;
   object-fit: cover;
   border-top-left-radius: 15px;
   border-top-right-radius: 15px;
 }
-.bus-card-body {
+
+.station-info {
   padding: 1rem;
+  text-align: left;
 }
-.bus-card-title {
+
+.station-info h3 {
   font-size: 1.2rem;
   font-weight: 600;
   color: #007bff;
   margin-bottom: 0.5rem;
 }
-.bus-card-text {
+
+.station-info p {
   font-size: 0.9rem;
   color: #666;
   line-height: 1.4;
 }
+
 .pagination-container {
   display: flex;
   justify-content: center;
   margin: 2rem 0;
 }
+
 .pagination-btn {
   width: 40px;
   height: 40px;
@@ -256,14 +308,17 @@ body {
   margin: 0 5px;
   transition: background-color 0.3s;
 }
+
 .pagination-btn:hover {
   background-color: #e9ecef;
 }
+
 .pagination-btn.active {
   background-color: #007bff;
   color: #fff;
   border-color: #007bff;
 }
+
 .description-section {
   padding: 1.5rem;
   border-radius: 10px;
@@ -272,6 +327,7 @@ body {
   color: #333;
   font-weight: 500;
 }
+
 .footer {
   background-color: #fff7f5;
   padding: 20px 0;
@@ -386,16 +442,16 @@ body {
     font-size: 0.8125rem;
     padding: 4px 8px;
   }
-  .nav-menu .search-btn {
+  .search-box .search-btn {
     padding: 4px 8px;
   }
-  .bus-card-img {
+  .station-card-img {
     height: 160px;
   }
-  .bus-card-title {
+  .station-info h3 {
     font-size: 1rem;
   }
-  .bus-card-text {
+  .station-info p {
     font-size: 0.8125rem;
   }
   .pagination-btn {
@@ -463,20 +519,20 @@ body {
     font-size: 0.6875rem;
     padding: 3px 6px;
   }
-  .nav-menu .search-btn {
+  .search-box .search-btn {
     padding: 3px 6px;
     font-size: 0.75rem;
   }
-  .bus-card-img {
+  .station-card-img {
     height: 140px;
   }
-  .bus-card-title {
+  .station-info h3 {
     font-size: 0.875rem;
   }
-  .bus-card-text {
+  .station-info p {
     font-size: 0.75rem;
   }
-  .bus-card-body {
+  .station-info {
     padding: 0.5rem;
   }
   .pagination-btn {
