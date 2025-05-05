@@ -75,7 +75,6 @@ formRegister.addEventListener("submit", (e) => {
     localStorage.setItem("users", JSON.stringify(users));
     alert("Đăng ký thành công!");
     formRegister.reset();
-    // document.getElementById("chk").checked = false; // chuyển về login
   }
 });
 
@@ -153,9 +152,9 @@ formLogin.addEventListener("submit", function (e) {
         });
 
         // Chuyển hướng sau 1s
-        // setTimeout(() => {
-        //     window.location.href = "";
-        // }, 1000);
+        setTimeout(() => {
+          window.location.href = "../homaPage/homepage.html";
+        }, 1000);
     } else {
         passwordLoginError.textContent = "Email hoặc mật khẩu không chính xác";
         passwordLoginError.style.display = "block";

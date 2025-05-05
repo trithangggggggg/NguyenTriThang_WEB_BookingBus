@@ -1,3 +1,9 @@
+
+function loginAccount() {
+    window.location.href = '../auth_managerUser/loginUser.html';
+    
+}
+
 function toggleMenu() {
     const menu = document.getElementById('menu');
     const overlay = document.getElementById('overlay');
