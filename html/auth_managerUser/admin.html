@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/auth_managerUser/admin.css">
-
 </head>
 
 <body>
@@ -266,39 +265,47 @@
           <form id="add-trip-form">
             <div>
               <label for="trip-id">Mã chuyến</label>
-              <input type="text" id="trip-id" placeholder="VD: CX004" required>
+              <input type="text" id="trip-id" placeholder="VD: CX004">
+              <span class="error-message" id="trip-id-error"></span>
             </div>
             <div>
               <label for="bus-company">Tên nhà xe</label>
-              <input type="text" id="bus-company" placeholder="VD: Nhà xe Minh Tâm" required>
+              <input type="text" id="bus-company" placeholder="VD: Nhà xe Minh Tâm">
+              <span class="error-message" id="bus-company-error"></span>
             </div>
             <div>
               <label for="route-start">Tuyến đường bắt đầu</label>
-              <input type="text" id="route-start" placeholder="VD: Hà Nội" required>
+              <input type="text" id="route-start" placeholder="VD: Hà Nội">
+              <span class="error-message" id="route-start-error"></span>
             </div>
             <div>
               <label for="route-end">Tuyến đường kết thúc</label>
-              <input type="text" id="route-end" placeholder="VD: Nam Định" required>
+              <input type="text" id="route-end" placeholder="VD: Nam Định">
+              <span class="error-message" id="route-end-error"></span>
             </div>
             <div>
               <label for="departure-time">Ngày giờ khởi hành</label>
-              <input type="datetime-local" id="departure-time" required>
+              <input type="datetime-local" id="departure-time">
+              <span class="error-message" id="departure-time-error"></span>
             </div>
             <div>
               <label for="seats">Số ghế</label>
-              <input type="number" id="seats" placeholder="VD: 29" min="1" required>
+              <input type="number" id="seats" placeholder="VD: 29" min="1">
+              <span class="error-message" id="seats-error"></span>
             </div>
             <div>
               <label for="price">Giá vé (₫)</label>
-              <input type="number" id="price" placeholder="VD: 150000" min="0" required>
+              <input type="number" id="price" placeholder="VD: 150000" min="0">
+              <span class="error-message" id="price-error"></span>
             </div>
             <div>
               <label for="status">Trạng thái chuyến</label>
-              <select id="status" required>
+              <select id="status">
                 <option value="upcoming">Sắp chạy</option>
                 <option value="running">Đang chạy</option>
                 <option value="canceled">Hủy</option>
               </select>
+              <span class="error-message" id="status-error"></span>
             </div>
             <div class="form-buttons">
               <button type="submit" class="submit-button" id="submit-button">Thêm chuyến</button>

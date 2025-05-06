@@ -23,7 +23,8 @@ document.addEventListener('DOMContentLoaded', function () {
             busCompany: 'Nhà xe Thành Công',
             route: 'Hà Nội - Thanh Hóa',
             departureTime: '2024-06-09 10:00',
-            seats: 45, price: '200,000₫',
+            seats: 45,
+            price: '200,000₫',
             status: 'canceled'
         }
     ];
@@ -100,12 +101,16 @@ document.addEventListener('DOMContentLoaded', function () {
             username: 'admin01',
             fullName: 'Nguyễn Trí Thắng',
             role: 'Admin chính',
+            email: 'thang@gmail.com',
+            password: '010101',
             status: 'enabled'
         },
         {
             username: 'nvbanve01',
             fullName: 'Trần Văn B',
             role: 'Nhân viên bán vé',
+            email: 'locne@gmail.com',
+            password: '020202',
             status: 'disabled'
         }
     ];
@@ -348,9 +353,42 @@ document.addEventListener('DOMContentLoaded', function () {
     function hideModal() {
         modalOverlay.style.display = 'none';
         addTripForm.reset();
+        clearErrorMessages();
         modalTitle.textContent = 'Thêm chuyến xe mới';
         submitButton.textContent = 'Thêm chuyến';
-        editIndex = -1; // Reset về chế độ thêm
+        editIndex = -1;
+    }
+
+    function clearErrorMessages() {
+        const errorMessages = document.querySelectorAll('.error-message');
+        errorMessages.forEach(error => error.textContent = '');
+    }
+
+    function validateForm() {
+        let isValid = true;
+        clearErrorMessages();
+
+        const fields = [
+            { id: 'trip-id', message: 'Vui lòng nhập mã chuyến' },
+            { id: 'bus-company', message: 'Vui lòng nhập tên nhà xe' },
+            { id: 'route-start', message: 'Vui lòng nhập điểm bắt đầu' },
+            { id: 'route-end', message: 'Vui lòng nhập điểm kết thúc' },
+            { id: 'departure-time', message: 'Vui lòng chọn ngày giờ khởi hành' },
+            { id: 'seats', message: 'Vui lòng nhập số ghế' },
+            { id: 'price', message: 'Vui lòng nhập giá vé' },
+            { id: 'status', message: 'Vui lòng chọn trạng thái chuyến' }
+        ];
+
+        fields.forEach(field => {
+            const input = document.querySelector(`#${field.id}`);
+            const errorElement = document.querySelector(`#${field.id}-error`);
+            if (!input.value.trim()) {
+                errorElement.textContent = field.message;
+                isValid = false;
+            }
+        });
+
+        return isValid;
     }
 
     function editTrip(index) {
@@ -377,12 +415,30 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function deleteTrip(index) {
-        if (confirm(`Bạn có chắc muốn xóa chuyến ${trips[index].tripId}?`)) {
-            trips.splice(index, 1);
-            localStorage.setItem('trips', JSON.stringify(trips));
-            renderTrips();
-            renderUpcomingTrips();
-        }
+        Swal.fire({
+            title: 'Xác nhận xóa',
+            text: `Bạn có chắc muốn xóa chuyến ${trips[index].tripId}?`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Xóa',
+            cancelButtonText: 'Hủy'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                trips.splice(index, 1);
+                localStorage.setItem('trips', JSON.stringify(trips));
+                renderTrips();
+                renderUpcomingTrips();
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công',
+                    text: 'Chuyến xe đã được xóa!',
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+            }
+        });
     }
 
     addTripButton.onclick = function () {
@@ -390,6 +446,7 @@ document.addEventListener('DOMContentLoaded', function () {
         submitButton.textContent = 'Thêm chuyến';
         editIndex = -1;
         addTripForm.reset();
+        clearErrorMessages();
         showModal();
     };
 
@@ -401,8 +458,24 @@ document.addEventListener('DOMContentLoaded', function () {
         hideModal();
     };
 
+    // Xóa thông báo lỗi khi người dùng nhập dữ liệu
+    const inputs = document.querySelectorAll('#add-trip-form input, #add-trip-form select');
+    inputs.forEach(input => {
+        input.addEventListener('input', function () {
+            const errorElement = document.querySelector(`#${input.id}-error`);
+            if (errorElement) {
+                errorElement.textContent = '';
+            }
+        });
+    });
+
     addTripForm.onsubmit = function (event) {
         event.preventDefault();
+
+        if (!validateForm()) {
+            return;
+        }
+
         let routeStart = document.querySelector('#route-start').value;
         let routeEnd = document.querySelector('#route-end').value;
         let newTrip = {
@@ -416,10 +489,8 @@ document.addEventListener('DOMContentLoaded', function () {
         };
 
         if (editIndex === -1) {
-            // Thêm mới
             trips.push(newTrip);
         } else {
-            // Cập nhật
             trips[editIndex] = newTrip;
         }
 
