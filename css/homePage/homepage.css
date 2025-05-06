@@ -718,3 +718,66 @@ body {
         display: block;
     }
 }
+
+
+
+/* cái đăng nhập đăng xuất thông tin người dùng */
+.auth-buttons {
+    position: relative;
+    display: inline-block;
+  }
+
+  .user-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #333;
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: white;
+    min-width: 200px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    z-index: 1000;
+  }
+
+  .dropdown-menu.active {
+    display: block;
+  }
+
+  .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .dropdown-menu a:last-child {
+    border-bottom: none;
+  }
+
+  .dropdown-menu a i {
+    margin-right: 10px;
+    color: #666;
+  }
+
+  .dropdown-menu a:hover {
+    background-color: #f5f5f5;
+  }
+
+  .dropdown-menu a.logout {
+    color: #ff4d4d;
+  }
+
+  .dropdown-menu a.logout:hover {
+    background-color: #ffe6e6;
+  }

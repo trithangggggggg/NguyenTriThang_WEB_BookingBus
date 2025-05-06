@@ -23,7 +23,15 @@
             </div>
             <div class="auth-buttons">
                 <button class="login-btn" onclick="loginAccount()" id="login-btn">Đăng Nhập</button>
-                <!-- <span>👤 Account: <span id="currentUser"></span></span> -->
+                <span style="display: none;">
+                    <button class="user-icon" id="user-icon"><i class="fa-solid fa-user"></i></button> 
+                    <span id="currentUser"></span>
+                    
+                    <div class="dropdown-menu" id="dropdown-menu">
+                      <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
+                      <a href="#" class="logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+                    </div>
+                  </span>
             </div>
         </div>
     </div>
@@ -551,6 +559,7 @@
         </div>
     </div>
     <script src="../../js/homePage/homepage.js"></script>
+    <script src="../../js/adminAccount.js"></script>
 </body>
 
 </html>

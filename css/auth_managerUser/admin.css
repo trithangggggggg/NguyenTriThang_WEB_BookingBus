@@ -481,3 +481,172 @@ body {
   margin-top: 4px;
   display: block;
 }
+
+
+#account-modal.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+#account-modal.modal-overlay[style*="display: flex"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal Box */
+.modal-box {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 520px;
+  min-height: 400px; /* Ensure enough height for content */
+  padding: 24px;
+  margin: auto; /* Center within flex container */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+#account-modal.modal-overlay[style*="display: flex"] .modal-box {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Modal Title */
+#account-modal-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 20px;
+  text-align: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Form Styling */
+#account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%; /* Ensure form takes full width */
+  max-width: 400px; /* Limit form width for balance */
+  margin: 0 auto; /* Center form horizontally */
+}
+
+/* Form Labels */
+#account-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #2d3748;
+}
+
+/* Form Inputs and Select */
+#account-form input,
+#account-form select {
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #1a202c;
+  background: #f9fbfd;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+#account-form input:focus,
+#account-form select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  background: #ffffff;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Form Buttons */
+.form-actions button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#account-submit {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+  border: none;
+}
+
+#account-submit:hover {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+#account-cancel {
+  background: #f1f5f9;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+#account-cancel:hover {
+  background: #e5e7eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .modal-box {
+      width: 90%;
+      padding: 20px;
+      min-height: 350px;
+  }
+
+  #account-modal-title {
+      font-size: 1.4rem;
+  }
+
+  #account-form {
+      max-width: 100%;
+  }
+
+  #account-form label {
+      font-size: 0.9rem;
+  }
+
+  #account-form input,
+  #account-form select {
+      font-size: 0.95rem;
+      padding: 8px 12px;
+  }
+
+  .form-actions button {
+      padding: 8px 16px;
+      font-size: 0.95rem;
+  }
+}

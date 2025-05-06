@@ -107,12 +107,19 @@ formLogin.addEventListener("submit", function (e) {
   emailLoginInput.style.border = "";
   passwordLoginInput.style.border = "";
 
+ 
   if (!emailUser) {
     emailLoginError.textContent = "Vui lòng nhập email";
     emailLoginError.style.display = "block";
     emailLoginInput.style.border = "1px solid red";
     isValid = false;
+  } else if (!validateEmail(emailUser)) {
+    emailLoginError.textContent = "Email không đúng định dạng";
+    emailLoginError.style.display = "block";
+    emailLoginInput.style.border = "1px solid red";
+    isValid = false;
   }
+  
 
   if (!passwordUser) {
     passwordLoginError.textContent = "Vui lòng nhập mật khẩu";
@@ -123,21 +130,31 @@ formLogin.addEventListener("submit", function (e) {
 
   if (!isValid) return;
 
-  // ==== Admin login trước ====
-  if (emailUser === "nhom6@gmail.com" && passwordUser === "161616") {
-    Swal.fire({
-      position: "top-end",
-      icon: "success",
-      title: "Đăng nhập Admin thành công!",
-      showConfirmButton: false,
-      timer: 1000
-    });
+  // ====Admin trước====hđhdhdh
+  // ====Admin trước====
+const adminLocal = JSON.parse(localStorage.getItem("accounts")) || [];
+const foundAdmin = adminLocal.find(admin =>
+  admin.email === emailUser &&
+  admin.password === passwordUser &&
+  admin.role === "Admin chính" &&
+  admin.status === "enabled"
+);
 
-    setTimeout(() => {
-      window.location.href = "../auth_managerUser/admin.html";
-    }, 1000);
-    return;
-  }
+if (foundAdmin) {
+  Swal.fire({
+    position: "top-end",
+    icon: "success",
+    title: "Đăng nhập Admin thành công!",
+    showConfirmButton: false,
+    timer: 1000
+  });
+
+  setTimeout(() => {
+    window.location.href = "../auth_managerUser/admin.html";
+  }, 1000);
+  return;
+}
+
 
   // ==== Kiểm tra người dùng thường ====
   const userLocal = JSON.parse(localStorage.getItem("users")) || [];
