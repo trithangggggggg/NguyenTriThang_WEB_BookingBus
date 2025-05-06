@@ -13,11 +13,6 @@
   margin: 0;
   padding: 0;
 }
-
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
 .top-bar {
   background-color: #1295DB;
   color: white;
@@ -30,9 +25,21 @@ body {
   margin: 0 auto;
   padding: 0 10px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   flex-wrap: nowrap;
+}
+
+.contact-info {
+  margin-left: 500px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.contact-info span {
+  margin-left: 10px;
+  white-space: nowrap;
 }
 
 .main-header {
@@ -59,6 +66,12 @@ body {
   font-size: 14px;
   transition: all 0.3s ease;
   white-space: nowrap;
+}
+
+.login-btn:hover,
+.signup-btn:hover {
+  background-color: white;
+  color: #1295DB;
 }
 
 .main-header .container {
@@ -98,11 +111,12 @@ body {
 }
 
 .search-box {
-  display: none;
+  display: flex;
+  align-items: center;
 }
 
 .search-box .search-btn {
-  background-color: orange;
+  background-color: #f5a623;
   border: none;
   color: white;
   padding: 10px;
@@ -111,8 +125,12 @@ body {
   font-size: 16px;
 }
 
+.search-box .search-btn:hover {
+  background-color: #e69500;
+}
+
 .container .logo {
-  margin-left: auto;
+  margin-right: 140px;
 }
 
 .menu-toggle {
@@ -147,30 +165,16 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.menu-header .search-box {
-  display: flex;
-  width: 100%;
-  margin-right: 10px;
-}
-
-.menu-header .search-box .search-btn {
-  padding: 8px;
-  font-size: 14px;
-  background-color: var(--accent-color);
-  border-radius: 4px;
-}
-
 .menu-header input {
   width: 100%;
-  padding: 8px;
+  padding: 10px;
   border: none;
-  border-radius: 4px;
-  font-size: 14px;
-  margin-right: 10px;
+  border-radius: 5px;
+  font-size: 16px;
 }
 
 .menu-header .search-icon {
-  margin-left: -25px;
+  margin-left: -30px;
   color: #666;
 }
 
@@ -190,11 +194,6 @@ body {
   text-decoration: none;
   font-size: 18px;
   font-weight: 500;
-  transition: background-color 0.3s ease;
-}
-
-.menu-list li a:hover {
-  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .overlay {
@@ -211,7 +210,6 @@ body {
 .overlay.active {
   display: block;
 }
-
 .busStations {
   width: 100%;
   position: relative;

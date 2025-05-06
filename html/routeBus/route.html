@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyến Đường</title>
+    <link rel="stylesheet" href="../../css/route/route.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="../../js/route/routebus.js" defer></script>
+  </head>
+  <body>
+    <div class="main">
+      <div class="top-bar">
+        <div class="container">
+          <span><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn Quốc</span>
+          <div class="contact-info">
+            <span><i class="fa-solid fa-square-envelope"></i> info.vivutoday@gmail.com</span>
+            <span>|</span>
+            <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
+          </div>
+          <div class="auth-buttons">
+            <button class="login-btn">Đăng Nhập</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      <div class="offcanvas-menu" id="menu">
+        <div class="menu-header">
+          <input type="text" placeholder="Tìm kiếm">
+          <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+        </div>
+        <ul class="menu-list">
+          <li><a href="../homaPage/homepage.html">Trang chủ</a></li>
+          <li><a href="../contruction/contruction.html">Giới thiệu</a></li>
+          <li><a href="../busOperator/busOperator.html">Thông tin nhà xe</a></li>
+          <li><a href="../busStations/busStations.html">Bến xe</a></li>
+          <li><a href="../routeBus/route.html">Tuyến đường</a></li>
+          <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
+        </ul>
+      </div>
+      <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+      <div class="main-header">
+        <div class="container">
+          <div class="logo">
+            <img src="./img/066f63f44ea85a00f27446bbac7d894f7174da9b.png" alt="logo" />
+          </div>
+          <div class="nav-menu" id="navMenu">
+            <a href="../homaPage/homepage.html">TRANG CHỦ</a>
+            <a href="../contruction/contruction.html">GIỚI THIỆU</a>
+            <a href="../busOperator/busOperator.html">THÔNG TIN NHÀ XE</a>
+            <a href="../busStations/busStations.html">BẾN XE</a>
+            <a href="../routeBus/route.html" class="active">TUYẾN ĐƯỜNG</a>
+            <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
+          </div>
+          <div class="search-box">
+            <button class="search-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="main-container">
+        <h2><span class="highlight">|</span>Tuyến Đường</h2>
+        <div class="station-grid" id="station-grid">
+          <!-- Các thẻ station-card -->
+          <div class="station-card">
+            <img src="./img/1.png" alt="Bến xe" />
+            <div class="station-info">
+              <h3>Nhà xe Thanh Nhung</h3>
+              <p>Trụ sở chính: 446 Xương Giang, P. Ngô Quyền, Tp. Bắc Giang, tỉnh Bắc Giang</p>
+            </div>
+          </div>
+          <div class="station-card">
+            <img src="./img/2.png" alt="Bến xe" />
+            <div class="station-info">
+              <h3>Nhà xe Xuân Quỳnh</h3>
+              <p>Trụ sở chính: 38 Bùi Thị Xuân, P. Lê Thanh Nghị, Hải Phòng</p>
+            </div>
+          </div>
+          <div class="station-card">
+            <img src="./img/3.png" alt="Bến xe" />
+            <div class="station-info">
+              <h3>Nhà xe Quang Giang (Quang Tuyến)</h3>
+              <p>Trụ sở chính: 101 Nguyễn Trãi, P. Nguyễn Trãi, TP. Hà Giang, Hà Giang</p>
+            </div>
+          </div>
+          <div class="station-card">
+            <img src="./img/4.png" alt="Bến xe" />
+            <div class="station-info">
+              <h3>Nhà xe Văn Năm</h3>
+              <p>Trụ sở chính: X. Phượng Vĩ, H. Cẩm Khê, Phú Thọ</p>
+            </div>
+          </div>
+          <div class="station-card">
+            <img src="./img/5.png" alt="Bến xe" />
+            <div class="station-info">
+              <h3>Nhà xe Chí Tâm</h3>
+              <p>Trụ sở chính: Thôn Tân Lập 4, X. Pơng Đrang, H. Krông Búk, Đắk Lắk</p>
+            </div>
+          </div>
+          <div class="station-card">
+            <img src="./img/6.png" alt="Bến xe" />
+            <div class="station-info">
+              <h3>Nhà xe Hồng Thịnh</h3>
+              <p>Trụ sở chính: 62 Phạm Văn Đồng, Tổ 1, P. Hưng Thành, Tuyên Quang</p>
+            </div>
+          </div>
+          <div class="station-card">
+            <img src="./img/7.png" alt="Bến xe" />
+            <div class="station-info">
+              <h3>Nhà xe Bính Hà</h3>
+              <p>Trụ sở chính: Quốc Lộ 21B, X. Hải Quang, H. Hải Hậu, Nam Định</p>
+            </div>
+          </div>
+          <div class="station-card">
+            <img src="./img/8.png" alt="Bến xe" />
+            <div class="station-info">
+              <h3>Nhà xe Khang Phát</h3>
+              <p>Trụ sở chính: 238 Nguyễn Tất Thành, TT Krông Kmar, H. Krông Bông, Đắk Lắk</p>
+            </div>
+          </div>
+        </div>
+        <!-- Phân trang -->
+        <nav aria-label="Page navigation">
+          <ul class="pagination justify-content-center" id="pagination">
+            <!-- Các nút phân trang sẽ được JavaScript tạo -->
+          </ul>
+        </nav>
+        <p class="description-section">Tập hợp các bến xe và thông tin chi tiết lịch trình, giờ khởi hành của các nhà xe có tại bến.</p>
+      </div>
+      <div class="footer">
+        <div class="footer-container">
+          <div class="footer-row-1">
+            <div class="footer-column col-span-2">
+              <h4>Tin tức</h4>
+              <ul>
+                <li><a href="#">Xe Limousine – Đẳng cấp hạng thương gia thời đại mới</a></li>
+                <li><a href="#">Tổng quan các bến xe Vũng Tàu – Giới thiệu thông tin lịch trình nhà xe</a></li>
+                <li><a href="#">Top 31 nhà xe limousine, xe giường nằm đi Đà Lạt</a></li>
+              </ul>
+            </div>
+            <div class="footer-column">
+              <h4>Tuyến đường</h4>
+              <ul>
+                <li><a href="#">Xe đi Buôn Mê Thuột từ Sài Gòn</a></li>
+                <li><a href="#">Xe đi Vũng Tàu từ Sài Gòn</a></li>
+                <li><a href="#">Xe đi Nha Trang từ Sài Gòn</a></li>
+                <li><a href="#">Xe đi Đà Lạt từ Sài Gòn</a></li>
+                <li><a href="#">Xe đi Sapa từ Hà Nội</a></li>
+                <li><a href="#">Xe đi Hải Phòng từ Hà Nội</a></li>
+                <li><a href="#">Xe đi Vinh từ Hà Nội</a></li>
+              </ul>
+            </div>
+            <div class="footer-column">
+              <h4>Xe Limousine</h4>
+              <ul>
+                <li><a href="#">Xe Limousine đi Đà Lạt từ Sài Gòn</a></li>
+                <li><a href="#">Xe Limousine đi Vũng Tàu từ Sài Gòn</a></li>
+                <li><a href="#">Xe Limousine đi Nha Trang từ Sài Gòn</a></li>
+                <li><a href="#">Xe Limousine đi Hải Phòng từ Hà Nội</a></li>
+                <li><a href="#">Xe Limousine đi Hạ Long từ Hà Nội</a></li>
+                <li><a href="#">Xe Limousine đi Sapa Từ Hà Nội</a></li>
+                <li><a href="#">Xe Limousine đi Quảng Ninh từ Hà Nội</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-row-2">
+            <div class="footer-column">
+              <h4>Bến xe</h4>
+              <ul>
+                <li><a href="#">Bến xe Miền Đông</a></li>
+                <li><a href="#">Bến xe Trung tâm Đà Nẵng</a></li>
+                <li><a href="#">Bến xe Gia Lâm</a></li>
+                <li><a href="#">Bến xe Mỹ Đình</a></li>
+                <li><a href="#">Bến xe An Sương</a></li>
+                <li><a href="#">Bến xe Nước Ngầm</a></li>
+                <li><a href="#">Bến xe Miền Tây</a></li>
+              </ul>
+            </div>
+            <div class="footer-column">
+              <h4>Nhà xe</h4>
+              <ul>
+                <li><a href="#">Xe Sao Việt</a></li>
+                <li><a href="#">Xe Hoa Mai</a></li>
+                <li><a href="#">Xe Hạ Long Travel</a></li>
+                <li><a href="#">Xe Quốc Đạt</a></li>
+                <li><a href="#">Xe Thanh Bình Xanh</a></li>
+                <li><a href="#">Xe Thiện Thành limousine</a></li>
+                <li><a href="#">Xe Hồng Sơn Phú Yên</a></li>
+                <li><a href="#">Xe Tiến Oanh</a></li>
+              </ul>
+            </div>
+            <div class="footer-column">
+              <ul>
+                <li><a href="#">Xe Hải Âu</a></li>
+                <li><a href="#">Xe Chí Nghĩa</a></li>
+                <li><a href="#">Xe Hưng Long</a></li>
+                <li><a href="#">Xe Kim Mạnh Hùng</a></li>
+                <li><a href="#">Xe Tuấn Hưng</a></li>
+                <li><a href="#">Xe Khanh Phong</a></li>
+                <li><a href="#">Xe An Anh (Quê Hương)</a></li>
+                <li><a href="#">Xe Minh Quốc</a></li>
+              </ul>
+            </div>
+            <div class="footer-column">
+              <ul>
+                <li><a href="#">Xe Văn Minh</a></li>
+                <li><a href="#">Xe Anh Tuyên</a></li>
+                <li><a href="#">Xe Điền Linh</a></li>
+                <li><a href="#">Xe Hạnh Cafe</a></li>
+                <li><a href="#">Xe Tuấn Nga</a></li>
+                <li><a href="#">Xe Ngọc Ánh Sài Gòn</a></li>
+                <li><a href="#">Xe Hùng Cường</a></li>
+                <li><a href="#">Xe Thuận Tiến</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-divider"></div>
+          <div class="footer-row-3">
+            <div class="footer-group">
+              <div class="footer-column">
+                <h4>Về chúng tôi</h4>
+                <ul>
+                  <li><a href="#">Giới Thiệu Vivutoday</a></li>
+                  <li><a href="#">Liên Hệ</a></li>
+                  <li><a href="#">Giá trị cốt lõi</a></li>
+                </ul>
+              </div>
+              <div class="footer-column">
+                <h4>Hỗ trợ</h4>
+                <ul>
+                  <li><a href="#">Chính sách bảo mật</a></li>
+                  <li><a href="#">Chính sách điều khoản và giao dịch chung</a></li>
+                  <li><a href="#">Chính sách đổi trả và hoàn tiền</a></li>
+                  <li><a href="#">Chính sách thanh toán</a></li>
+                  <li><a href="#">Quy chế hoạt động</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-group">
+              <div class="footer-column">
+                <h4>Liên hệ</h4>
+                <div class="hotline">
+                  Hotline: 1900 1234
+                  <small>(Cước phí: 3.000 đồng/phút)</small>
+                  <ul>
+                    <li><a href="#">Hotline: 1900.996.678</a></li>
+                    <small>(Cước phí: 1.000 đồng/phút)</small>
+                    <li><a href="#">Hotline: 1900.0179</a></li>
+                    <small>Cước phí: 8000đ/phút (dịch vụ đặt vé nhanh 24/7)</small>
+                  </ul>
+                </div>
+              </div>
+              <div class="footer-column certificates">
+                <h4>Chứng nhận</h4>
+                <img src="https://s3-alpha-sig.figma.com/img/98e7/d94c/572314a7d35e07defadc5445df77cb85?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=RejKKpV0UMViMYarPEyTnidlMZp-qJ4n~FVNT6moKJxSXZkXG0sg2f4QHWMPPjb4t5jXp4hjIzuzFWx~RB2SGg~F~bpxUSctJlJxdn1b0rGzROz0tiycd9W~tsAU6p6YJYXwkQ-y5fpBr~klP123qXz4hG0eopH~77yAbCoFi9PXpSXSiHtrxLcqW45JtnpuVmlLx1v9pBX~IuC~Q7MbIJaHfOnmT-wj02IlvKp6475wTPMesnNcMx89ZiV5GFntdcNoQ2RSyLvOn~yBFCkyhWo5EEN9vytvGr7WVGCj84fWRqBad88uOb5WHIyR5sIkJr0nvAwOxE7ZjjYkdDJzhQ__"
+                  width="98px" height="55.060001373291016px" max-width="98px" alt="DMCA"><br>
+                <img src="https://s3-alpha-sig.figma.com/img/3860/e670/b98071cf11f4a846f80810e31190c9de?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=Atoo~tINbGjv6fYFnEDPlVYyOexMMjORZbY~UYbLsvdFVJExUpyH4Gu0djjvSaliHMjJKoZOZYx0rDe5ZaeCFFY2LE0eOdURNd4-7ApewwI9-gUxQaYTxbPjXc7~DnrpmFPEmcTyxm7IjG1waxHHkguS13Zpe3I9Dhb2C-B8QfGJjUBzP-h3apCy7OWiWgHJwbWoHkp3ehPgcut751U9k5TIXDCqTjjYo6u6NrrlVaKEFAyo7eWGmvUIg6T8x5rBrLSFSs-1N982EssAxOOc880VczLRAnEPxG6TkymohVtse1URWylSmgJ-5oMuiJ5deFSUDWSlBY~qEbmufwsUYg__"
+                  width="98px" height="55.060001373291016px" max-width="98px" alt="NCSC"><br>
+                <img src="https://s3-alpha-sig.figma.com/img/0e4d/2aca/4062abc41c0587b8f4a88650b08e7b63?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fye9ge6LMnMjozhQ9mR4dzRj7t-UPsAEB8JbUZkiJ3J7LG0C6h4VU9bPsn6UmLn81fDayRaqPi3tsXivZc-oHK5C04WRV6UA0j3aOJXbVHw9AipWFktILBYv4IVE2bg1-eryat2BcxHMH3fozctek08QOGjvWY-8w8KzcKFWqplNguVBgzOLy-yUFPgCUBwOjlplv8qBmCWponsIHBJSDVF2459nS7tcJsMxoQ611A~Y8J7cSd2zzXjIhHqkCnv0sKUFndKMJ6D0-kcmtiP7pEKas7C0e0sEFORM2SFEPPqOES7NUhnS-FR1sivkurHZ6QKfidK83LUrQOZ0p6CVLA__"
+                  width="98px" height="55.060001373291016px" max-width="98px" alt="Bộ Công Thương">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      function toggleMenu() {
+        const menu = document.getElementById('menu');
+        const overlay = document.getElementById('overlay');
+        menu.classList.toggle('active');
+        overlay.classList.toggle('active');
+      }
+
+      // Thêm JavaScript để xử lý phân trang (hiển thị 8 tuyến đường mỗi trang)
+      document.addEventListener('DOMContentLoaded', () => {
+        const stationGrid = document.getElementById('station-grid');
+        const pagination = document.getElementById('pagination');
+        const cards = stationGrid.getElementsByClassName('station-card');
+        const cardsPerPage = 8;
+        let currentPage = 1;
+
+        function displayPage(page) {
+          const start = (page - 1) * cardsPerPage;
+          const end = start + cardsPerPage;
+          for (let i = 0; i < cards.length; i++) {
+            cards[i].style.display = (i >= start && i < end) ? 'block' : 'none';
+          }
+          updatePagination();
+        }
+
+        function updatePagination() {
+          const pageCount = Math.ceil(cards.length / cardsPerPage);
+          pagination.innerHTML = '';
+          for (let i = 1; i <= pageCount; i++) {
+            const li = document.createElement('li');
+            li.className = 'page-item';
+            const a = document.createElement('a');
+            a.className = 'page-link' + (i === currentPage ? ' active' : '');
+            a.href = '#';
+            a.innerText = i;
+            a.addEventListener('click', (e) => {
+              e.preventDefault();
+              currentPage = i;
+              displayPage(currentPage);
+            });
+            li.appendChild(a);
+            pagination.appendChild(li);
+          }
+        }
+
+        displayPage(currentPage);
+      });
+    </script>
+  </body>
+</html>
