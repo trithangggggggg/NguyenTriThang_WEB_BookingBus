@@ -240,84 +240,79 @@
               </tbody>
             </table>
           </div>
-          <!-- <div class="action-bar">
-            <button class="add-button">
-              <i class="fas fa-plus"></i> Thêm người dùng
-            </button>
-          </div> -->
         </div>
       </section>
 
       <!-- Quản lý tài khoản admin / nhân viên -->
       <section id="taikhoan" class="content-section">
         <h2 class="section-title">
-            <i class="fas fa-user-cog"></i> Quản lý tài khoản admin / nhân viên
+          <i class="fas fa-user-cog"></i> Quản lý tài khoản admin / nhân viên
         </h2>
         <div class="content-box">
-            <div class="table-container">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Tên đăng nhập</th>
-                            <th>Họ tên nhân viên</th>
-                            <th>Vai trò</th>
-                            <th>Trạng thái tài khoản</th>
-                            <th>Đổi mật khẩu</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody id="accounts-table-body" class="small-text"></tbody>
-                </table>
-            </div>
-            <div class="action-bar">
-                <button class="add-button">Thêm tài khoản</button>
-            </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên đăng nhập</th>
+                  <th>Họ tên nhân viên</th>
+                  <th>Vai trò</th>
+                  <th>Trạng thái tài khoản</th>
+                  <th>Đổi mật khẩu</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="accounts-table-body" class="small-text"></tbody>
+            </table>
+          </div>
+          <div class="action-bar">
+            <button class="add-button">Thêm tài khoản</button>
+          </div>
         </div>
-        
+
         <!-- Modal cho việc thêm tài khoản -->
         <div id="account-modal" class="modal-overlay" style="display:none">
           <div class="modal-box">
-              <h3 id="account-modal-title">Thêm tài khoản</h3>
-              <form id="account-form">
-                  <label for="username">Tên đăng nhập:
-                      <input type="text" id="username">
-                      <span id="username-error" style="color: red; font-size: 0.8rem; display: block;"></span>
-                  </label>
-                  <label for="fullname">Họ tên:
-                      <input type="text" id="fullname">
-                      <span id="fullname-error" style="color: red; font-size: 0.8rem; display: block;"></span>
-                  </label>
-                  <label for="role">Vai trò:
-                      <select id="role">
-                          <option value="Admin chính">Admin chính</option>
-                          <option value="Nhân viên bán vé">Nhân viên bán vé</option>
-                      </select>
-                      <span id="role-error" style="color: red; font-size: 0.8rem; display: block;"></span>
-                  </label>
-                  <label for="password">Mật khẩu:
-                      <input type="password" id="password">
-                      <span id="password-error" style="color: red; font-size: 0.8rem; display: block;"></span>
-                  </label>
-                  <label for="email">Email:
-                      <input type="email" id="email">
-                      <span id="email-error" style="color: red; font-size: 0.8rem; display: block;"></span>
-                  </label>
-                  <label for="status">Trạng thái:
-                      <select id="status">
-                          <option value="enabled">Hoạt động</option>
-                          <option value="disabled">Tạm khóa</option>
-                      </select>
-                      <span id="status-error" style="color: red; font-size: 0.8rem; display: block;"></span>
-                  </label>
-                  <div class="form-actions">
-                      <button type="submit" id="account-submit">Thêm</button>
-                      <button type="button" id="account-cancel">Hủy</button>
-                  </div>
-              </form>
+            <h3 id="account-modal-title">Thêm tài khoản</h3>
+            <form id="account-form">
+              <label for="username">Tên đăng nhập:
+                <input type="text" id="username">
+                <span id="username-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+              </label>
+              <label for="fullname">Họ tên:
+                <input type="text" id="fullname">
+                <span id="fullname-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+              </label>
+              <label for="role">Vai trò:
+                <select id="role">
+                  <option value="Admin chính">Admin chính</option>
+                  <option value="Nhân viên bán vé">Nhân viên bán vé</option>
+                </select>
+                <span id="role-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+              </label>
+              <label for="password">Mật khẩu:
+                <input type="password" id="password">
+                <span id="password-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+              </label>
+              <label for="email">Email:
+                <input type="email" id="email">
+                <span id="email-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+              </label>
+              <label for="status">Trạng thái:
+                <select id="status">
+                  <option value="enabled">Hoạt động</option>
+                  <option value="disabled">Tạm khóa</option>
+                </select>
+                <span id="status-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+              </label>
+              <div class="form-actions">
+                <button type="submit" id="account-submit">Thêm</button>
+                <button type="button" id="account-cancel">Hủy</button>
+              </div>
+            </form>
           </div>
-      </div>
-    </section>
-      
+        </div>
+      </section>
+
       <!-- Thống kê & báo cáo -->
       <section id="thongke" class="content-section">
         <h2 class="section-title">
