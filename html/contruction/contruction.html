@@ -9,40 +9,55 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="../../css/contruction/index.css" />
+    <link rel="stylesheet" href="../../css/contruction/contruction.css" />
   </head>
   <body>
+  <!-- Top Bar -->
     <div class="top-bar">
       <div class="container">
-          <span  class="contact-main"><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn Quốc</span>
-          <div class="contact-info">
-              <span><i class="fa-solid fa-square-envelope"></i> info.vivutoday@gmail.com</span>
-              <span>|</span>
-              <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
-          </div>
+        <span
+          ><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn
+          Quốc</span
+        >
+        <div class="contact-info">
+          <span
+            ><i class="fa-solid fa-square-envelope"></i>
+            info.vivutoday@gmail.com</span
+          >
+          <span>|</span>
+          <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
+        </div>
+        <div class="auth-buttons">
+          <button class="login-btn">Đăng Nhập</button>
+        </div>
       </div>
-  </div>
+    </div>
 
-  <div class="main-header">
+    <!-- Main Header -->
+    <div class="main-header">
       <div class="container">
-          <div class="logo">
-              <img src="../../html/contruction/img/logo.svg"alt="logo" />
-          </div>
-          <div class="nav-menu">
-              <a href="#" >TRANG CHỦ</a>
-              <a href="#" class="active">GIỚI THIỆU</a>
-              <a href="#">THÔNG TIN NHÀ XE</a>
-              <a href="#">BẾN XE</a>
-              <a href="#">TUYẾN ĐƯỜNG</a>
-              <a href="#">KIỂM TRA VÉ</a>
-          </div>
-          <div class="search-box">
-              <button class="search-btn">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-              </button>
-          </div>
+        <div class="logo">
+          <img
+            src="./img/066f63f44ea85a00f27446bbac7d894f7174da9b.png"
+            alt="Logo"
+          />
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-menu" id="navMenu">
+          <a href="../homaPage/homepage.html">TRANG CHỦ</a>
+          <a href="../contruction/contruction.html" class="active">GIỚI THIỆU</a>
+          <a href="../busOperator/busOperator.html">THÔNG TIN NHÀ XE</a>
+          <a href="../busStations/busStations.html">BẾN XE</a>
+          <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
+          <a href="../checkIn/checkln.html" >KIỂM TRA VÉ</a>
+        </div>
+        <div class="search-box">
+          <button class="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
       </div>
-  </div>
+    </div>
     <!-- Hero Section -->
     <div class="heroSection">
       <div class="heroContent">
