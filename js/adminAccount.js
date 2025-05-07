@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-    console.log('Initializing adminAccount.js');
-
     // DOM elements
     const accountModal = document.getElementById('account-modal');
     const accountForm = document.getElementById('account-form');
@@ -84,12 +82,25 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // Email validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        function validateEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+          }
+        
+        //   if (!emailRegister.value) {
+        //     emailRegisterError.textContent = "Vui lòng nhập email";
+        //     emailRegisterError.style.display = "block";
+        //     isValid = false;
+        //   } else if (!validateEmail(emailRegister.value)) {
+        //     emailRegisterError.textContent = "Email không đúng định dạng";
+        //     emailRegisterError.style.display = "block";
+        //     isValid = false;
+        //   }
         if (!email) {
             console.log('Lỗi: Email trống');
             document.getElementById('email-error').textContent = 'Email là bắt buộc';
             isValid = false;
-        } else if (!emailRegex.test(email)) {
+        } else if (!validateEmail(email)) {
             console.log('Lỗi: Email không hợp lệ');
             document.getElementById('email-error').textContent = 'Email không hợp lệ';
             isValid = false;
@@ -168,12 +179,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Event listeners
+    
     const addButton = document.querySelector('#taikhoan .action-bar .add-button');
     if (addButton) {
         addButton.addEventListener('click', function () {
             console.log('Click nút thêm tài khoản');
             showAccountModal();
+
         });
     } else {
         console.error('Không tìm thấy nút .add-button trong #taikhoan .action-bar');
