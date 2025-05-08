@@ -95,6 +95,8 @@ const initialCustomers = [
     }
 ];
 
+const initialUsers = [
+];
 const initialAccounts = [
     {
         username: 'admin01',
@@ -104,15 +106,9 @@ const initialAccounts = [
         password: '010101',
         status: 'enabled'
     },
-    {
-        username: 'nvbanve01',
-        fullName: 'Trần Văn B',
-        role: 'Nhân viên bán vé',
-        email: 'locne@gmail.com',
-        password: '020202',
-        status: 'disabled'
-    }
+
 ];
+
 
 // Khởi tạo dữ liệu từ localStorage hoặc dữ liệu ban đầu
 let trips = JSON.parse(localStorage.getItem('trips')) || initialTrips;
@@ -120,6 +116,7 @@ let buses = JSON.parse(localStorage.getItem('buses')) || initialBuses;
 let tickets = JSON.parse(localStorage.getItem('tickets')) || initialTickets;
 let customers = JSON.parse(localStorage.getItem('customers')) || initialCustomers;
 let accounts = JSON.parse(localStorage.getItem('accounts')) || initialAccounts;
+let users = JSON.parse(localStorage.getItem('users')) || initialUsers;
 
 // Lưu dữ liệu ban đầu vào localStorage nếu chưa có
 localStorage.setItem('trips', JSON.stringify(trips));
@@ -127,3 +124,4 @@ localStorage.setItem('buses', JSON.stringify(buses));
 localStorage.setItem('tickets', JSON.stringify(tickets));
 localStorage.setItem('customers', JSON.stringify(customers));
 localStorage.setItem('accounts', JSON.stringify(accounts));
+localStorage.setItem('users', JSON.stringify(users));

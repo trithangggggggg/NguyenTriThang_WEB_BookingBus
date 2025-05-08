@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <button class="edit-button" title="Sửa chuyến"><i class="fas fa-edit"></i></button>
                     <button class="delete-button" title="Xóa chuyến"><i class="fas fa-trash-alt"></i></button>
                 </td>
-            `;
+            `;4
             tbody.appendChild(row);
         });
     }
