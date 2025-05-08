@@ -14,7 +14,7 @@
     padding: 0;
 }
 
-body {
+/* body {
     font-family: 'Inter', sans-serif;
     background-color: #F0F8FF;
     color: var(--text-color);
@@ -118,7 +118,7 @@ body {
     border-radius: 6px;
     cursor: pointer;
     font-size: 16px;
-}
+} */
 
 .heroSection {
     background-color: #D6FAFF;

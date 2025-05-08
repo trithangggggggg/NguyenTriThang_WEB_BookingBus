@@ -4,7 +4,7 @@
     padding: 0;
 }
 
-body {
+/* body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -39,7 +39,7 @@ body {
 
 .main-header {
     background-color: white;
-    padding: 10px 0;
+    padding: 6px 0;
     border-bottom: 1px solid #eee;
 }
 
@@ -194,7 +194,7 @@ body {
 
 .overlay.active {
     display: block;
-}
+} */
 
 .hero-section {
     position: relative;

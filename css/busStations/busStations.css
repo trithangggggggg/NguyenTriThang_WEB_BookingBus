@@ -21,7 +21,7 @@ body {
   color: var(--text-color);
 }
 
-.header-wrapper {
+/* .header-wrapper {
   background: var(--white);
   border-bottom: 2px solid rgba(0, 0, 0, 0.15);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
@@ -213,7 +213,7 @@ body {
 
 .overlay.active {
     display: block;
-}
+} */
 .main-container {
   max-width: 1200px;
   margin: 30px auto;
