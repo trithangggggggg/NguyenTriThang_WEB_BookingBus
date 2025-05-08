@@ -5,26 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Giới Thiệu - Vívutoday</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" />
     <link rel="stylesheet" href="../../css/contruction/contruction.css" />
-    <script src="../../js/contruction/index.js"></script>
+    <script src="../../js/contruction/contruction.js"></script>
   </head>
   <body>
-  <!-- Top Bar -->
+    <!-- Top Bar -->
     <div class="top-bar">
       <div class="container">
-        <span
-          ><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn
-          Quốc</span
-        >
+        <span><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn Quốc</span>
         <div class="contact-info">
-          <span
-            ><i class="fa-solid fa-square-envelope"></i>
-            info.vivutoday@gmail.com</span
-          >
+          <span><i class="fa-solid fa-square-envelope"></i> info.vivutoday@gmail.com</span>
           <span>|</span>
           <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
         </div>
@@ -38,10 +29,7 @@
     <div class="main-header">
       <div class="container">
         <div class="logo">
-          <img
-            src="./img/066f63f44ea85a00f27446bbac7d894f7174da9b.png"
-            alt="Logo"
-          />
+          <img src="./img/066f63f44ea85a00f27446bbac7d894f7174da9b.png" alt="Logo" />
         </div>
         <div class="menu-toggle" onclick="toggleMenu()">☰</div>
         <div class="nav-menu" id="navMenu">
@@ -50,76 +38,65 @@
           <a href="../busOperator/busOperator.html">THÔNG TIN NHÀ XE</a>
           <a href="../busStations/busStations.html">BẾN XE</a>
           <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
-          <a href="../checkIn/checkln.html" >KIỂM TRA VÉ</a>
-        </div>
-        <div class="search-box">
-          <button class="search-btn">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </button>
+          <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
+          <div class="search-box">
+            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Overlay -->
+    <div class="overlay" onclick="toggleMenu()"></div>
+
     <!-- Hero Section -->
     <div class="heroSection">
       <div class="heroContent">
         <div class="heroText">
-          <div class="font" style="color: #ff8d00">
-            Tiện lợi, <br />tận tâm,
-          </div>
+          <div class="font" style="color: #ff8d00">Tiện lợi, <br />tận tâm,</div>
           <div class="font" style="color: #0094de">an toàn.</div>
           <p class="followUsText">Theo dõi chúng tôi tại:</p>
           <div class="socialLinks">
-            <a href="#"
-              ><img
-                src="./img/3d00b65227a4931162046bf7758281482beb3220.png"
-            /></a>
-            <a href="#"
-              ><img
-                src="./img/7fd63a363dc9b60563c59524b3430767fe0e72d8.png"
-            /></a>
-            <a href="#"
-              ><img
-                src="./img/fd8b93ff1018b086cbdfd1c95fddb7dbc0606519.png"
-            /></a>
+            <a href="#"><img src="./img/3d00b65227a4931162046bf7758281482beb3220.png" /></a>
+            <a href="#"><img src="./img/7fd63a363dc9b60563c59524b3430767fe0e72d8.png" /></a>
+            <a href="#"><img src="./img/fd8b93ff1018b086cbdfd1c95fddb7dbc0606519.png" /></a>
           </div>
         </div>
         <div class="heroImageWrapper">
-          <img
-            src="./img/98815c37493451b7eeca9a785a3232f7bf63fd2b.png"
-            alt="Hero Image"
-          />
+          <img src="./img/98815c37493451b7eeca9a785a3232f7bf63fd2b.png" alt="Hero Image" />
         </div>
       </div>
     </div>
-   <div class="systemInfoSection">
-        <div class="systemInfoContent">
-            <h2 class="sectionTitle">Hệ thống đặt vé xe toàn quốc Vivutoday.com</h2>
-            <p class="sectionDescription">
-                Trong thời đại số hóa ngày nay, việc sử dụng công nghệ thông tin để giải quyết nhu cầu của cuộc sống trở nên quen thuộc. Khi bạn cần tìm một trang web đáng tin cậy để đặt vé xe, VivuToday.com sẽ là người bạn đáng tin để giúp bạn di chuyển một cách an toàn và tiện lợi.
+
+    <div class="systemInfoSection">
+      <div class="systemInfoContent">
+        <h2 class="sectionTitle">Hệ thống đặt vé xe toàn quốc Vivutoday.com</h2>
+        <p class="sectionDescription">
+          Trong thời đại số hóa ngày nay, việc sử dụng công nghệ thông tin để giải quyết nhu cầu của cuộc sống trở nên quen thuộc. Khi bạn cần tìm một trang web đáng tin cậy để đặt vé xe, VivuToday.com sẽ là người bạn đáng tin để giúp bạn di chuyển một cách an toàn và tiện lợi.
+        </p>
+        <div class="statsContainer">
+          <div class="statCard safetyCard">
+            <p class="statDescription">
+              Chúng tôi <span style="color: white;">cam kết đảm bảo</span> cho bạn môi trường đáng tin cậy để đặt vé xe. Với việc kiểm tra độ tin cậy và sự hợp tác với các đối tác uy tín, chúng tôi đảm bảo mỗi chuyến đi của bạn diễn ra <span style="color: white;">an toàn và suôn sẻ</span>.
             </p>
-            <div class="statsContainer">
-                <div class="statCard safetyCard">
-                    <p class="statDescription">
-                        Chúng tôi <span style="color: white;">cam kết đảm bảo</span> cho bạn môi trường đáng tin cậy để đặt vé xe. Với việc kiểm tra độ tin cậy và sự hợp tác với các đối tác uy tín, chúng tôi đảm bảo mỗi chuyến đi của bạn diễn ra <span style="color: white;">an toàn và suôn sẻ</span>.
-                    </p>
-                    <a href="#" class="statLink" style="color: white;">An Toàn Được Đảm Bảo</a>
-                </div>
-                <div class="statCard supportCard">
-                    <p class="statDescription">
-                        Với đội ngũ tư vấn viên chuyên nghiệp luôn sẵn sàng <span style="color: white;">hỗ trợ 24/7</span>, chúng tôi sẽ giúp bạn mọi lúc bạn cần. Điều này đảm bảo bạn luôn có <span style="color: white;">một người bạn đồng hành đáng tin cậy</span> trong mỗi hành trình.
-                    </p>
-                    <a href="#" class="statLink" style="color: white;">Hỗ Trợ Tận Tâm</a>
-                </div>
-                <div class="statCard varietyCard">
-                    <h3 class="statTitle" style="color:  #FF6200;;">1500+ <span style="color: #FF8D00;">nhà xe</span></h3>
-                    <h3 class="statTitle" style="color:  #FF6200;;">5000+ <span style="color: #FF8D00;">lịch trình</span></h3>
-                    <p class="statDescription">
-                        Chúng tôi cung cấp nhiều sự lựa chọn để đáp ứng mọi nhu cầu của khách hàng.
-                    </p>
-                    <a href="#" class="statLink" style="color: #0094DE;">Đa Dạng Sự Lựa Chọn</a>
-                </div>
-            </div>
+            <a href="#" class="statLink" style="color: white;">An Toàn Được Đảm Bảo</a>
+          </div>
+          <div class="statCard supportCard">
+            <p class="statDescription">
+              Với đội ngũ tư vấn viên chuyên nghiệp luôn sẵn sàng <span style="color: white;">hỗ trợ 24/7</span>, chúng tôi sẽ giúp bạn mọi lúc bạn cần. Điều này đảm bảo bạn luôn có <span style="color: white;">một người bạn đồng hành đáng tin cậy</span> trong mỗi hành trình.
+            </p>
+            <a href="#" class="statLink" style="color: white;">Hỗ Trợ Tận Tâm</a>
+          </div>
+          <div class="statCard varietyCard">
+            <h3 class="statTitle" style="color: #FF6200;">1500+ <span style="color: #FF8D00;">nhà xe</span></h3>
+            <h3 class="statTitle" style="color: #FF6200;">5000+ <span style="color: #FF8D00;">lịch trình</span></h3>
+            <p class="statDescription">
+              Chúng tôi cung cấp nhiều sự lựa chọn để đáp ứng mọi nhu cầu của khách hàng.
+            </p>
+            <a href="#" class="statLink" style="color: #0094DE;">Đa Dạng Sự Lựa Chọn</a>
+          </div>
         </div>
+      </div>
     </div>
 
     <div class="spacerDiv"></div>
@@ -137,9 +114,7 @@
             <p>Với giao diện của chúng tôi, bạn có thể tùy chỉnh lựa chọn những nhà xe nằm trong khoảng giá tiền bạn mong muốn.</p>
           </div>
         </div>
-  
         <div class="center-img"></div>
-  
         <div class="text-block right">
           <div class="text-item">
             <h3>Lựa Chọn Nhà Xe Có Đánh Giá Cao</h3>
@@ -158,44 +133,30 @@
         <h2 class="sectionTitle">Khách hàng là trung tâm</h2>
         <p class="sectionDescription">
           Chúng tôi luôn đặt “khách hàng là trung tâm” và xem việc làm hài lòng, đáp ứng nhu cầu của khách hàng như mục tiêu hàng đầu.
-           Chúng tôi lắng nghe và tiếp thu những đóng góp quý báu từ khách hàng, để không ngừng hoàn thiện, đổi mới và cung cấp dịch vụ ngày càng tốt hơn.
+          Chúng tôi lắng nghe và tiếp thu những đóng góp quý báu từ khách hàng, để không ngừng hoàn thiện, đổi mới và cung cấp dịch vụ ngày càng tốt hơn.
         </p>
         <p>
           Nếu bạn cần di chuyển đến bất kỳ tỉnh thành nào trong cả nước,
-           hãy đến với vivutoday.com để trải nghiệm những tiện ích tuyệt vời mà hệ thống của chúng tôi mang lại.
+          hãy đến với vivutoday.com để trải nghiệm những tiện ích tuyệt vời mà hệ thống của chúng tôi mang lại.
         </p>
       </div>
     </div>
-    <!-- Contact Section -->
+
     <div class="contactSection">
       <div class="contactContent">
         <h2 class="sectionTitle">Liên hệ với chúng tôi</h2>
         <form class="contactForm">
           <div class="formGroup">
             <label for="nameInput" class="formLabel">Họ và tên</label>
-            <input
-              type="text"
-              id="nameInput"
-              class="formInput"
-              placeholder="Nhập họ và tên"
-            />
+            <input type="text" id="nameInput" class="formInput" placeholder="Nhập họ và tên" />
           </div>
           <div class="formGroup">
             <label for="emailInput" class="formLabel">Email</label>
-            <input
-              type="email"
-              id="emailInput"
-              class="formInput"
-              placeholder="Nhập email"
-            />
+            <input type="email" id="emailInput" class="formInput" placeholder="Nhập email" />
           </div>
           <div class="formGroup">
             <label for="messageInput" class="formLabel">Nội dung</label>
-            <textarea
-              id="messageInput"
-              class="formTextarea"
-              placeholder="Nhập nội dung"
-            ></textarea>
+            <textarea id="messageInput" class="formTextarea" placeholder="Nhập nội dung"></textarea>
           </div>
           <button type="submit" class="submitButton">GỬI NGAY</button>
         </form>
@@ -204,7 +165,6 @@
 
     <div class="footer">
       <div class="footer-container">
-
         <div class="footer-row-1">
           <div class="footer-column col-span-2">
             <h4>Tin tức</h4>
@@ -224,7 +184,6 @@
               <li><a href="#">Xe đi Sapa từ Hà Nội</a></li>
               <li><a href="#">Xe đi Hải Phòng từ Hà Nội</a></li>
               <li><a href="#">Xe đi Vinh từ Hà Nội</a></li>
-
             </ul>
           </div>
           <div class="footer-column">
@@ -240,8 +199,6 @@
             </ul>
           </div>
         </div>
-
-
         <div class="footer-row-2">
           <div class="footer-column">
             <h4>Bến xe</h4>
@@ -270,11 +227,11 @@
           </div>
           <div class="footer-column">
             <ul>
-              <li><a href="#">Xe Hải Âu </a></li>
-              <li><a href="#">Xe Chín Nghĩa</a></li>
+              <li><a href="#">Xe Hải Âu</a></li>
+              <li><a href="#">Xe Chí Nghĩa</a></li>
               <li><a href="#">Xe Hưng Long</a></li>
-              <li><a href="#">Xe Kim Mạnh Hùng</a></li>
-              <li><a href="#">Xe Tuấn Hưng</a></li>
+              <li><a href="#">Xe Kim Mạnh Hùng</a></li>
+              <li><a href="#">Xe Tuấn Hưng</a></li>
               <li><a href="#">Xe Khanh Phong</a></li>
               <li><a href="#">Xe An Anh (Quê Hương)</a></li>
               <li><a href="#">Xe Minh Quốc</a></li>
@@ -284,17 +241,16 @@
             <ul>
               <li><a href="#">Xe Văn Minh</a></li>
               <li><a href="#">Xe Anh Tuyên</a></li>
-              <li><a href="#">Xe Điền Linh</a></li>
+              <li><a href="#">Xe Điền Linh</a></li>
               <li><a href="#">Xe Hạnh Cafe</a></li>
-              <li><a href="#">Xe Tuấn Nga</a></li>
+              <li><a href="#">Xe Tuấn Nga</a></li>
               <li><a href="#">Xe Ngọc Ánh Sài Gòn</a></li>
-              <li><a href="#">Xe Hùng Cường</a></li>
+              <li><a href="#">Xe Hùng Cường</a></li>
               <li><a href="#">Xe Thuận Tiến</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-divider"></div>
-        <!-- HÀNG 3 -->
         <div class="footer-row-3">
           <div class="footer-column">
             <h4>Về chúng tôi</h4>
@@ -308,10 +264,9 @@
             <h4>Hỗ trợ</h4>
             <ul>
               <li><a href="#">Chính sách bảo mật</a></li>
-              <li><a href="#">Chính sách điều khoản và giao dịch
-                  chung</a></li>
-              <li><a href="#">Chính sách đổi trả và hoàn tiền</a></li>
-              <li><a href="#">Chính sách thanh toán</a></li>
+              <li><a href="#">Chính sách điều khoản và giao dịch chung</a></li>
+              <li><a href="#">Chính sách đổi trả và hoàn tiền</a></li>
+              <li><a href="#">Chính sách thanh toán</a></li>
               <li><a href="#">Quy chế hoạt động</a></li>
             </ul>
           </div>
@@ -324,21 +279,15 @@
                 <li><a href="#">Hotline: 1900.996.678</a></li>
                 <small>(Cước phí: 1.000 đồng/phút)</small>
                 <li><a href="#">Hotline: 1900.0179</a></li>
-                <small>Cước phí: 8000đ/phút (dịch Vụ đặt vé nhanh 24/7)</small>
+                <small>Cước phí: 8000đ/phút (dịch vụ đặt vé nhanh 24/7)</small>
               </ul>
             </div>
           </div>
           <div class="footer-column certificates">
             <h4>Chứng nhận</h4>
-            <img
-              src="https://s3-alpha-sig.figma.com/img/98e7/d94c/572314a7d35e07defadc5445df77cb85?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=RejKKpV0UMViMYarPEyTnidlMZp-qJ4n~FVNT6moKJxSXZkXG0sg2f4QHWMPPjb4t5jXp4hjIzuzFWx~RB2SGg~F~bpxUSctJlJxdn1b0rGzROz0tiycd9W~tsAU6p6YJYXwkQ-y5fpBr~klP123qXz4hG0eopH~77yAbCoFi9PXpSXSiHtrxLcqW45JtnpuVmlLx1v9pBX~IuC~Q7MbIJaHfOnmT-wj02IlvKp6475wTPMesnNcMx89ZiV5GFntdcNoQ2RSyLvOn~yBFCkyhWo5EEN9vytvGr7WVGCj84fWRqBad88uOb5WHIyR5sIkJr0nvAwOxE7ZjjYkdDJzhQ__"width="98px" height="55.060001373291016px" max-width="98px"
-              alt="DMCA"><br>
-            <img
-              src="https://s3-alpha-sig.figma.com/img/3860/e670/b98071cf11f4a846f80810e31190c9de?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=Atoo~tINbGjv6fYFnEDPlVYyOexMMjORZbY~UYbLsvdFVJExUpyH4Gu0djjvSaliHMjJKoZOZYx0rDe5ZaeCFFY2LE0eOdURNd4-7ApewwI9-gUxQaYTxbPjXc7~DnrpmFPEmcTyxm7IjG1waxHHkguS13Zpe3I9Dhb2C-B8QfGJjUBzP-h3apCy7OWiWgHJwbWoHkp3ehPgcut751U9k5TIXDCqTjjYo6u6NrrlVaKEFAyo7eWGmvUIg6T8x5rBrLSFSs-1N982EssAxOOc880VczLRAnEPxG6TkymohVtse1URWylSmgJ-5oMuiJ5deFSUDWSlBY~qEbmufwsUYg__"width="98px" height="55.060001373291016px" max-width="98px"
-              alt="NCSC"><br>
-            <img
-              src="https://s3-alpha-sig.figma.com/img/0e4d/2aca/4062abc41c0587b8f4a88650b08e7b63?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fye9ge6LMnMjozhQ9mR4dzRj7t-UPsAEB8JbUZkiJ3J7LG0C6h4VU9bPsn6UmLn81fDayRaqPi3tsXivZc-oHK5C04WRV6UA0j3aOJXbVHw9AipWFktILBYv4IVE2bg1-eryat2BcxHMH3fozctek08QOGjvWY-8w8KzcKFWqplNguVBgzOLy-yUFPgCUBwOjlplv8qBmCWponsIHBJSDVF2459nS7tcJsMxoQ611A~Y8J7cSd2zzXjIhHqkCnv0sKUFndKMJ6D0-kcmtiP7pEKas7C0e0sEFORM2SFEPPqOES7NUhnS-FR1sivkurHZ6QKfidK83LUrQOZ0p6CVLA__"width="98px" height="55.060001373291016px" max-width="98px"
-              alt="Bộ Công Thương">
+            <img src="https://s3-alpha-sig.figma.com/img/98e7/d94c/572314a7d35e07defadc5445df77cb85?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=RejKKpV0UMViMYarPEyTnidlMZp-qJ4n~FVNT6moKJxSXZkXG0sg2f4QHWMPPjb4t5jXp4hjIzuzFWx~RB2SGg~F~bpxUSctJlJxdn1b0rGzROz0tiycd9W~tsAU6p6YJYXwkQ-y5fpBr~klP123qXz4hG0eopH~77yAbCoFi9PXpSXSiHtrxLcqW45JtnpuVmlLx1v9pBX~IuC~Q7MbIJaHfOnmT-wj02IlvKp6475wTPMesnNcMx89ZiV5GFntdcNoQ2RSyLvOn~yBFCkyhWo5EEN9vytvGr7WVGCj84fWRqBad88uOb5WHIyR5sIkJr0nvAwOxE7ZjjYkdDJzhQ__" width="98px" height="55.060001373291016px" max-width="98px" alt="DMCA"><br>
+            <img src="https://s3-alpha-sig.figma.com/img/3860/e670/b98071cf11f4a846f80810e31190c9de?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=Atoo~tINbGjv6fYFnEDPlVYyOexMMjORZbY~UYbLsvdFVJExUpyH4Gu0djjvSaliHMjJKoZOZYx0rDe5ZaeCFFY2LE0eOdURNd4-7ApewwI9-gUxQaYTxbPjXc7~DnrpmFPEmcTyxm7IjG1waxHHkguS13Zpe3I9Dhb2C-B8QfGJjUBzP-h3apCy7OWiWgHJwbWoHkp3ehPgcut751U9k5TIXDCqTjjYo6u6NrrlVaKEFAyo7eWGmvUIg6T8x5rBrLSFSs-1N982EssAxOOc880VczLRAnEPxG6TkymohVtse1URWylSmgJ-5oMuiJ5deFSUDWSlBY~qEbmufwsUYg__" width="98px" height="55.060001373291016px" max-width="98px" alt="NCSC"><br>
+            <img src="https://s3-alpha-sig.figma.com/img/0e4d/2aca/4062abc41c0587b8f4a88650b08e7b63?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fye9ge6LMnMjozhQ9mR4dzRj7t-UPsAEB8JbUZkiJ3J7LG0C6h4VU9bPsn6UmLn81fDayRaqPi3tsXivZc-oHK5C04WRV6UA0j3aOJXbVHw9AipWFktILBYv4IVE2bg1-eryat2BcxHMH3fozctek08QOGjvWY-8w8KzcKFWqplNguVBgzOLy-yUFPgCUBwOjlplv8qBmCWponsIHBJSDVF2459nS7tcJsMxoQ611A~Y8J7cSd2zzXjIhHqkCnv0sKUFndKMJ6D0-kcmtiP7pEKas7C0e0sEFORM2SFEPPqOES7NUhnS-FR1sivkurHZ6QKfidK83LUrQOZ0p6CVLA__" width="98px" height="55.060001373291016px" max-width="98px" alt="Bộ Công Thương">
           </div>
         </div>
       </div>
