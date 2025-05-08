@@ -4,7 +4,7 @@
   border-bottom: 2px solid rgba(0, 0, 0, 0.15);
 }
 
-.top-bar {
+/* .top-bar {
   background-color: #1295DB;
   color: white;
   font-size: 14px;
@@ -200,7 +200,7 @@
 
 .overlay.active {
   display: block;
-}
+} */
 
 .main-container {
   max-width: 1200px;

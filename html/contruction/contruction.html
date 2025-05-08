@@ -8,46 +8,77 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" />
     <link rel="stylesheet" href="../../css/contruction/contruction.css" />
     <script src="../../js/contruction/contruction.js"></script>
+    <link rel="stylesheet" href="../../css/infomationUser.css">
   </head>
   <body>
     <!-- Top Bar -->
     <div class="top-bar">
       <div class="container">
         <span><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn Quốc</span>
+        
         <div class="contact-info">
           <span><i class="fa-solid fa-square-envelope"></i> info.vivutoday@gmail.com</span>
           <span>|</span>
           <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
         </div>
+    
         <div class="auth-buttons">
-          <button class="login-btn">Đăng Nhập</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Main Header -->
-    <div class="main-header">
-      <div class="container">
-        <div class="logo">
-          <img src="./img/066f63f44ea85a00f27446bbac7d894f7174da9b.png" alt="Logo" />
-        </div>
-        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-        <div class="nav-menu" id="navMenu">
-          <a href="../homaPage/homepage.html">TRANG CHỦ</a>
-          <a href="../contruction/contruction.html" class="active">GIỚI THIỆU</a>
-          <a href="../busOperator/busOperator.html">THÔNG TIN NHÀ XE</a>
-          <a href="../busStations/busStations.html">BẾN XE</a>
-          <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
-          <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
-          <div class="search-box">
-            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <button class="login-btn" onclick="loginAccount()" id="login-btn">Đăng Nhập</button>
+          
+          <div id="user-container" class="user-container" style="display: none;">
+            <button class="user-icon" id="user-icon"><i class="fa-solid fa-user"></i></button> 
+            <span id="currentUser"></span>
+            <div class="dropdown-menu" id="dropdown-menu">
+              <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
+              <a href="#" class="logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Overlay -->
-    <div class="overlay" onclick="toggleMenu()"></div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <div class="nav-menu" id="navMenu">
+  </div>
+
+  <div class="offcanvas-menu" id="menu">
+      <div class="menu-header">
+          <input type="text" placeholder="Tìm kiếm">
+          <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+      </div>
+      <ul class="menu-list">
+          <li><a href="../homaPage/homepage.html">Trang chủ</a></li>
+          <li><a href="../contruction/contruction.html">Giới thiệu</a></li>
+          <li><a href="../busOperator/busOperator.html" class="active">Thông tin nhà xe</a></li>
+          <li><a href="../busStations/busStations.html">Bến xe</a></li>
+          <li><a href="../routeBus/route.html">Tuyến đường</a></li>
+          <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
+      </ul>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <div class="main-header">
+      <div class="container">
+          <div class="logo">
+              <img src="./img/logo.svg" alt="logo" />
+          </div>
+          <div class="nav-menu">
+              <a href="../homaPage/homepage.html">TRANG CHỦ</a>
+              <a href="../contruction/contruction.html "class="active">GIỚI THIỆU</a>
+              <a href="../busOperator/busOperator.html"  >THÔNG TIN NHÀ XE</a>
+              <a href="../busStations/busStations.html" >BẾN XE</a>
+              <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
+              <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
+          </div>
+          <div class="search-box">
+              <button class="search-btn">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+          </div>
+      </div>
+  </div>
 
     <!-- Hero Section -->
     <div class="heroSection">
@@ -292,5 +323,6 @@
         </div>
       </div>
     </div>
+    <script src="../../js/homePage/homepage.js"></script>
   </body>
 </html>
