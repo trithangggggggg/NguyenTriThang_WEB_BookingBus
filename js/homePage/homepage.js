@@ -112,3 +112,100 @@ function scrollSlider(sliderId, direction) {
   const scrollAmount = (cardWidth + gap) * direction;
   slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
 }
+
+//==========Tìm chuyến xe===========================//
+
+// Hàm validate
+function validateForm() {
+  let departureSelect = document.getElementById('departure');
+  let destinationSelect = document.getElementById('destination');
+  let dateInput = document.getElementById('departure-date');
+
+  let departure = departureSelect.value;
+  let destination = destinationSelect.value;
+  let departureDate = dateInput.value;
+
+  // Kiểm tra điểm khởi hành
+  if (departure === "Chọn điểm đi") {
+      Swal.fire({
+          icon: 'error',
+          title: 'Lỗi!',
+          text: 'Vui lòng chọn điểm khởi hành.',
+          confirmButtonText: 'OK'
+      });
+      return false;
+  }
+
+  // Kiểm tra điểm đến
+  if (destination === "Chọn điểm đến") {
+      Swal.fire({
+          icon: 'error',
+          title: 'Lỗi!',
+          text: 'Vui lòng chọn điểm đến.',
+          confirmButtonText: 'OK'
+      });
+      return false;
+  }
+
+  // Kiểm tra điểm khởi hành và điểm đến trùng nhau
+  if (departure === destination) {
+      Swal.fire({
+          icon: 'error',
+          title: 'Lỗi!',
+          text: 'Điểm khởi hành và điểm đến không được trùng nhau.',
+          confirmButtonText: 'OK'
+      });
+      return false;
+  }
+
+  // Kiểm tra ngày khởi hành
+  if (!departureDate) {
+      Swal.fire({
+          icon: 'error',
+          title: 'Lỗi!',
+          text: 'Vui lòng chọn ngày khởi hành.',
+          confirmButtonText: 'OK'
+      });
+      return false;
+  }
+
+  return true; // Trả về true nếu tất cả hợp lệ
+}
+
+// Hàm lưu chuyến đi
+function saveTrip() {
+  // Validate trước khi lưu
+  if (!validateForm()) {
+    return;  // Nếu không hợp lệ thì dừng lại, không lưu
+  }
+
+  let departureSelect = document.getElementById('departure');
+  let destinationSelect = document.getElementById('destination');
+  let dateInput = document.getElementById('departure-date');
+
+  let departure = departureSelect.value;
+  let destination = destinationSelect.value;
+  let departureDate = dateInput.value;
+
+  // Lưu vào localStorage
+  let userTrips = JSON.parse(localStorage.getItem('userTrips')) || [];
+  let newTrip = {
+    departure: departure,
+    destination: destination,
+    departureDate: departureDate
+  };
+
+  userTrips.push(newTrip);
+  localStorage.setItem('userTrips', JSON.stringify(userTrips));
+
+  // Hiển thị thông báo thành công trước khi chuyển trang
+  Swal.fire({
+    icon: 'success',
+    title: 'Thành công!',
+    confirmButtonText: 'OK'
+  }).then(() => {
+    // Chuyển trang sau khi người dùng nhấn OK
+    window.location.href = "../bookTicket/bookTiket.html";
+  });
+}
+

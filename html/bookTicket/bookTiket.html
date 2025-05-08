@@ -6,7 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đặt vé xe khách</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <!-- <link rel="stylesheet" href="../../css/bookTicket/index.css"> -->
+    <!-- Thêm vào phần <head> -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
     <link rel="stylesheet" href="../../css/bookTicket/bookTicket.css"> <!-- Thêm file CSS cho slider -->
 </head>
 
@@ -73,30 +77,169 @@
             <div class="info">
                 <span class="goTo"><span>Hà Nội </span><span class="to">Đến</span><span> Hải Dương</span></span>
             </div>
-            <div class="searchScroll">
-                <form action="">
-                    <div class="search-container">
-                        <div class="search-box">
-                            <label>Điểm khởi hành</label>
-                            <input type="text" placeholder="Chọn Điểm Khởi Hành">
+
+            <div class="form-wrapper">
+                <div class="form-group">
+                    <div class="form-box">
+                        <div class="form-card">
+                            <label>Điểm Khởi Hành</label>
+                            <select id="departure">
+                                <option disabled selected><strong>Chọn điểm khởi hành</strong></option>
+                                <option disabled selected>Chọn điểm đi</option>
+                                <option>An Giang</option>
+                                <option>Bà Rịa - Vũng Tàu</option>
+                                <option>Bắc Giang</option>
+                                <option>Bắc Kạn</option>
+                                <option>Bạc Liêu</option>
+                                <option>Bắc Ninh</option>
+                                <option>Bến Tre</option>
+                                <option>Bình Định</option>
+                                <option>Bình Dương</option>
+                                <option>Bình Phước</option>
+                                <option>Bình Thuận</option>
+                                <option>Cà Mau</option>
+                                <option>Cần Thơ</option>
+                                <option>Cao Bằng</option>
+                                <option>Đà Nẵng</option>
+                                <option>Đắk Lắk</option>
+                                <option>Đắk Nông</option>
+                                <option>Điện Biên</option>
+                                <option>Đồng Nai</option>
+                                <option>Đồng Tháp</option>
+                                <option>Gia Lai</option>
+                                <option>Hà Giang</option>
+                                <option>Hà Nam</option>
+                                <option>Hà Nội</option>
+                                <option>Hà Tĩnh</option>
+                                <option>Hải Dương</option>
+                                <option>Hải Phòng</option>
+                                <option>Hậu Giang</option>
+                                <option>Hòa Bình</option>
+                                <option>Hưng Yên</option>
+                                <option>Khánh Hòa</option>
+                                <option>Kiên Giang</option>
+                                <option>Kon Tum</option>
+                                <option>Lai Châu</option>
+                                <option>Lâm Đồng</option>
+                                <option>Lạng Sơn</option>
+                                <option>Lào Cai</option>
+                                <option>Long An</option>
+                                <option>Nam Định</option>
+                                <option>Nghệ An</option>
+                                <option>Ninh Bình</option>
+                                <option>Ninh Thuận</option>
+                                <option>Phú Thọ</option>
+                                <option>Phú Yên</option>
+                                <option>Quảng Bình</option>
+                                <option>Quảng Nam</option>
+                                <option>Quảng Ngãi</option>
+                                <option>Quảng Ninh</option>
+                                <option>Quảng Trị</option>
+                                <option>Sóc Trăng</option>
+                                <option>Sơn La</option>
+                                <option>Tây Ninh</option>
+                                <option>Thái Bình</option>
+                                <option>Thái Nguyên</option>
+                                <option>Thanh Hóa</option>
+                                <option>Thừa Thiên Huế</option>
+                                <option>Tiền Giang</option>
+                                <option>TP. Hồ Chí Minh</option>
+                                <option>Trà Vinh</option>
+                                <option>Tuyên Quang</option>
+                                <option>Vĩnh Long</option>
+                                <option>Vĩnh Phúc</option>
+                                <option>Yên Bái</option>
+
+                            </select>
                         </div>
-                        <div class="search-box">
-                            <label>Điểm đến</label>
-                            <input type="text" placeholder="Chọn Điểm Đến">
-                        </div>
-                        <div class="search-box">
-                            <label>Ngày khởi hành</label>
-                            <div class="date-input">
-                                <i class="fa-solid fa-calendar-days"></i>
-                                <span>21-04-2025</span>
-                            </div>
-                        </div>
-                        <button class="search-btn-main"> 
-                            <i class="fa-solid fa-magnifying-glass"></i> TÌM CHUYẾN XE
-                        </button>
                     </div>
-                </form>
+
+                    <div class="form-box">
+                        <div class="form-card">
+                            <label>Điểm Đến</label>
+                            <select id="destination">
+                                <option disabled selected>Chọn điểm đến</option>
+                                <option>An Giang</option>
+                                <option>Bà Rịa - Vũng Tàu</option>
+                                <option>Bắc Giang</option>
+                                <option>Bắc Kạn</option>
+                                <option>Bạc Liêu</option>
+                                <option>Bắc Ninh</option>
+                                <option>Bến Tre</option>
+                                <option>Bình Định</option>
+                                <option>Bình Dương</option>
+                                <option>Bình Phước</option>
+                                <option>Bình Thuận</option>
+                                <option>Cà Mau</option>
+                                <option>Cần Thơ</option>
+                                <option>Cao Bằng</option>
+                                <option>Đà Nẵng</option>
+                                <option>Đắk Lắk</option>
+                                <option>Đắk Nông</option>
+                                <option>Điện Biên</option>
+                                <option>Đồng Nai</option>
+                                <option>Đồng Tháp</option>
+                                <option>Gia Lai</option>
+                                <option>Hà Giang</option>
+                                <option>Hà Nam</option>
+                                <option>Hà Nội</option>
+                                <option>Hà Tĩnh</option>
+                                <option>Hải Dương</option>
+                                <option>Hải Phòng</option>
+                                <option>Hậu Giang</option>
+                                <option>Hòa Bình</option>
+                                <option>Hưng Yên</option>
+                                <option>Khánh Hòa</option>
+                                <option>Kiên Giang</option>
+                                <option>Kon Tum</option>
+                                <option>Lai Châu</option>
+                                <option>Lâm Đồng</option>
+                                <option>Lạng Sơn</option>
+                                <option>Lào Cai</option>
+                                <option>Long An</option>
+                                <option>Nam Định</option>
+                                <option>Nghệ An</option>
+                                <option>Ninh Bình</option>
+                                <option>Ninh Thuận</option>
+                                <option>Phú Thọ</option>
+                                <option>Phú Yên</option>
+                                <option>Quảng Bình</option>
+                                <option>Quảng Nam</option>
+                                <option>Quảng Ngãi</option>
+                                <option>Quảng Ninh</option>
+                                <option>Quảng Trị</option>
+                                <option>Sóc Trăng</option>
+                                <option>Sơn La</option>
+                                <option>Tây Ninh</option>
+                                <option>Thái Bình</option>
+                                <option>Thái Nguyên</option>
+                                <option>Thanh Hóa</option>
+                                <option>Thừa Thiên Huế</option>
+                                <option>Tiền Giang</option>
+                                <option>TP. Hồ Chí Minh</option>
+                                <option>Trà Vinh</option>
+                                <option>Tuyên Quang</option>
+                                <option>Vĩnh Long</option>
+                                <option>Vĩnh Phúc</option>
+                                <option>Yên Bái</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-box">
+                        <div class="form-card">
+                            <label for="departure-date">Ngày Khởi Hành</label>
+                            <input type="text" id="departure-date" placeholder="Chọn ngày khởi hành" />
+                        </div>
+                    </div>
+                    <div class="form-box">
+                        <button class="search-btn" onclick="saveTrip()"><i class="fa-solid fa-magnifying-glass"></i> TÌM
+                            CHUYẾN XE</button>
+                    </div>
+                </div>
             </div>
+
+
+
         </div>
 
         <div class="softOfRoute">
@@ -171,11 +314,13 @@
                             </div>
                             <div class="trip-details">
                                 <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
-                                <a href="javascript:void(0)" class="details-link" onclick="hienChiTiet(this)">Thông tin chi tiết</a>
+                                <a href="javascript:void(0)" class="details-link" onclick="hienChiTiet(this)">Thông tin
+                                    chi tiết</a>
                             </div>
                         </div>
                         <div class="trip-action">
-                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000 đ</span></p>
+                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000
+                                    đ</span></p>
                             <span class="seats">10 Còn trống</span>
                             <button class="select-btn">Chọn xe</button>
                         </div>
@@ -186,7 +331,8 @@
                             <button onclick="showTab(this, 'phiHuy')">Phí hủy</button>
                         </div>
                         <div class="tab-content hinhAnh">
-                            <img src="../bookTicket/img/47c945d74c6e2d6e16b3fe85eb9a90b839155e82.png" alt="Bus Image" width="200px">
+                            <img src="../bookTicket/img/47c945d74c6e2d6e16b3fe85eb9a90b839155e82.png" alt="Bus Image"
+                                width="200px">
                         </div>
                         <div class="tab-content phiHuy" style="display: none;">
                             <table border="1" style="width: 100%; text-align: center;">
@@ -212,7 +358,8 @@
                 <div class="trip-card">
                     <div class="contact">
                         <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px" height="100px">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image"
+                                width="100px" height="100px">
                         </div>
                         <div class="content-info">
                             <div class="trip-header">
@@ -241,7 +388,8 @@
                             </div>
                         </div>
                         <div class="trip-action">
-                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000 đ</span></p>
+                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000
+                                    đ</span></p>
                             <span class="seats">10 Còn trống</span>
                             <button class="select-btn">Chọn xe</button>
                         </div>
@@ -250,7 +398,8 @@
                 <div class="trip-card">
                     <div class="contact">
                         <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px" height="100px">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image"
+                                width="100px" height="100px">
                         </div>
                         <div class="content-info">
                             <div class="trip-header">
@@ -279,7 +428,8 @@
                             </div>
                         </div>
                         <div class="trip-action">
-                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000 đ</span></p>
+                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000
+                                    đ</span></p>
                             <span class="seats">10 Còn trống</span>
                             <button class="select-btn">Chọn xe</button>
                         </div>
@@ -288,7 +438,8 @@
                 <div class="trip-card">
                     <div class="contact">
                         <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image" width="100px" height="100px">
+                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image"
+                                width="100px" height="100px">
                         </div>
                         <div class="content-info">
                             <div class="trip-header">
@@ -317,7 +468,8 @@
                             </div>
                         </div>
                         <div class="trip-action">
-                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000 đ</span></p>
+                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000
+                                    đ</span></p>
                             <span class="seats">10 Còn trống</span>
                             <button class="select-btn">Chọn xe</button>
                         </div>
@@ -452,37 +604,18 @@
                 </div>
                 <div class="footer-column certificates">
                     <h4>Chứng nhận</h4>
-                    <img src="../bookTicket/img/98e7d94c572314a7d35e07defadc5445df77cb85.png" width="98px" height="55.060001373291016px" max-width="98px" alt="DMCA"><br>
-                    <img src="../bookTicket/img/3860e670b98071cf11f4a846f80810e31190c9de.png" width="98px" height="55.060001373291016px" max-width="98px" alt="NCSC"><br>
-                    <img src="../bookTicket/img/0e4d2aca4062abc41c0587b8f4a88650b08e7b63.png" width="98px" height="55.060001373291016px" max-width="98px" alt="Bộ Công Thương">
+                    <img src="../bookTicket/img/98e7d94c572314a7d35e07defadc5445df77cb85.png" width="98px"
+                        height="55.060001373291016px" max-width="98px" alt="DMCA"><br>
+                    <img src="../bookTicket/img/3860e670b98071cf11f4a846f80810e31190c9de.png" width="98px"
+                        height="55.060001373291016px" max-width="98px" alt="NCSC"><br>
+                    <img src="../bookTicket/img/0e4d2aca4062abc41c0587b8f4a88650b08e7b63.png" width="98px"
+                        height="55.060001373291016px" max-width="98px" alt="Bộ Công Thương">
                 </div>
             </div>
         </div>
     </div>
 
-    <script>
-        function toggleMenu() {
-            const navMenu = document.getElementById('nav-menu');
-            navMenu.classList.toggle('active');
-        }
-
-        function hienChiTiet(el) {
-            let chiTietDiv = el.closest(".contact").nextElementSibling;
-            if (chiTietDiv.style.display === "none") {
-                chiTietDiv.style.display = "block";
-            } else {
-                chiTietDiv.style.display = "none";
-            }
-        }
-
-        function showTab(btn, tabName) {
-            let container = btn.closest(".chi-tiet");
-            let tabs = container.querySelectorAll(".tab-content");
-            tabs.forEach(function(tab) {
-                tab.style.display = "none";
-            });
-            container.querySelector("." + tabName).style.display = "block";
-        }
-    </script>
+    <script src="../../js/bookTicket/bookTicker.js"></script>
 </body>
+
 </html>

@@ -234,88 +234,76 @@
     font-weight: 400;
 }
 
-.searchScroll {
-    max-width: 1200px;
-    width: 100%;
-    height: auto;
-    margin: 0 auto;
-    padding: 15px;
-    border: 1px solid rgb(223, 223, 224); /* Giảm độ dày viền */
-    border-radius: 7px;
-    background-color: #fff; /* Thêm nền trắng */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Thêm bóng nhẹ */
-}
 
-.search-container {
-    display: flex;
-    flex-direction: row; /* Giữ bố cục ngang như hình */
-    justify-content: center;
-    align-items: center;
-    gap: 10px; /* Giảm khoảng cách giữa các phần tử */
-    margin-top: 10px;
-    flex-wrap: wrap;
-}
 
-.search-box { 
-    background-color: #f5f5f5; /* Nền sáng hơn */
-    border: solid 1px #d1d1d1; /* Viền nhẹ hơn */
+
+.form-wrapper {
+    background-color: #FFFFFFB2;
+    padding: 20px 30px;
+    padding-left: 10%;
     border-radius: 6px;
-    width: 277px; /* Giữ chiều rộng như ban đầu */
-    height: 70px; /* Giảm chiều cao để gọn hơn */
-    padding: 8px 12px; /* Điều chỉnh padding */
+    border: 1px solid #E0E0E0;
+}
+
+.form-group {
     display: flex;
-    flex-direction: column; /* Sắp xếp nội dung theo cột */
-    justify-content: center; /* Căn giữa theo chiều dọc */
-    text-align: left; /* Căn trái văn bản */
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: nowrap;
 }
 
-.search-box label {
-    display: block;
-    font-weight: bold;
-    color: #565656;
-    margin-bottom: 4px; /* Giảm khoảng cách với input */
-    font-size: 14px;
+.form-box {
+    flex: 1;
+    min-width: 250px;
 }
 
-.search-box input {
-    width: 100%;
+.form-card {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.form-card input {
     border: none;
-    background: none;
-    text-align: left; /* Căn trái văn bản trong input */
-    font-size: 14px;
-    padding: 2px 0; /* Giảm padding để gọn hơn */
+    text-align: center;
+    margin-top: 10px;
+}
+
+.form-card label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+    display: flex;
+    justify-content: center;
+}
+
+.form-card select,
+.form-card input[type="date"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    border: none;
+    text-align: center;
     outline: none;
 }
 
-.date-input {
-    display: flex;
-    justify-content: flex-start; /* Căn trái */
-    align-items: center;
-    gap: 8px;
-    color: black;
-    font-size: 14px;
-}
-
-.search-btn-main {
-    background-color: #FFA901;
-    border: none;
-    width: 277px; /* Đồng bộ chiều rộng với search-box */
-    height: 70px; /* Đồng bộ chiều cao với search-box */
-    padding: 12px 20px; /* Điều chỉnh padding */
+.search-btn {
+    background-color: #ffaa00;
     color: white;
     font-weight: bold;
-    border-radius: 6px;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 16px; /* Tăng cỡ chữ để cân đối */
-    display: flex; /* Sử dụng flex để căn chỉnh nội dung */
-    justify-content: center;
-    align-items: center;
-    transition: background-color 0.3s ease;
+    font-size: 16px;
+    height: 100%;
+    outline: none;
 }
 
-.search-btn-main:hover {
-    background-color: #e69800;
-}
 
 .softOfRoute {
     display: flex;
