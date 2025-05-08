@@ -1,5 +1,4 @@
-Thiết lập cơ bản
-* {
+Thiết lập cơ bản * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -511,12 +510,15 @@ body {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   width: 100%;
   max-width: 520px;
-  min-height: 400px; /* Ensure enough height for content */
+  min-height: 400px;
+  /* Ensure enough height for content */
   padding: 24px;
-  margin: auto; /* Center within flex container */
+  margin: auto;
+  /* Center within flex container */
   display: flex;
   flex-direction: column;
-  justify-content: center; /* Center content vertically */
+  justify-content: center;
+  /* Center content vertically */
   transform: scale(0.95);
   opacity: 0;
   transition: transform 0.4s ease, opacity 0.4s ease;
@@ -542,9 +544,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: 100%; /* Ensure form takes full width */
-  max-width: 400px; /* Limit form width for balance */
-  margin: 0 auto; /* Center form horizontally */
+  width: 100%;
+  /* Ensure form takes full width */
+  max-width: 400px;
+  /* Limit form width for balance */
+  margin: 0 auto;
+  /* Center form horizontally */
 }
 
 /* Form Labels */
@@ -622,31 +627,31 @@ body {
 /* Responsive Design */
 @media (max-width: 480px) {
   .modal-box {
-      width: 90%;
-      padding: 20px;
-      min-height: 350px;
+    width: 90%;
+    padding: 20px;
+    min-height: 350px;
   }
 
   #account-modal-title {
-      font-size: 1.4rem;
+    font-size: 1.4rem;
   }
 
   #account-form {
-      max-width: 100%;
+    max-width: 100%;
   }
 
   #account-form label {
-      font-size: 0.9rem;
+    font-size: 0.9rem;
   }
 
   #account-form input,
   #account-form select {
-      font-size: 0.95rem;
-      padding: 8px 12px;
+    font-size: 0.95rem;
+    padding: 8px 12px;
   }
 
   .form-actions button {
-      padding: 8px 16px;
-      font-size: 0.95rem;
+    padding: 8px 16px;
+    font-size: 0.95rem;
   }
 }

@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <td>
                     <span class="status-badge status-${trip.status}">
                         <i class="${trip.status === 'running' ? 'fas fa-play-circle' : trip.status === 'upcoming' ? 'far fa-clock' : 'fas fa-ban'}"></i>
-                        ${trip.status === 'running' ? 'Hủy' : trip.status === 'upcoming' ? 'Sắp chạy' : 'Đang Chạy'}
+                        ${trip.status === 'running' ? 'Chạy' : trip.status === 'upcoming' ? 'Sắp chạy' : 'Hủy'}
                     </span>
                 </td>
                 <td class="action-column">
@@ -161,7 +161,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 trips.splice(index, 1);
                 localStorage.setItem('trips', JSON.stringify(trips));
                 renderTrips();
-                renderUpcomingTrips();
                 Swal.fire({
                     icon: 'success',
                     title: 'Thành công',
@@ -228,7 +227,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         localStorage.setItem('trips', JSON.stringify(trips));
         renderTrips();
-        renderUpcomingTrips();
         hideModal();
     };
 
