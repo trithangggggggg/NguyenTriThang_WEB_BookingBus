@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/auth_managerUser/admin.css">
+  <link rel="stylesheet" href="../../css/auth_managerUser/managerUsers.css">
 </head>
 
 <body>
@@ -296,57 +297,46 @@
       <!-- Quản lý người dùng -->
       <section id="nguoidung" class="content-section">
         <h2 class="section-title">
-          <i class="fas fa-user-friends"></i> Quản lý người dùng
+            <i class="fas fa-user-friends"></i> Quản lý người dùng
         </h2>
         <div class="content-box">
-          <div class="table-container">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>ID</th>
-                  <th>Tên đăng nhập</th>
-                  <th>Email</th>
-                  <th>Mật khẩu</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>001</td>
-                  <td>admin01</td>
-                  <td>admin01@example.com</td>
-                  <td>********</td>
-                  <td class="actions">
-                    <button class="edit-button" type="button">
-                      <i class="fas fa-edit"></i> Sửa
-                    </button>
-                    <button class="delete-button" type="button">
-                      <i class="fas fa-trash-alt"></i> Xóa
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>002</td>
-                  <td>nvanhscute</td>
-                  <td>nvanhscute@example.com</td>
-                  <td>********</td>
-                  <td class="actions">
-                    <button class="edit-button" type="button">
-                      <i class="fas fa-edit"></i> Sửa
-                    </button>
-                    <button class="delete-button" type="button">
-                      <i class="fas fa-trash-alt"></i> Xóa
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>ID</th>
+                            <th>Tên đăng nhập</th>
+                            <th>Email</th>
+                            <th>Mật khẩu</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <!-- Dữ liệu người dùng sẽ được thêm bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
         </div>
-      </section>
+    </section>
+
+    <!-- Modal chỉnh sửa người dùng -->
+    <div id="editModal" class="modal-user">
+        <div class="modal-content-user">
+            <h2>Chỉnh sửa người dùng</h2>
+            <input type="hidden" id="editUserId">
+            <label for="editUserName">Tên đăng nhập:</label>
+            <input type="text" id="editUserName" required>
+            <label for="editEmail">Email:</label>
+            <input type="email" id="editEmail" required>
+            <label for="editPassword">Mật khẩu:</label>
+            <input type="password" id="editPassword" placeholder="Để trống nếu không đổi">
+            <div>
+                <button class="save-button-user" onclick="saveUser()">Lưu</button>
+                <button class="cancel-button-user" onclick="closeModal()">Hủy</button>
+            </div>
+        </div>
+    </div>
 
       <!-- Quản lý tài khoản admin / nhân viên -->
       <section id="taikhoan" class="content-section">
@@ -381,33 +371,33 @@
             <form id="account-form">
               <label for="username">Tên đăng nhập:
                 <input type="text" id="username">
-                <span id="username-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+                <span id="account-username-error" style="color: red; font-size: 0.8rem; display: block;"></span>
               </label>
               <label for="fullname">Họ tên:
                 <input type="text" id="fullname">
-                <span id="fullname-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+                <span id="account-fullname-error" style="color: red; font-size: 0.8rem; display: block;"></span>
               </label>
               <label for="role">Vai trò:
-                <select id="role">
+                <select id="account-role">
                   <option value="Admin chính">Admin chính</option>
                   <option value="Nhân viên bán vé">Nhân viên bán vé</option>
                 </select>
-                <span id="role-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+                <span id="account-role-error" style="color: red; font-size: 0.8rem; display: block;"></span>
               </label>
               <label for="password">Mật khẩu:
                 <input type="password" id="password">
-                <span id="password-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+                <span id="acccount-password-error" style="color: red; font-size: 0.8rem; display: block;"></span>
               </label>
               <label for="email">Email:
                 <input type="email" id="email">
-                <span id="email-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+                <span id="account-email-error" style="color: red; font-size: 0.8rem; display: block;"></span>
               </label>
               <label for="status">Trạng thái:
-                <select id="status">
+                <select id="account-status">
                   <option value="enabled">Hoạt động</option>
                   <option value="disabled">Tạm khóa</option>
-                </select>
-                <span id="status-error" style="color: red; font-size: 0.8rem; display: block;"></span>
+              </select>
+                <span id="account-status-error" style="color: red; font-size: 0.8rem; display: block;"></span>
               </label>
               <div class="form-actions">
                 <button type="submit" id="account-submit">Thêm</button>
@@ -471,7 +461,7 @@
   <script src="../../js/auth_managerUser/tickets.js"></script>
   <script src="../../js/auth_managerUser/trips.js"></script>
   <script src="../../js/auth_managerUser/customers.js"></script>
-  <script src="../../js/adminAccount.js"></script>
+  <script src="../../js/auth_managerUser/managerUsers.js"></script>
 </body>
 
 </html>

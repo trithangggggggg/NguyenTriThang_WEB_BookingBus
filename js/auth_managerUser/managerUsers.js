@@ -17,16 +17,16 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log("Đang render user:", user);
             const row = document.createElement("tr");
             row.innerHTML = `
-    <td>${index + 1}</td>
-    <td>${user.userId || "N/A"}</td>
-    <td>${user.userName || "N/A"}</td>
-    <td>${user.email || "N/A"}</td>
-    <td>********</td>
-    <td class="actions">
-      <button class="edit-button" onclick="openEditModal(${user.userId})">Sửa</button>
-      <button class="delete-button" onclick="deleteUser(${user.userId})">Xóa</button>
-    </td>
-  `;
+                <td>${index + 1}</td>
+                <td>${user.userId || "N/A"}</td>
+                <td>${user.userName || "N/A"}</td>
+                <td>${user.email || "N/A"}</td>
+                <td>********</td>
+                <td class="actions">
+                    <button class="edit-button" onclick="openEditModal(${user.userId})">Sửa</button>
+                    <button class="delete-button" onclick="deleteUser(${user.userId})">Xóa</button>
+                </td>
+            `;
             tableBody.appendChild(row);
         });
     }
