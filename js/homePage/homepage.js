@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
   const loginBtn = document.getElementById("login-btn");
   const currentUserSpan = document.getElementById("currentUser");
@@ -126,7 +125,7 @@ function validateForm() {
   let departureDate = dateInput.value;
 
   // Kiểm tra điểm khởi hành
-  if (departure === "Chọn điểm đi") {
+  if (departure === "Chọn điểm đi" || departure === "Chọn điểm khởi hành") {
       Swal.fire({
           icon: 'error',
           title: 'Lỗi!',
@@ -169,22 +168,25 @@ function validateForm() {
       return false;
   }
 
-  return true; // Trả về true nếu tất cả hợp lệ
+  return true;// hợp lệ 
 }
+
+
+
 
 // Hàm lưu chuyến đi
 function saveTrip() {
-  // Validate trước khi lưu
+  // Validate
   if (!validateForm()) {
-    return;  // Nếu không hợp lệ thì dừng lại, không lưu
+    return;  // ko lưu nếu không hợp lệ
   }
 
   let departureSelect = document.getElementById('departure');
   let destinationSelect = document.getElementById('destination');
   let dateInput = document.getElementById('departure-date');
 
-  let departure = departureSelect.value;
-  let destination = destinationSelect.value;
+  let departure = departureSelect.options[departureSelect.selectedIndex].text;
+  let destination = destinationSelect.options[destinationSelect.selectedIndex].text;
   let departureDate = dateInput.value;
 
   // Lưu vào localStorage
@@ -200,12 +202,16 @@ function saveTrip() {
 
   // Hiển thị thông báo thành công trước khi chuyển trang
   Swal.fire({
-    icon: 'success',
-    title: 'Thành công!',
-    confirmButtonText: 'OK'
+    position: "top-end",
+    icon: "success",
+    title: "Thành công!",
+    showConfirmButton: false,
+    timer: 500
   }).then(() => {
-    // Chuyển trang sau khi người dùng nhấn OK
+    // Chuyển trang sau khi thông báo đóng
     window.location.href = "../bookTicket/bookTiket.html";
   });
+  
+
 }
 
