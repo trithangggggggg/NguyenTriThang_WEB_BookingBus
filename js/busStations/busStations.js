@@ -5,7 +5,7 @@ let stationData = [
     address: "Hà Nội có nghĩa là được bao quanh bởi các con sông, tên gọi này phản ánh vị trí địa lý của nơi này. Vì đây là vùng đất được dòng sông Hồng và các nhánh phụ lưu bồi đắp qua mấy ngàn năm tạo nên.",
     image: "./img/bx-gia-lam.png",
     alt: "Bến xe Gia Lâm tại Hà Nội",
-    articleUrl: "http://127.0.0.1:5500/nhom_6_jpnb_2/html/Article/Article.html" // URL bài viết cho Bến xe Gia Lâm
+    articleUrl: "http://127.0.0.1:5501/nhom_6_jpnb_2/html/Article/Article.html" // URL bài viết cho Bến xe Gia Lâm
   },
   {
     id: 2,
