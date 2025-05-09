@@ -1,12 +1,23 @@
 document.addEventListener('DOMContentLoaded', function () {
-  let editIndex = -1; // -1: thêm mới, >=0: chỉnh sửa tại chỉ số
+  // Load buses from localStorage or initialize with empty array
+  let buses = JSON.parse(localStorage.getItem('buses') || '[]');
+  let editIndex = -1; // -1 for adding new, >=0 for editing at index
 
-  // Hàm render bảng xe
+  // DOM elements
+  const tbody = document.getElementById('buses-table-body');
+  const addBusButton = document.querySelector('#xe .action-bar .add-button'); // More specific selector
+  const modalOverlay = document.getElementById('add-bus-modal');
+  const modalTitle = document.getElementById('bus-modal-title');
+  const modalClose = document.getElementById('bus-modal-close-button');
+  const modalCancel = document.getElementById('bus-modal-cancel-button');
+  const submitButton = document.getElementById('bus-submit-button');
+  const form = document.getElementById('add-bus-form');
+
+  // Render buses table
   function renderBuses() {
-    let tbody = document.querySelector('#buses-table-body');
     tbody.innerHTML = '';
     buses.forEach((bus, index) => {
-      let row = document.createElement('tr');
+      const row = document.createElement('tr');
       row.innerHTML = `
                 <td>${bus.busId}</td>
                 <td>${bus.type}</td>
@@ -15,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <td>
                     <span class="status-badge status-${bus.status}">
                         <i class="${bus.status === 'active' ? 'fas fa-check-circle' : 'fas fa-tools'}"></i>
-                        ${bus.status === 'active' ? 'Đang hoạt động' : 'Bảo trì'}
+                        ${bus.status === 'active' ? 'Hoạt động' : 'Bảo trì'}
                     </span>
                 </td>
                 <td class="action-column">
@@ -27,43 +38,39 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Modal logic
-  let addBusButton = document.querySelector('#xe .add-button');
-  let modalOverlay = document.querySelector('#add-bus-modal');
-  let modalTitle = document.querySelector('#add-bus-modal #modal-title');
-  let submitButton = document.querySelector('#add-bus-modal #submit-button');
-  let closeButton = document.querySelector('#add-bus-modal #modal-close-button');
-  let cancelButton = document.querySelector('#add-bus-modal #modal-cancel-button');
-  let addBusForm = document.querySelector('#add-bus-form');
-
+  // Show modal
   function showModal() {
     modalOverlay.style.display = 'flex';
+    clearErrorMessages();
   }
 
+  // Hide modal
   function hideModal() {
     modalOverlay.style.display = 'none';
-    addBusForm.reset();
+    form.reset();
     clearErrorMessages();
     modalTitle.textContent = 'Thêm xe mới';
     submitButton.textContent = 'Thêm xe';
     editIndex = -1;
   }
 
+  // Clear error messages
   function clearErrorMessages() {
-    const errorMessages = document.querySelectorAll('#add-bus-modal .error-message');
+    const errorMessages = document.querySelectorAll('#add-bus-form .error-message');
     errorMessages.forEach(error => error.textContent = '');
   }
 
-  function validateForm() {
+  // Validate form
+  function validateForm(busId, isEdit) {
     let isValid = true;
     clearErrorMessages();
 
     const fields = [
       { id: 'bus-id', message: 'Vui lòng nhập mã xe / biển số' },
-      { id: 'type', message: 'Vui lòng nhập loại xe' },
-      { id: 'seats', message: 'Vui lòng nhập số ghế' },
-      { id: 'driver', message: 'Vui lòng nhập tên tài xế' },
-      { id: 'status', message: 'Vui lòng chọn trạng thái xe' }
+      { id: 'bus-type', message: 'Vui lòng nhập loại xe' },
+      { id: 'bus-seats', message: 'Vui lòng nhập số ghế' },
+      { id: 'bus-driver', message: 'Vui lòng nhập tên tài xế' },
+      { id: 'bus-status', message: 'Vui lòng chọn trạng thái xe' }
     ];
 
     fields.forEach(field => {
@@ -75,32 +82,45 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
 
-    // Kiểm tra mã xe duy nhất
-    const busId = document.querySelector('#bus-id').value.trim();
-    if (editIndex === -1 && buses.some(bus => bus.busId === busId)) {
-      document.querySelector('#bus-id-error').textContent = 'Mã xe / biển số đã tồn tại';
+    // Check for duplicate busId when adding new bus
+    if (!isEdit) {
+      const busIdInput = document.querySelector('#bus-id');
+      const busIdError = document.querySelector('#bus-id-error');
+      if (buses.some(bus => bus.busId === busIdInput.value.trim())) {
+        busIdError.textContent = 'Mã xe / biển số đã tồn tại';
+        isValid = false;
+      }
+    }
+
+    // Validate seats is a positive number
+    const seatsInput = document.querySelector('#bus-seats');
+    const seatsError = document.querySelector('#bus-seats-error');
+    if (seatsInput.value.trim() && parseInt(seatsInput.value) <= 0) {
+      seatsError.textContent = 'Số ghế phải lớn hơn 0';
       isValid = false;
     }
 
-    console.log('Validation result:', isValid);
     return isValid;
   }
 
+  // Edit bus
   function editBus(index) {
-    let bus = buses[index];
+    const bus = buses[index];
     editIndex = index;
     modalTitle.textContent = 'Sửa thông tin xe';
     submitButton.textContent = 'Lưu thay đổi';
 
-    document.querySelector('#bus-id').value = bus.busId;
-    document.querySelector('#type').value = bus.type;
-    document.querySelector('#seats').value = bus.seats;
-    document.querySelector('#driver').value = bus.driver;
-    document.querySelector('#status').value = bus.status;
+    // Populate form with bus data
+    document.getElementById('bus-id').value = bus.busId;
+    document.getElementById('bus-type').value = bus.type;
+    document.getElementById('bus-seats').value = bus.seats;
+    document.getElementById('bus-driver').value = bus.driver;
+    document.getElementById('bus-status').value = bus.status;
 
     showModal();
   }
 
+  // Delete bus
   function deleteBus(index) {
     Swal.fire({
       title: 'Xác nhận xóa',
@@ -127,25 +147,24 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  addBusButton.onclick = function () {
-    console.log('Add bus button clicked');
-    modalTitle.textContent = 'Thêm xe mới';
-    submitButton.textContent = 'Thêm xe';
-    editIndex = -1;
-    addBusForm.reset();
-    clearErrorMessages();
-    showModal();
-  };
+  // Event listeners
+  if (addBusButton) {
+    addBusButton.addEventListener('click', () => {
+      modalTitle.textContent = 'Thêm xe mới';
+      submitButton.textContent = 'Thêm xe';
+      editIndex = -1;
+      form.reset();
+      clearErrorMessages();
+      showModal();
+    });
+  } else {
+    console.error('Add bus button not found');
+  }
 
-  closeButton.onclick = function () {
-    hideModal();
-  };
+  modalClose.addEventListener('click', hideModal);
+  modalCancel.addEventListener('click', hideModal);
 
-  cancelButton.onclick = function () {
-    hideModal();
-  };
-
-  // Xóa thông báo lỗi khi người dùng nhập dữ liệu
+  // Clear error messages on input
   const inputs = document.querySelectorAll('#add-bus-form input, #add-bus-form select');
   inputs.forEach(input => {
     input.addEventListener('input', function () {
@@ -156,47 +175,51 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  addBusForm.onsubmit = function (event) {
-    event.preventDefault();
-    console.log('Form submitted');
+  // Form submission
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
 
-    if (!validateForm()) {
-      console.log('Validation failed');
+    const isEdit = editIndex !== -1;
+    if (!validateForm(document.getElementById('bus-id').value.trim(), isEdit)) {
       return;
     }
 
-    let newBus = {
-      busId: document.querySelector('#bus-id').value,
-      type: document.querySelector('#type').value,
-      seats: parseInt(document.querySelector('#seats').value),
-      driver: document.querySelector('#driver').value,
-      status: document.querySelector('#status').value
+    const newBus = {
+      busId: document.getElementById('bus-id').value.trim(),
+      type: document.getElementById('bus-type').value.trim(),
+      seats: parseInt(document.getElementById('bus-seats').value),
+      driver: document.getElementById('bus-driver').value.trim(),
+      status: document.getElementById('bus-status').value
     };
 
-    if (editIndex === -1) {
+    if (!isEdit) {
       buses.push(newBus);
-      console.log('New bus added:', newBus);
+      Swal.fire({
+        icon: 'success',
+        title: 'Thành công',
+        text: 'Xe mới đã được thêm!',
+        timer: 1500,
+        showConfirmButton: false
+      });
     } else {
       buses[editIndex] = newBus;
-      console.log('Bus updated:', newBus);
+      Swal.fire({
+        icon: 'success',
+        title: 'Thành công',
+        text: 'Thông tin xe đã được cập nhật!',
+        timer: 1500,
+        showConfirmButton: false
+      });
     }
 
     localStorage.setItem('buses', JSON.stringify(buses));
-    console.log('Buses saved to localStorage:', buses);
     renderBuses();
     hideModal();
-    Swal.fire({
-      icon: 'success',
-      title: 'Thành công',
-      text: editIndex === -1 ? 'Xe đã được thêm!' : 'Thông tin xe đã được cập nhật!',
-      timer: 1500,
-      showConfirmButton: false
-    });
-  };
+  });
 
-  // Thêm sự kiện cho nút chỉnh sửa và xóa trong bảng xe
-  document.querySelector('#buses-table-body').addEventListener('click', function (event) {
-    const target = event.target.closest('button');
+  // Table action buttons
+  tbody.addEventListener('click', function (e) {
+    const target = e.target.closest('button');
     if (!target) return;
     const row = target.closest('tr');
     const index = Array.from(row.parentElement.children).indexOf(row);
@@ -208,6 +231,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // Gọi render lần đầu
+  // Initial render
   renderBuses();
 });
