@@ -298,6 +298,13 @@ body {
 }
 /* Media Query for Tablet (max-width: 768px) */
 @media (max-width: 768px) {
+  /* hủy cuộn trang ở đầu */
+  .main-header { 
+    position: static;
+    top: auto;
+    z-index: auto;
+    background-color: transparent;
+  }
   .menu-toggle {
     display: block !important;
     margin-left: 15px;
@@ -477,6 +484,12 @@ body {
 
 /* Media Query for Mobile (max-width: 480px) */
 @media (max-width: 480px) {
+  .main-header { 
+    position: static;
+    top: auto;
+    z-index: auto;
+    background-color: transparent;
+  }
   .top-bar .container > span {
     font-size: 10px;
   }
@@ -600,54 +613,5 @@ body {
     display: none !important;
   }
   /* ==== ĐĂNG NHẬP ==== */
-.auth-buttons {
-  padding: 15px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.login-btn {
-  background-color: white;
-  color: #1295DB;
-  border: none;
-  border-radius: 6px;
-  padding: 10px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.login-btn:hover {
-  background-color: #e6f3ff;
-}
-
-.user-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.user-icon {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 18px;
-  margin-bottom: 5px;
-}
-
-#currentUser {
-  font-size: 14px;
-  margin-bottom: 5px;
-  color: white;
-}
-
-.dropdown-menu a {
-  color: white;
-  text-decoration: none;
-  display: block;
-  padding: 5px 0;
-  font-size: 14px;
-}
 }
 
