@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../css/contruction/contruction.css" />
     <script src="../../js/contruction/contruction.js"></script>
     <link rel="stylesheet" href="../../css/infomationUser.css">
+    <link rel="stylesheet" href="../../css/offcanvas-menu.css">
   </head>
   <body>
     <!-- Top Bar -->
@@ -55,6 +56,21 @@
           <li><a href="../routeBus/route.html">Tuyến đường</a></li>
           <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
       </ul>
+      <div class="auth-buttons">
+        <button class="login-btn" onclick="loginAccount()" id="login-btn-mobile">
+            Đăng Nhập
+        </button>
+        <div id="user-container-mobile" class="user-container" style="display: none">
+            <button class="user-icon" id="user-icon-mobile">
+                <i class="fa-solid fa-user"></i>
+            </button>
+            <span id="currentUser-mobile"></span>
+            <div class="dropdown-menu" id="dropdown-menu-mobile">
+                <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
+                <a href="#" class="logout" id="logout-btn-mobile"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+            </div>
+        </div>
+    </div>
   </div>
 
   <div class="overlay" id="overlay" onclick="toggleMenu()"></div>

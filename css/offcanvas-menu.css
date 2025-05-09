@@ -1,0 +1,131 @@
+/* Định dạng user-container-mobile trong offcanvas menu */
+.offcanvas-menu .user-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 8px 25px 8px 40px;
+    background: #0a7cb5; /* Màu xanh giống hover của menu-list */
+    border-radius: 25px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ffffff33;
+}
+
+.offcanvas-menu .user-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff; /* Màu trắng cho biểu tượng user */
+    margin-right: 10px;
+}
+
+.offcanvas-menu #currentUser-mobile {
+    font-size: 14px;
+    color: #fff; /* Màu trắng cho tên người dùng */
+    flex-grow: 1;
+}
+
+/* Đảm bảo dropdown-menu giữ giao diện hiện tại */
+.offcanvas-menu .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    min-width: 200px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    z-index: 1000;
+}
+
+.offcanvas-menu .dropdown-menu.active {
+    display: block;
+}
+
+.offcanvas-menu .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.offcanvas-menu .dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.offcanvas-menu .dropdown-menu a i {
+    margin-right: 10px;
+    color: #666;
+}
+
+.offcanvas-menu .dropdown-menu a:hover {
+    background-color: #f5f5f5;
+}
+
+.offcanvas-menu .dropdown-menu a.logout {
+    color: #ff4d4d;
+}
+
+.offcanvas-menu .dropdown-menu a.logout:hover {
+    background-color: #ffe6e6;
+}
+
+/* Media Query for Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+    .offcanvas-menu .user-container {
+        padding: 8px 25px 8px 40px;
+        background: #0a7cb5;
+        border-radius: 25px;
+    }
+
+    .offcanvas-menu .user-icon {
+        font-size: 16px;
+        color: #fff;
+    }
+
+    .offcanvas-menu #currentUser-mobile {
+        font-size: 14px;
+        color: #fff;
+    }
+
+    .offcanvas-menu .dropdown-menu {
+        min-width: 200px;
+    }
+
+    .offcanvas-menu .dropdown-menu a {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+}
+
+/* Media Query for Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    .offcanvas-menu .user-container {
+        padding: 6px 20px 6px 35px;
+        background: #0a7cb5;
+        border-radius: 20px;
+    }
+
+    .offcanvas-menu .user-icon {
+        font-size: 14px;
+        color: #fff;
+    }
+
+    .offcanvas-menu #currentUser-mobile {
+        font-size: 12px;
+        color: #fff;
+    }
+
+    .offcanvas-menu .dropdown-menu {
+        min-width: 180px;
+    }
+
+    .offcanvas-menu .dropdown-menu a {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}
