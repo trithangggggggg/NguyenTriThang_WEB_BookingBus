@@ -12,22 +12,34 @@
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
     <link rel="stylesheet" href="../../css/bookTicket/bookTicket.css"> <!-- Thêm file CSS cho slider -->
+    <link rel="stylesheet" href="../../css/infomationUser.css">
 </head>
 
 <body>
     <div class="top-bar">
         <div class="container">
-            <span><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn Quốc</span>
-            <div class="contact-info">
-                <span><i class="fa-solid fa-square-envelope"></i> info.vivutoday@gmail.com</span>
-                <span>|</span>
-                <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
+          <span><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn Quốc</span>
+          
+          <div class="contact-info">
+            <span><i class="fa-solid fa-square-envelope"></i> info.vivutoday@gmail.com</span>
+            <span>|</span>
+            <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
+          </div>
+      
+          <div class="auth-buttons">
+            <button class="login-btn" onclick="loginAccount()" id="login-btn">Đăng Nhập</button>
+            
+            <div id="user-container" class="user-container" style="display: none;">
+              <button class="user-icon" id="user-icon"><i class="fa-solid fa-user"></i></button> 
+              <span id="currentUser"></span>
+              <div class="dropdown-menu" id="dropdown-menu">
+                <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
+                <a href="#" class="logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+              </div>
             </div>
-            <div class="auth-buttons">
-                <button class="login-btn">Đăng Nhập</button>
-            </div>
+          </div>
         </div>
-    </div>
+      </div>
 
     <div class="menu-toggle" onclick="toggleMenu()">☰</div>
 
@@ -54,9 +66,9 @@
     <div class="main-header">
         <div class="container">
             <div class="logo">
-                <img src="./img/anhvivu.png" alt="logo" />
+                <a href="../../html/homaPage/homepage.html"><img src="./img/anhvivu.png" alt="logo" /></a>
             </div>
-           <div class="nav-menu">
+            <div class="nav-menu">
                 <a href="../homaPage/homepage.html" class="active">TRANG CHỦ</a>
                 <a href="../contruction/contruction.html">GIỚI THIỆU</a>
                 <a href="../busOperator/busOperator.html">THÔNG TIN NHÀ XE</a>
@@ -64,7 +76,7 @@
                 <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
                 <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
             </div>
-            <div>
+            <div class="search-box">
                 <button class="search-btn">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
@@ -72,10 +84,12 @@
         </div>
     </div>
 
+
+
     <main>
         <div>
             <div class="info">
-                <span class="goTo"><span>Hà Nội </span><span class="to">Đến</span><span> Hải Dương</span></span>
+                <!-- <span class="goTo"><span>Hà Nội </span><span class="to">Đến</span><span> Hải Dương</span></span> -->
             </div>
 
             <div class="form-wrapper">

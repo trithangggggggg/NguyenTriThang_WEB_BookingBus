@@ -286,3 +286,13 @@ body {
 .overlay.active {
     display: block;
 }
+
+
+/* Cuộn trang luôn ở đầu */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background-color: rgba(255, 255, 255, 0.8); /* nền trắng trong suốt */
+ 
+}
