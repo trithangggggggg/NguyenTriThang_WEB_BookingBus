@@ -1,105 +1,127 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const loginBtn = document.getElementById("login-btn");
-  const loginBtnMobile = document.getElementById("login-btn-mobile");
-  const currentUserSpan = document.getElementById("currentUser");
-  const currentUserSpanMobile = document.getElementById("currentUser-mobile");
-  const userContainer = document.getElementById("user-container");
-  const userContainerMobile = document.getElementById("user-container-mobile");
-  const userIcon = document.getElementById("user-icon");
-  const userIconMobile = document.getElementById("user-icon-mobile");
-  const dropdownMenu = document.getElementById("dropdown-menu");
-  const dropdownMenuMobile = document.getElementById("dropdown-menu-mobile");
-  const logoutBtn = document.getElementById("logout-btn");
-  const logoutBtnMobile = document.getElementById("logout-btn-mobile");
+// document.addEventListener("DOMContentLoaded", function () {
+//   const loginBtn = document.getElementById("login-btn");
+//   const loginBtnMobile = document.getElementById("login-btn-mobile");
+//   const currentUserSpan = document.getElementById("currentUser");
+//   const currentUserSpanMobile = document.getElementById("currentUser-mobile");
+//   const userContainer = document.getElementById("user-container");
+//   const userContainerMobile = document.getElementById("user-container-mobile");
+//   const userIcon = document.getElementById("user-icon");
+//   const userIconMobile = document.getElementById("user-icon-mobile");
+//   const dropdownMenu = document.getElementById("dropdown-menu");
+//   const dropdownMenuMobile = document.getElementById("dropdown-menu-mobile");
+//   const logoutBtn = document.getElementById("logout-btn");
+//   const logoutBtnMobile = document.getElementById("logout-btn-mobile");
 
-  // Kiểm tra trạng thái đăng nhập
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+//   // Kiểm tra trạng thái đăng nhập
+//   const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-  if (currentUser) {
-      // Nếu đã đăng nhập, ẩn nút đăng nhập và hiển thị tên người dùng + dropdown
-      loginBtn.style.display = "none";
-      userContainer.style.display = "inline";
-      currentUserSpan.textContent = currentUser.userName;
-      loginBtnMobile.style.display = "none";
-      userContainerMobile.style.display = "inline";
-      currentUserSpanMobile.textContent = currentUser.userName;
-  } else {
-      // Nếu chưa đăng nhập, hiển thị nút đăng nhập và ẩn tên người dùng + dropdown
-      loginBtn.style.display = "inline-block";
-      userContainer.style.display = "none";
-      loginBtnMobile.style.display = "inline-block";
-      userContainerMobile.style.display = "none";
-  }
+//   if (currentUser) {
+//       // Nếu đã đăng nhập, ẩn nút đăng nhập và hiển thị tên người dùng + dropdown
+//       loginBtn.style.display = "none";
+//       userContainer.style.display = "inline";
+//       currentUserSpan.textContent = currentUser.userName;
+//       loginBtnMobile.style.display = "none";
+//       userContainerMobile.style.display = "inline";
+//       currentUserSpanMobile.textContent = currentUser.userName;
+//   } else {
+//       // Nếu chưa đăng nhập, hiển thị nút đăng nhập và ẩn tên người dùng + dropdown
+//       loginBtn.style.display = "inline-block";
+//       userContainer.style.display = "none";
+//       loginBtnMobile.style.display = "inline-block";
+//       userContainerMobile.style.display = "none";
+//   }
 
-  // Toggle dropdown menu khi nhấn vào biểu tượng người dùng (top-bar)
-  userIcon.addEventListener("click", function () {
-      dropdownMenu.classList.toggle("active");
-  });
+//   // Toggle dropdown menu khi nhấn vào biểu tượng người dùng (top-bar)
+//   userIcon.addEventListener("click", function () {
+//       dropdownMenu.classList.toggle("active");
+//   });
 
-  // Toggle dropdown menu khi nhấn vào biểu tượng người dùng (offcanvas-menu)
-  userIconMobile.addEventListener("click", function () {
-      dropdownMenuMobile.classList.toggle("active");
-  });
+//   // Toggle dropdown menu khi nhấn vào biểu tượng người dùng (offcanvas-menu)
+//   userIconMobile.addEventListener("click", function () {
+//       dropdownMenuMobile.classList.toggle("active");
+//   });
 
-  // Đóng menu khi nhấn ra ngoài (top-bar)
-  document.addEventListener("click", function (event) {
-      if (!userIcon.contains(event.target) && !dropdownMenu.contains(event.target)) {
-          dropdownMenu.classList.remove("active");
-      }
-  });
+//   // Đóng menu khi nhấn ra ngoài (top-bar)
+//   document.addEventListener("click", function (event) {
+//       if (!userIcon.contains(event.target) && !dropdownMenu.contains(event.target)) {
+//           dropdownMenu.classList.remove("active");
+//       }
+//   });
 
-  // Đóng menu khi nhấn ra ngoài (offcanvas-menu)
-  document.addEventListener("click", function (event) {
-      if (!userIconMobile.contains(event.target) && !dropdownMenuMobile.contains(event.target)) {
-          dropdownMenuMobile.classList.remove("active");
-      }
-  });
+//   // Đóng menu khi nhấn ra ngoài (offcanvas-menu)
+//   document.addEventListener("click", function (event) {
+//       if (!userIconMobile.contains(event.target) && !dropdownMenuMobile.contains(event.target)) {
+//           dropdownMenuMobile.classList.remove("active");
+//       }
+//   });
 
-  // Xử lý đăng xuất (top-bar)
-  logoutBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      localStorage.removeItem("currentUser");
-      window.location.href = "../homaPage/homepage.html";
-  });
+//   // Xử lý đăng xuất (top-bar)
+//   logoutBtn.addEventListener("click", function (e) {
+//       e.preventDefault();
+//       localStorage.removeItem("currentUser");
+//       window.location.href = "../homaPage/homepage.html";
+//   });
 
-  // Xử lý đăng xuất (offcanvas-menu)
-  logoutBtnMobile.addEventListener("click", function (e) {
-      e.preventDefault();
-      localStorage.removeItem("currentUser");
-      window.location.href = "../homaPage/homepage.html";
-  });
-});
+//   // Xử lý đăng xuất (offcanvas-menu)
+//   logoutBtnMobile.addEventListener("click", function (e) {
+//       e.preventDefault();
+//       localStorage.removeItem("currentUser");
+//       window.location.href = "../homaPage/homepage.html";
+//   });
+//   function updateLoginButtonVisibility() {
+//     const isMobile = window.innerWidth <= 768; // Tùy chỉnh ngưỡng breakpoint nếu cần
+  
+//     if (isMobile) {
+//       loginBtn.style.display = "none";
+//       if (!currentUser) {
+//         loginBtnMobile.style.display = "inline-block";
+//       }
+//     } else {
+//       loginBtnMobile.style.display = "none";
+//       if (!currentUser) {
+//         loginBtn.style.display = "inline-block";
+//       }
+//     }
+//   }
+  
+//   // Gọi khi trang tải xong
+//   updateLoginButtonVisibility();
+  
+//   // Gọi lại mỗi khi thay đổi kích thước màn hình
+//   window.addEventListener("resize", updateLoginButtonVisibility);
+  
+// });
 
-// Hàm đăng nhập
-function loginAccount() {
-  window.location.href = '../auth_managerUser/loginUser.html';
-}
+// // Hàm đăng nhập
+// function loginAccount() {
+//   window.location.href = '../auth_managerUser/loginUser.html';
+// }
 
-// Hàm hiển thị thông tin cá nhân
-function intruction() {
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-  if (currentUser) {
-      const userInfo = `
-          Tên: ${currentUser.userName}<br>
-          Email: ${currentUser.email}<br>
-          ID: ${currentUser.userId}<br>
-          Password: ${currentUser.password}
-      `;
-      Swal.fire({
-          title: "Thông tin tài khoản",
-          html: userInfo,
-          icon: "info",
-          confirmButtonText: "Đóng"
-      });
-  } else {
-      Swal.fire({
-          title: "Lỗi",
-          text: "Không tìm thấy thông tin người dùng. Vui lòng đăng nhập lại.",
-          icon: "error",
-          confirmButtonText: "Đóng"
-      });
-  }
-}
+// // Hàm hiển thị thông tin cá nhân
+// function intruction() {
+//   const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+//   if (currentUser) {
+//       const userInfo = `
+//           Tên: ${currentUser.userName}<br>
+//           Email: ${currentUser.email}<br>
+//           ID: ${currentUser.userId}<br>
+//           Password: ${currentUser.password}
+//       `;
+//       Swal.fire({
+//           title: "Thông tin tài khoản",
+//           html: userInfo,
+//           icon: "info",
+//           confirmButtonText: "Đóng"
+//       });
+//   } else {
+//       Swal.fire({
+//           title: "Lỗi",
+//           text: "Không tìm thấy thông tin người dùng. Vui lòng đăng nhập lại.",
+//           icon: "error",
+//           confirmButtonText: "Đóng"
+//       });
+//   }
+// }
 
 function toggleMenu() {
   const menu = document.getElementById('menu');

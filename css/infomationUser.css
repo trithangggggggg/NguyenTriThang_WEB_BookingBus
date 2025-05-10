@@ -296,6 +296,9 @@ body {
   background-color: rgba(255, 255, 255, 0.8); /* nền trắng trong suốt */
  
 }
+.user-icon{
+  color: white;
+}
 /* Media Query for Tablet (max-width: 768px) */
 @media (max-width: 768px) {
   /* hủy cuộn trang ở đầu */
