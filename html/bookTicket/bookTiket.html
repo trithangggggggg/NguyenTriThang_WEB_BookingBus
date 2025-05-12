@@ -100,8 +100,6 @@
         </div>
     </div>
 
-
-
     <main>
         <div>
             <div class="info">
@@ -397,6 +395,46 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="booking-overlay">
+                    <div class="booking-modal">
+                        <button class="booking-close-button" aria-label="Close">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <h3 class="booking-modal-title">Đăng ký vé xe khách</h3>
+                        <form class="booking-form">
+                            <div class="booking-form-group">
+                                <label for="ho-ten">Họ và tên</label>
+                                <input id="ho-ten" type="text" placeholder="VD: Nguyễn Văn A">
+                            </div>
+                            <div class="booking-form-group">
+                                <label for="so-dien-thoai">Số điện thoại</label>
+                                <input id="so-dien-thoai" type="tel" placeholder="VD: 0912345678">
+                            </div>
+                            <div class="booking-form-group">
+                                <label for="email">Email</label>
+                                <input id="email" type="email" placeholder="VD: email@example.com">
+                            </div>
+                            <div class="booking-form-group">
+                                <label for="ma-chuyen">Mã chuyến</label>
+                                <input id="ma-chuyen" type="text" placeholder="VD: CX004">
+                            </div>
+                            <div class="booking-form-group">
+                                <label for="so-ghe">Số ghế</label>
+                                <input id="so-ghe" type="number" min="1" placeholder="VD: 1">
+                            </div>
+                            <div class="booking-form-group">
+                                <label for="ngay-di">Ngày đi</label>
+                                <input id="ngay-di" type="date">
+                            </div>
+                            <div class="booking-form-buttons">
+                                <button type="submit" class="booking-submit-button">Đăng ký</button>
+                                <button type="button" class="booking-cancel-button">Hủy</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
                 <div class="trip-card">
                     <div class="contact">
                         <div class="trip-image">
@@ -654,6 +692,93 @@
                         height="55.060001373291016px" max-width="98px" alt="Bộ Công Thương">
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div class="booking-form-overlay" id="bookingFormOverlay">
+        <div class="booking-form-container">
+            <div class="booking-form-header">
+                <h2>Đặt vé xe</h2>
+                <button class="close-btn" onclick="closeBookingForm()">&times;</button>
+            </div>
+            <form id="bookingForm" class="booking-form">
+                <div class="form-group">
+                    <label for="fullName">Họ và tên:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Số điện thoại:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="idCard">CMND/CCCD:</label>
+                    <input type="text" id="idCard" name="idCard" required>
+                </div>
+                <div class="form-group">
+                    <label for="seatNumber">Số ghế:</label>
+                    <select id="seatNumber" name="seatNumber" required>
+                        <option value="">Chọn số ghế</option>
+                        <!-- Sẽ được thêm bằng JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Phương thức thanh toán:</label>
+                    <select id="paymentMethod" name="paymentMethod" required>
+                        <option value="">Chọn phương thức thanh toán</option>
+                        <option value="momo">Ví MoMo</option>
+                        <option value="zalopay">Ví ZaloPay</option>
+                        <option value="banking">Chuyển khoản ngân hàng</option>
+                        <option value="cash">Thanh toán tại quầy</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeBookingForm()">Hủy</button>
+                    <button type="submit" class="submit-btn">Xác nhận đặt vé</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="overlay">
+        <div class="modal">
+          <button class="close-button" aria-label="Close">
+            <i class="fas fa-times"></i>
+          </button>
+          <h3 class="modal-title">Đăng ký vé xe khách</h3>
+          <form class="registration-form">
+            <div class="form-group">
+              <label for="ho-ten">Họ và tên</label>
+              <input id="ho-ten" type="text" placeholder="VD: Nguyễn Văn A">
+            </div>
+            <div class="form-group">
+              <label for="so-dien-thoai">Số điện thoại</label>
+              <input id="so-dien-thoai" type="tel" placeholder="VD: 0912345678">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="VD: email@example.com">
+            </div>
+            <div class="form-group">
+              <label for="ma-chuyen">Mã chuyến</label>
+              <input id="ma-chuyen" type="text" placeholder="VD: CX004">
+            </div>
+            <div class="form-group">
+              <label for="so-ghe">Số ghế</label>
+              <input id="so-ghe" type="number" min="1" placeholder="VD: 1">
+            </div>
+            <div class="form-group">
+              <label for="ngay-di">Ngày đi</label>
+              <input id="ngay-di" type="date">
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="submit-button">Đăng ký</button>
+              <button type="button" class="cancel-button">Hủy</button>
+            </div>
+          </form>
         </div>
     </div>
 
