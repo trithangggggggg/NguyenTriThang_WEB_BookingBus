@@ -130,8 +130,7 @@
 
     if (!isValid) return;
 
-    // ====Admin trước====hđhdhdh
-    // ====Admin trước====
+    // ================role đăng nhập của admin=========================
   const adminLocal = JSON.parse(localStorage.getItem("accounts")) || [];
   const foundAdmin = adminLocal.find(admin =>
     admin.email === emailUser &&
@@ -155,8 +154,32 @@
     return;
   }
 
+  // ================Nhân viên bán vé=============================
+  const saleStaffLocal = JSON.parse(localStorage.getItem("accounts")) || [];
+const foundSalestaffLocal = saleStaffLocal.find(saleStaff =>
+  saleStaff.email === emailUser &&
+  saleStaff.password === passwordUser &&
+  saleStaff.role === "Nhân viên bán vé" &&
+  saleStaff.status === "enabled"
+);
 
-    // ==== Kiểm tra người dùng thường ====
+  if (foundSalestaffLocal) {
+    Swal.fire({
+      position: "top-end",
+      icon: "success",
+      title: "Đăng nhập thành công!",
+      showConfirmButton: false,
+      timer: 1000
+    });
+
+    setTimeout(() => {
+      window.location.href = "../auth_managerUser/saleStaff.html";
+    }, 1000);
+    return;
+  }
+
+
+    // =================== Kiểm tra người dùng thường =====================
     const userLocal = JSON.parse(localStorage.getItem("users")) || [];
     const foundUser = userLocal.find(user =>
       user.email === emailUser &&
