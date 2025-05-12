@@ -1,0 +1,133 @@
+/* Phần form kiểm tra vé */
+.form-section {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-section h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.check-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #008cdb;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.check-button:hover {
+  background-color: #006bb3;
+}
+
+.note {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+}
+
+.note strong {
+  color: #d32f2f;
+}
+
+/* Snackbar styling - Đã chỉnh sửa background đỏ cho lỗi */
+.snackbar {
+  visibility: hidden;
+  min-width: 400px;
+  max-width: 600px;
+  margin-left: -200px;
+  background-color: #fff;
+  color: #333;
+  text-align: left;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+}
+
+.snackbar.success {
+  border-left: 5px solid #4caf50;
+}
+
+.snackbar.error {
+  background-color: #ff4d4d; /* Màu đỏ đậm hơn, nổi bật */
+  border-left: 5px solid #cc0000; /* Viền đỏ đậm */
+  color: #fff; /* Chữ trắng để tương phản */
+}
+
+.snackbar.show {
+  visibility: visible;
+  animation: fadein 0.5s;
+}
+
+.snackbar-content {
+  position: relative;
+  padding: 20px;
+}
+
+.snackbar-content h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.ticket-details {
+  display: grid;
+  gap: 10px;
+}
+
+.ticket-details div {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.ticket-details div strong {
+  color: #555;
+}
+
+.snackbar-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #666;
+  cursor: pointer;
+}
+
+.snackbar-close:hover {
+  color: #333;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translate(-50%, -40%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
