@@ -32,6 +32,7 @@ function renderTickets() {
     });
 }
 
+
 // Xóa thông báo lỗi
 function clearTicketErrorMessages() {
     document.querySelectorAll('#add-ticket-form .error-message').forEach(e => e.textContent = '');
