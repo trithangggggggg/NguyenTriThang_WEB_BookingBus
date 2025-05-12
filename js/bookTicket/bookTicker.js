@@ -11,7 +11,7 @@ function hienChiTiet(element) {
     chiTiet.style.display = 'block';
     element.textContent = 'Ẩn thông tin chi tiết';
 
-    // Initialize slideshow when showing details
+    // Khởi tạo slideshow khi hiển thị chi tiết
     const slider = chiTiet.querySelector('.slider');
     if (slider) {
       initSlideshow(slider);
@@ -22,7 +22,7 @@ function hienChiTiet(element) {
   }
 }
 
-// Slideshow functionality
+// Chức năng slideshow
 function initSlideshow(container) {
   const track = container.querySelector('.track');
   const items = container.querySelectorAll('.item');
@@ -54,13 +54,13 @@ function initSlideshow(container) {
     updateSlideandDot();
   }
 
-  // Responsive: update slide on resize
+  // Responsive: cập nhật slide khi thay đổi kích thước màn hình
   window.addEventListener('resize', updateSlideandDot);
 
-  // Initialize
+  // Khởi tạo
   updateSlideandDot();
 
-  // Add event listeners
+  // Thêm sự kiện
   dots.forEach((dot, idx) => {
     dot.addEventListener('click', () => goTo(idx));
   });
@@ -68,7 +68,6 @@ function initSlideshow(container) {
   nextBtn.addEventListener('click', () => handleBtnClick('next'));
   prevBtn.addEventListener('click', () => handleBtnClick('prev'));
 }
-
 
 function showTab(btn, tabName) {
   let container = btn.closest(".chi-tiet");
@@ -79,7 +78,7 @@ function showTab(btn, tabName) {
   container.querySelector("." + tabName).style.display = "block";
 }
 
-// validate
+// Kiểm tra tính hợp lệ
 function validateForm() {
   let departure = document.getElementById('departure').value;
   let destination = document.getElementById('destination').value;
@@ -97,10 +96,12 @@ function validateForm() {
   for (let validation of validations) {
     if (validation.condition) {
       Swal.fire({
-        icon: 'error',
-        title: 'Lỗi!',
+        position: "top-end",
+        icon: "error",
+        title: "Lỗi!",
         text: validation.message,
-        confirmButtonText: 'OK'
+        showConfirmButton: false,
+        timer: 500
       });
       return false;
     }
@@ -171,13 +172,12 @@ function saveTrip() {
 
   updateRouteDisplay(newTrip);
   Swal.fire({
-    position: "center",
+    position: "top-end",
     icon: "success",
     title: "Thành công!",
     showConfirmButton: false,
     timer: 500
   });
-
 }
 
 // Khởi tạo khi trang load xong
@@ -197,4 +197,143 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   document.querySelector(".search-btn").addEventListener("click", saveTrip);
+});
+
+// Xử lý form đặt vé
+function showBookingForm() {
+    const overlay = document.querySelector('.booking-overlay');
+    if (overlay) {
+        overlay.style.display = 'flex';
+        
+        // Khởi tạo flatpickr cho trường ngày đi
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        flatpickr("#ngay-di", {
+            locale: "vn",
+            dateFormat: "d-m-Y",
+            minDate: today,
+            disableMobile: "true",
+            onChange: function(selectedDates, dateStr) {
+                const selectedDate = selectedDates[0];
+                if (selectedDate < today) {
+                    Swal.fire({
+                        position: "top-end",
+                        icon: "error",
+                        title: "Lỗi!",
+                        text: "Không thể chọn ngày trong quá khứ!",
+                        showConfirmButton: false,
+                        timer: 500
+                    });
+                    document.getElementById('ngay-di').value = '';
+                }
+            }
+        });
+    }
+}
+
+function closeBookingForm() {
+    const overlay = document.querySelector('.booking-overlay');
+    if (overlay) {
+        overlay.style.display = 'none';
+        // Đặt lại form khi đóng
+        const form = document.querySelector('.booking-form');
+        if (form) {
+            form.reset();
+        }
+    }
+}
+
+// Thêm sự kiện click cho nút "Chọn xe"
+document.addEventListener('DOMContentLoaded', function() {
+    const selectButtons = document.querySelectorAll('.select-btn');
+    selectButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            showBookingForm();
+        });
+    });
+
+    // Thêm sự kiện click cho nút đóng và nút hủy
+    const closeButton = document.querySelector('.booking-close-button');
+    const cancelButton = document.querySelector('.booking-cancel-button');
+    
+    if (closeButton) {
+        closeButton.addEventListener('click', closeBookingForm);
+    }
+    
+    if (cancelButton) {
+        cancelButton.addEventListener('click', closeBookingForm);
+    }
+
+    // Thêm sự kiện click vào overlay để đóng form
+    const overlay = document.querySelector('.booking-overlay');
+    if (overlay) {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) {
+                closeBookingForm();
+            }
+        });
+    }
+
+    // Xử lý submit form
+    const bookingForm = document.querySelector('.booking-form');
+    if (bookingForm) {
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Lấy thông tin từ form
+            const formData = {
+                hoTen: document.getElementById('ho-ten').value,
+                soDienThoai: document.getElementById('so-dien-thoai').value,
+                email: document.getElementById('email').value,
+                maChuyen: document.getElementById('ma-chuyen').value,
+                soGhe: document.getElementById('so-ghe').value,
+                ngayDi: document.getElementById('ngay-di').value
+            };
+
+            // Kiểm tra ngày đi
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const selectedDate = new Date(formData.ngayDi.split('-').reverse().join('-'));
+            
+            if (selectedDate < today) {
+                Swal.fire({
+                    position: "top-end",
+                    icon: "error",
+                    title: "Lỗi!",
+                    text: "Không thể chọn ngày trong quá khứ!",
+                    showConfirmButton: false,
+                    timer: 500
+                });
+                return;
+            }
+
+            // Kiểm tra dữ liệu
+            if (!formData.hoTen || !formData.soDienThoai || !formData.email || 
+                !formData.maChuyen || !formData.soGhe || !formData.ngayDi) {
+                Swal.fire({
+                    position: "top-end",
+                    icon: "error",
+                    title: "Lỗi!",
+                    text: "Vui lòng điền đầy đủ thông tin!",
+                    showConfirmButton: false,
+                    timer: 500
+                });
+                return;
+            }
+
+            // Hiển thị thông báo thành công
+            Swal.fire({
+                position: "top-end",
+                icon: "success",
+                title: "Thành công!",
+                showConfirmButton: false,
+                timer: 500
+            }).then(() => {
+                closeBookingForm();
+                // Đặt lại form
+                bookingForm.reset();
+            });
+        });
+    }
 });
