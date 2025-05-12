@@ -263,6 +263,7 @@
                         <button class="search-btn" onclick="saveTrip()"><i class="fa-solid fa-magnifying-glass"></i> TÌM
                             CHUYẾN XE</button>
                     </div>
+                    <div class="trips-container"></div>
                 </div>
             </div>
 
@@ -312,251 +313,7 @@
                 <label><input type="checkbox"> Cát Bà Go Easy Limousine</label><br><br>
                 <button class="delete-selected">Xóa đã chọn </button>
             </div>
-
-            <div class="content">
-                <div class="trip-card">
-                    <div class="contact">
-                        <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image">
-                        </div>
-                        <div class="content-info">
-                            <div class="trip-header">
-                                <span class="bus-name"><b>Vip Phương Huy Luxury</b></span>
-                                <span class="rating">★ 4.8</span> •
-                                <span class="reviews">21 Đánh giá</span>
-                            </div>
-                            <p class="bus-type">Limousine 9 chỗ</p>
-                            <div class="time-go-to">
-                                <div class="time-info">
-                                    <span class="time">21:00</span>
-                                    <span class="location">Hà Nội Office - Cổ Linh</span>
-                                </div>
-                                <div class="duration">
-                                    <span>1h30'</span>
-                                    <img src="../bookTicket/img/muiten.png" alt="Arrow" width="43px" height="16px">
-                                </div>
-                                <div class="time-info">
-                                    <span class="time">22:30</span>
-                                    <span class="location">Hải Dương</span>
-                                </div>
-                            </div>
-                            <div class="trip-details">
-                                <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
-                                <a href="javascript:void(0)" class="details-link" onclick="hienChiTiet(this)">Thông tin
-                                    chi tiết</a>
-                            </div>
-                        </div>
-                        <div class="trip-action">
-                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000
-                                    đ</span></p>
-                            <span class="seats">10 Còn trống</span>
-                            <button class="select-btn">Chọn xe</button>
-                        </div>
-                    </div>
-                    <div class="chi-tiet" style="display: none; margin-top: 10px;">
-                        <div class="tab">
-                            <button onclick="showTab(this, 'hinhAnh')">Hình ảnh</button>
-                            <button onclick="showTab(this, 'phiHuy')">Phí hủy</button>
-                        </div>
-                        <div class="tab-content hinhAnh">
-                            <div class="slider">
-                                <div class="track">
-                                    <img src="https://i.pinimg.com/736x/14/90/fb/1490fb38fc6b004b5b0250e1a88a0b98.jpg" alt="Bus Image" class="item">
-                                    <img src="https://i.pinimg.com/736x/40/42/f8/4042f84f9ec4516b240cbfb64c4c8626.jpg" alt="Bus Image" class="item">
-                                    <img src="https://i.pinimg.com/736x/e3/f6/1f/e3f61f3681e960c091c284ac94b5483b.jpg" alt="Bus Image" class="item">
-                                </div>
-                                <div class="dots">
-                                    <div class="dot"></div>
-                                    <div class="dot"></div>
-                                    <div class="dot"></div>
-                                </div>
-                                <div class="nav-btn left"><</div>
-                                <div class="nav-btn right">></div>
-                            </div>
-                        </div>
-                        <div class="tab-content phiHuy" style="display: none;">
-                            <table border="1" style="width: 100%; text-align: center;">
-                                <tr>
-                                    <th>Hủy từ</th>
-                                    <th>Đến trước</th>
-                                    <th>Phí hủy</th>
-                                </tr>
-                                <tr>
-                                    <td>Sau khi đặt</td>
-                                    <td>06:45 25/11/2024</td>
-                                    <td>0%</td>
-                                </tr>
-                                <tr>
-                                    <td>06:45 25/11/2024</td>
-                                    <td>Giờ khởi hành</td>
-                                    <td>100%</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="booking-overlay">
-                    <div class="booking-modal">
-                        <button class="booking-close-button" aria-label="Close">
-                            <i class="fas fa-times"></i>
-                        </button>
-                        <h3 class="booking-modal-title">Đăng ký vé xe khách</h3>
-                        <form class="booking-form">
-                            <div class="booking-form-group">
-                                <label for="ho-ten">Họ và tên</label>
-                                <input id="ho-ten" type="text" placeholder="VD: Nguyễn Văn A">
-                            </div>
-                            <div class="booking-form-group">
-                                <label for="so-dien-thoai">Số điện thoại</label>
-                                <input id="so-dien-thoai" type="tel" placeholder="VD: 0912345678">
-                            </div>
-                            <div class="booking-form-group">
-                                <label for="email">Email</label>
-                                <input id="email" type="email" placeholder="VD: email@example.com">
-                            </div>
-                            <div class="booking-form-group">
-                                <label for="ma-chuyen">Mã chuyến</label>
-                                <input id="ma-chuyen" type="text" placeholder="VD: CX004">
-                            </div>
-                            <div class="booking-form-group">
-                                <label for="so-ghe">Số ghế</label>
-                                <input id="so-ghe" type="number" min="1" placeholder="VD: 1">
-                            </div>
-                            <div class="booking-form-group">
-                                <label for="ngay-di">Ngày đi</label>
-                                <input id="ngay-di" type="date">
-                            </div>
-                            <div class="booking-form-buttons">
-                                <button type="submit" class="booking-submit-button">Đăng ký</button>
-                                <button type="button" class="booking-cancel-button">Hủy</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <div class="trip-card">
-                    <div class="contact">
-                        <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image"
-                                width="100px" height="100px">
-                        </div>
-                        <div class="content-info">
-                            <div class="trip-header">
-                                <span class="bus-name"><b>Vip Phương Huy Luxury</b></span>
-                                <span class="rating">★ 4.8</span> •
-                                <span class="reviews">21 Đánh giá</span>
-                            </div>
-                            <p class="bus-type">Limousine 9 chỗ</p>
-                            <div class="time-go-to">
-                                <div class="time-info">
-                                    <span class="time">21:00</span>
-                                    <span class="location">Hà Nội Office - Cổ Linh</span>
-                                </div>
-                                <div class="duration">
-                                    <span>1h30'</span>
-                                    <img src="../bookTicket/img/muiten.png" alt="Arrow" width="43px" height="16px">
-                                </div>
-                                <div class="time-info">
-                                    <span class="time">22:30</span>
-                                    <span class="location">Hải Dương</span>
-                                </div>
-                            </div>
-                            <div class="trip-details">
-                                <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
-                                <a href="#" class="details-link">Thông tin chi tiết</a>
-                            </div>
-                        </div>
-                        <div class="trip-action">
-                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000
-                                    đ</span></p>
-                            <span class="seats">10 Còn trống</span>
-                            <button class="select-btn">Chọn xe</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="trip-card">
-                    <div class="contact">
-                        <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image"
-                                width="100px" height="100px">
-                        </div>
-                        <div class="content-info">
-                            <div class="trip-header">
-                                <span class="bus-name"><b>Vip Phương Huy Luxury</b></span>
-                                <span class="rating">★ 4.8</span> •
-                                <span class="reviews">21 Đánh giá</span>
-                            </div>
-                            <p class="bus-type">Limousine 9 chỗ</p>
-                            <div class="time-go-to">
-                                <div class="time-info">
-                                    <span class="time">21:00</span>
-                                    <span class="location">Hà Nội Office - Cổ Linh</span>
-                                </div>
-                                <div class="duration">
-                                    <span>1h30'</span>
-                                    <img src="../bookTicket/img/muiten.png" alt="Arrow" width="43px" height="16px">
-                                </div>
-                                <div class="time-info">
-                                    <span class="time">22:30</span>
-                                    <span class="location">Hải Dương</span>
-                                </div>
-                            </div>
-                            <div class="trip-details">
-                                <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
-                                <a href="#" class="details-link">Thông tin chi tiết</a>
-                            </div>
-                        </div>
-                        <div class="trip-action">
-                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000
-                                    đ</span></p>
-                            <span class="seats">10 Còn trống</span>
-                            <button class="select-btn">Chọn xe</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="trip-card">
-                    <div class="contact">
-                        <div class="trip-image">
-                            <img src="../bookTicket/img/1a11324c56a0d9281300e4854388b068.jpg" alt="Bus Image"
-                                width="100px" height="100px">
-                        </div>
-                        <div class="content-info">
-                            <div class="trip-header">
-                                <span class="bus-name"><b>Vip Phương Huy Luxury</b></span>
-                                <span class="rating">★ 4.8</span> •
-                                <span class="reviews">21 Đánh giá</span>
-                            </div>
-                            <p class="bus-type">Limousine 9 chỗ</p>
-                            <div class="time-go-to">
-                                <div class="time-info">
-                                    <span class="time">21:00</span>
-                                    <span class="location">Hà Nội Office - Cổ Linh</span>
-                                </div>
-                                <div class="duration">
-                                    <span>1h30'</span>
-                                    <img src="../bookTicket/img/muiten.png" alt="Arrow" width="43px" height="16px">
-                                </div>
-                                <div class="time-info">
-                                    <span class="time">22:30</span>
-                                    <span class="location">Hải Dương</span>
-                                </div>
-                            </div>
-                            <div class="trip-details">
-                                <span>*Thuộc chuyến 21:00 20-11-2024 Hà Nội - Hải Dương</span>
-                                <a href="#" class="details-link">Thông tin chi tiết</a>
-                            </div>
-                        </div>
-                        <div class="trip-action">
-                            <p><span style="opacity: 0.7; font-size: 14px;">Từ </span><span class="price">220.000
-                                    đ</span></p>
-                            <span class="seats">10 Còn trống</span>
-                            <button class="select-btn">Chọn xe</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            
         <div class="footer-img">
             <img src="../bookTicket/img/anhduoi.png" alt="">
         </div>
@@ -696,53 +453,6 @@
     </div>
 
     <div class="booking-form-overlay" id="bookingFormOverlay">
-        <div class="booking-form-container">
-            <div class="booking-form-header">
-                <h2>Đặt vé xe</h2>
-                <button class="close-btn" onclick="closeBookingForm()">&times;</button>
-            </div>
-            <form id="bookingForm" class="booking-form">
-                <div class="form-group">
-                    <label for="fullName">Họ và tên:</label>
-                    <input type="text" id="fullName" name="fullName" required>
-                </div>
-                <div class="form-group">
-                    <label for="phone">Số điện thoại:</label>
-                    <input type="tel" id="phone" name="phone" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="idCard">CMND/CCCD:</label>
-                    <input type="text" id="idCard" name="idCard" required>
-                </div>
-                <div class="form-group">
-                    <label for="seatNumber">Số ghế:</label>
-                    <select id="seatNumber" name="seatNumber" required>
-                        <option value="">Chọn số ghế</option>
-                        <!-- Sẽ được thêm bằng JavaScript -->
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="paymentMethod">Phương thức thanh toán:</label>
-                    <select id="paymentMethod" name="paymentMethod" required>
-                        <option value="">Chọn phương thức thanh toán</option>
-                        <option value="momo">Ví MoMo</option>
-                        <option value="zalopay">Ví ZaloPay</option>
-                        <option value="banking">Chuyển khoản ngân hàng</option>
-                        <option value="cash">Thanh toán tại quầy</option>
-                    </select>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeBookingForm()">Hủy</button>
-                    <button type="submit" class="submit-btn">Xác nhận đặt vé</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <div class="overlay">
         <div class="modal">
           <button class="close-button" aria-label="Close">
@@ -757,10 +467,6 @@
             <div class="form-group">
               <label for="so-dien-thoai">Số điện thoại</label>
               <input id="so-dien-thoai" type="tel" placeholder="VD: 0912345678">
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input id="email" type="email" placeholder="VD: email@example.com">
             </div>
             <div class="form-group">
               <label for="ma-chuyen">Mã chuyến</label>
@@ -783,8 +489,11 @@
     </div>
 
     <script src="../../js/bookTicket/bookTicker.js"></script>
+    <script src="../../js/auth_managerUser/data.js"></script>
     <script src="../../js/homePage/homepage.js"></script>
     <script src="../../js/homePage/informationUser.js"></script>
+    <script src="../../js/bookTicket/filterBookTicket.js"></script>
+    <script src="../../js/bookTicket/init.js"></script>
 </body>
 
 </html>

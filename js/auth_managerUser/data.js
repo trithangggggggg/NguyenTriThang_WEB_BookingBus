@@ -4,7 +4,7 @@ const initialTrips = [
         busId: '29B-12345',
         busCompany: 'Nhà xe Hạnh Phúc',
         route: 'Hà Nội - Hải Phòng',
-        departureTime: '2024-06-10 08:00',
+        departureTime: '2025-05-13 08:00',
         seats: 29,
         price: '150,000₫',
         status: 'running'
@@ -14,7 +14,7 @@ const initialTrips = [
         busId: '29B-54321',
         busCompany: 'Nhà xe Tế Tiêu',
         route: 'Hương Sơn - Mỹ Đình',
-        departureTime: '2024-06-11 14:30',
+        departureTime: '2025-05-13 14:30',
         seats: 16,
         price: '120,000₫',
         status: 'upcoming'
