@@ -1,0 +1,68 @@
+.trip-error-message {
+    color: #dc2626;
+    font-size: 11px;
+    /* Giảm kích thước chữ thông báo lỗi */
+    margin-top: 4px;
+    display: block;
+  }
+  /* Close Button */
+/* Close Button */
+.trip-modal-close {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+.trip-modal-close:hover {
+    color: #1a1a1a;
+}
+
+/* Submit Button (Thêm chuyến in Modal) */
+.trip-submit-button {
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.trip-submit-button:hover {
+    background-color: #15803d;
+}
+
+/* Cancel Button (Hủy in Modal) */
+.trip-cancel-button {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.trip-cancel-button:hover {
+    background-color: #b91c1c;
+}
+
+/* Add Button (Thêm chuyến in Action Bar) */
+.trip-add-button {
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.trip-add-button:hover {
+    background-color: #15803d;
+}

@@ -1,8 +1,12 @@
+let editCustomerIndex = -1;
+
+// Render lại bảng khách hàng
 function renderCustomers() {
     let tbody = document.querySelector('#customers-table-body');
     tbody.innerHTML = '';
-    customers.forEach(customer => {
+    customers.forEach((customer, index) => {
         let row = document.createElement('tr');
+        row.setAttribute('data-index', index);
         row.innerHTML = `
             <td>${customer.customerId}</td>
             <td>${customer.name}</td>
@@ -20,5 +24,45 @@ function renderCustomers() {
     });
 }
 
-// Gọi render khi tải trang
-document.addEventListener('DOMContentLoaded', renderCustomers);
+// Xóa thông báo lỗi
+function clearCustomerErrorMessages() {
+    document.querySelectorAll('#add-customer-form .error-message').forEach(e => e.textContent = '');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    renderCustomers();
+
+    document.querySelector('#customers-table-body').addEventListener('click', function (event) {
+        const target = event.target.closest('button');
+        if (!target) return;
+        const row = target.closest('tr');
+        if (!row) return;
+        const index = parseInt(row.getAttribute('data-index'));
+
+        if (target.classList.contains('delete-button')) {
+            Swal.fire({
+                title: 'Xác nhận xóa',
+                text: `Bạn có chắc muốn xóa khách hàng ${customers[index].customerId}?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    customers.splice(index, 1);
+                    localStorage.setItem('customers', JSON.stringify(customers));
+                    renderCustomers();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Đã xóa',
+                        text: 'Khách hàng đã được xóa thành công!',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        }
+    });
+});

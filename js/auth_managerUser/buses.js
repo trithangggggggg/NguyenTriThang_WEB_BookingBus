@@ -1,11 +1,11 @@
+
 document.addEventListener('DOMContentLoaded', function () {
-  // Load buses from localStorage or initialize with empty array
   let buses = JSON.parse(localStorage.getItem('buses') || '[]');
-  let editIndex = -1; // -1 for adding new, >=0 for editing at index
+  let editIndex = -1; // -1: thêm mới, >=0: chỉnh sửa tại chỉ số
 
   // DOM elements
   const tbody = document.getElementById('buses-table-body');
-  const addBusButton = document.querySelector('#xe .action-bar .add-button'); // More specific selector
+  const addBusButton = document.getElementById('add-bus-button');
   const modalOverlay = document.getElementById('add-bus-modal');
   const modalTitle = document.getElementById('bus-modal-title');
   const modalClose = document.getElementById('bus-modal-close-button');
@@ -18,22 +18,24 @@ document.addEventListener('DOMContentLoaded', function () {
     tbody.innerHTML = '';
     buses.forEach((bus, index) => {
       const row = document.createElement('tr');
+      row.setAttribute('data-index', index); // Gắn index vào tr
       row.innerHTML = `
-                <td>${bus.busId}</td>
-                <td>${bus.type}</td>
-                <td>${bus.seats}</td>
-                <td>${bus.driver}</td>
-                <td>
-                    <span class="status-badge status-${bus.status}">
-                        <i class="${bus.status === 'active' ? 'fas fa-check-circle' : 'fas fa-tools'}"></i>
-                        ${bus.status === 'active' ? 'Hoạt động' : 'Bảo trì'}
-                    </span>
-                </td>
-                <td class="action-column">
-                    <button class="edit-button" title="Sửa xe"><i class="fas fa-edit"></i></button>
-                    <button class="delete-button" title="Xóa xe"><i class="fas fa-trash-alt"></i></button>
-                </td>
-            `;
+        <td>${bus.busId}</td>
+        <td>${bus.busCompany ? bus.busCompany : ''}</td>
+        <td>${bus.type}</td>
+        <td>${bus.seats}</td>
+        <td>${bus.driver}</td>
+        <td>
+          <span class="status-badge status-${bus.status}">
+            <i class="${bus.status === 'active' ? 'fas fa-check-circle' : 'fas fa-tools'}"></i>
+            ${bus.status === 'active' ? 'Hoạt động' : 'Bảo trì'}
+          </span>
+        </td>
+        <td class="action-column">
+          <button class="edit-button" title="Sửa xe"><i class="fas fa-edit"></i></button>
+          <button class="delete-button" title="Xóa xe"><i class="fas fa-trash-alt"></i></button>
+        </td>
+      `;
       tbody.appendChild(row);
     });
   }
@@ -67,6 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const fields = [
       { id: 'bus-id', message: 'Vui lòng nhập mã xe / biển số' },
+      { id: 'bus-company', message: 'Vui lòng nhập tên nhà xe' },
       { id: 'bus-type', message: 'Vui lòng nhập loại xe' },
       { id: 'bus-seats', message: 'Vui lòng nhập số ghế' },
       { id: 'bus-driver', message: 'Vui lòng nhập tên tài xế' },
@@ -74,8 +77,8 @@ document.addEventListener('DOMContentLoaded', function () {
     ];
 
     fields.forEach(field => {
-      const input = document.querySelector(`#${field.id}`);
-      const errorElement = document.querySelector(`#${field.id}-error`);
+      const input = document.getElementById(field.id);
+      const errorElement = document.getElementById(`${field.id}-error`);
       if (!input.value.trim()) {
         errorElement.textContent = field.message;
         isValid = false;
@@ -84,8 +87,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Check for duplicate busId when adding new bus
     if (!isEdit) {
-      const busIdInput = document.querySelector('#bus-id');
-      const busIdError = document.querySelector('#bus-id-error');
+      const busIdInput = document.getElementById('bus-id');
+      const busIdError = document.getElementById('bus-id-error');
       if (buses.some(bus => bus.busId === busIdInput.value.trim())) {
         busIdError.textContent = 'Mã xe / biển số đã tồn tại';
         isValid = false;
@@ -93,8 +96,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Validate seats is a positive number
-    const seatsInput = document.querySelector('#bus-seats');
-    const seatsError = document.querySelector('#bus-seats-error');
+    const seatsInput = document.getElementById('bus-seats');
+    const seatsError = document.getElementById('bus-seats-error');
     if (seatsInput.value.trim() && parseInt(seatsInput.value) <= 0) {
       seatsError.textContent = 'Số ghế phải lớn hơn 0';
       isValid = false;
@@ -112,6 +115,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Populate form with bus data
     document.getElementById('bus-id').value = bus.busId;
+    document.getElementById('bus-company').value = bus.busCompany || '';
     document.getElementById('bus-type').value = bus.type;
     document.getElementById('bus-seats').value = bus.seats;
     document.getElementById('bus-driver').value = bus.driver;
@@ -168,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const inputs = document.querySelectorAll('#add-bus-form input, #add-bus-form select');
   inputs.forEach(input => {
     input.addEventListener('input', function () {
-      const errorElement = document.querySelector(`#${input.id}-error`);
+      const errorElement = document.getElementById(`${input.id}-error`);
       if (errorElement) {
         errorElement.textContent = '';
       }
@@ -186,6 +190,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const newBus = {
       busId: document.getElementById('bus-id').value.trim(),
+      busCompany: document.getElementById('bus-company').value.trim(),
       type: document.getElementById('bus-type').value.trim(),
       seats: parseInt(document.getElementById('bus-seats').value),
       driver: document.getElementById('bus-driver').value.trim(),
@@ -222,7 +227,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const target = e.target.closest('button');
     if (!target) return;
     const row = target.closest('tr');
-    const index = Array.from(row.parentElement.children).indexOf(row);
+    if (!row) return;
+    const index = parseInt(row.getAttribute('data-index'));
 
     if (target.classList.contains('edit-button')) {
       editBus(index);

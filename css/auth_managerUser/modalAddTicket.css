@@ -1,0 +1,214 @@
+/* Modal Overlay */
+#add-ticket-modal.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7));
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+#add-ticket-modal.modal-overlay[style*="display: flex"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Modal Box */
+#add-ticket-modal .modal {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 400px;
+    min-height: 500px; /* Increased to accommodate long form */
+    max-height: 90vh; /* Prevent modal from exceeding viewport */
+    overflow-y: auto; /* Enable scrolling for long content */
+    padding: 16px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+#add-ticket-modal.modal-overlay[style*="display: flex"] .modal {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Modal Header */
+#add-ticket-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+#add-ticket-modal .modal-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a202c;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Close Button */
+#add-ticket-modal .modal-close {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: color 0.3s ease;
+}
+
+#add-ticket-modal .modal-close:hover {
+    color: #1a1a1a;
+}
+
+/* Form Styling */
+#add-ticket-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Reduced from 12px for compactness */
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+/* Form Labels */
+#add-ticket-form label {
+    font-size: 12px; /* Reduced from 13px */
+    font-weight: 600;
+    color: #1a202c;
+    margin-bottom: 3px; /* Reduced from 4px */
+}
+
+/* Form Inputs and Select */
+#add-ticket-form input,
+#add-ticket-form select {
+    margin-top: 3px; /* Reduced from 4px */
+    padding: 5px; /* Reduced from 6px */
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 12px; /* Reduced from 13px */
+    color: #111827;
+    background: #f9fbfd;
+    width: 100%;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+#add-ticket-form input:focus,
+#add-ticket-form select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    background: #ffffff;
+}
+
+/* Error Messages */
+#add-ticket-form .error-message {
+    color: #dc2626;
+    font-size: 10px; /* Reduced from 11px */
+    margin-top: 3px;
+    display: block;
+}
+
+/* Form Buttons */
+#add-ticket-form .form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px; /* Reduced from 12px */
+}
+
+#add-ticket-form .submit-button {
+    background: linear-gradient(135deg, #3b82f6, #2563eb); /* Modern gradient */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px; /* Reduced from 6px 12px */
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px; /* Reduced from 13px */
+    flex: 0 1 auto;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#add-ticket-form .submit-button:hover {
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+#add-ticket-form .cancel-button {
+    background: #f1f5f9; /* Neutral style from #account-cancel */
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 5px 10px; /* Reduced from 6px 12px */
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px; /* Reduced from 13px */
+    flex: 0 1 auto;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#add-ticket-form .cancel-button:hover {
+    background: #e5e7eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    #add-ticket-modal .modal {
+        width: 90%;
+        padding: 12px;
+        min-height: 450px;
+        max-height: 85vh; /* Slightly smaller for mobile */
+    }
+
+    #add-ticket-modal .modal-header h2 {
+        font-size: 14px;
+    }
+
+    #add-ticket-form {
+        max-width: 100%;
+    }
+
+    #add-ticket-form label {
+        font-size: 11px;
+    }
+
+    #add-ticket-form input,
+    #add-ticket-form select {
+        font-size: 11px;
+        padding: 4px;
+        margin-top: 2px;
+    }
+
+    #add-ticket-form .error-message {
+        font-size: 9px;
+    }
+
+    #add-ticket-form .form-buttons {
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    #add-ticket-form .submit-button,
+    #add-ticket-form .cancel-button {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+}
