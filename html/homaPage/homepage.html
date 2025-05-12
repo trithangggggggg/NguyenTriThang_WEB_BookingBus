@@ -51,33 +51,33 @@
 
   <div class="offcanvas-menu" id="menu">
     <div class="menu-header">
-        <input type="text" placeholder="Tìm kiếm" />
-        <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+      <input type="text" placeholder="Tìm kiếm" />
+      <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
     </div>
     <ul class="menu-list">
-        <li><a href="../homaPage/homepage.html">Trang chủ</a></li>
-        <li><a href="../contruction/contruction.html">Giới thiệu</a></li>
-        <li><a href="../busOperator/busOperator.html">Thông tin nhà xe</a></li>
-        <li><a href="../busStations/busStations.html">Bến xe</a></li>
-        <li><a href="../routeBus/route.html">Tuyến đường</a></li>
-        <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
+      <li><a href="../homaPage/homepage.html">Trang chủ</a></li>
+      <li><a href="../contruction/contruction.html">Giới thiệu</a></li>
+      <li><a href="../busOperator/busOperator.html">Thông tin nhà xe</a></li>
+      <li><a href="../busStations/busStations.html">Bến xe</a></li>
+      <li><a href="../routeBus/route.html">Tuyến đường</a></li>
+      <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
     </ul>
     <div class="auth-buttons">
-        <button class="login-btn" onclick="loginAccount()" id="login-btn-mobile">
-            Đăng Nhập
+      <button class="login-btn" onclick="loginAccount()" id="login-btn-mobile">
+        Đăng Nhập
+      </button>
+      <div id="user-container-mobile" class="user-container" style="display: none">
+        <button class="user-icon" id="user-icon-mobile">
+          <i class="fa-solid fa-user"></i>
         </button>
-        <div id="user-container-mobile" class="user-container" style="display: none">
-            <button class="user-icon" id="user-icon-mobile">
-                <i class="fa-solid fa-user"></i>
-            </button>
-            <span id="currentUser-mobile"></span>
-            <div class="dropdown-menu" id="dropdown-menu-mobile">
-                <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
-                <a href="#" class="logout" id="logout-btn-mobile"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
-            </div>
+        <span id="currentUser-mobile"></span>
+        <div class="dropdown-menu" id="dropdown-menu-mobile">
+          <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
+          <a href="#" class="logout" id="logout-btn-mobile"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
         </div>
+      </div>
     </div>
-</div>
+  </div>
 
   <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
@@ -306,21 +306,31 @@
           </div>
         </div>
         <div class="route-card">
-          <img
-            src="https://s3-alpha-sig.figma.com/img/41ff/22b7/31cabd9f8324d3d645fdad3efb01c150?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=eq0KliUNE5g5rCXxmU7xjACraCZRcb~G3YQHZl47lpVtZshBdgcv2Jy6sHgVuLtMjqCj9Dusk63uJ-S~0JW7oAV9d4GS96MiCVmPxhzVdKoK9wM-tTZVoozXbCF0wO9lXffsRAQzV~RbE8otobliTP0MTds7R49lNb~UajUsQrHRSyh53EBFyEEPTsftH9MD5evnfv4H6T46aUK1C4sQRDWLiVkXKRqFz2Ehf6TyELjNAf1p0QBpsFlW1M9Dmt3mcOXDz-CAcwT26KxblFDBra8wnUluh-iPD4VsBqiPQAO3cjCywWJwgWOA6qvS3UjCBiPXs80yjyD5WHctNYUnyg__"
-            alt="Sài Gòn - Đà Lạt" />
+          <img src="./images/tuyen-binh-duong-can-tho.webp" alt="Sài Gòn - Đà Lạt" />
           <div class="card-text">
-            <h3>Sài Gòn - Đà Lạt</h3>
-            <p>220.000đ</p>
+            <h3>Bình Dương - Cần thơ</h3>
+            <p>150.000đ</p>
           </div>
         </div>
         <div class="route-card">
-          <img
-            src="https://s3-alpha-sig.figma.com/img/dbea/9240/1565c42f0eb9ca547fe5b23b7321e741?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=KBGxnbMasBX-BEhL94erGb3CraDdZIv-V0gx7UkXyR-osW88IugiZCD-yEi34KnIUnX7jDKKEXkfPi-uMATfj45sS~AGYZsYm8SvGUWPJPGJqBwaep9M-3Vm2NT38f~mToYqw2OPaBbDBsVg71jaLFjSQ49OmD3-pn9muSB~VCnXsggAXvAIaJt0XHqX5szss00y2yU6DHZqzXS6C2GVpgZdBjFduRunJgYlV2DxYC-kowSNyjYnlrX7q4Y~uznUaYgXk0pWH-qtV8M968OA0o45PPLCWAp~3hSkeVSOliGXkWriGuvdnD8vAEIuuTTSTnIzbmUKQI6dhe8FBjbN-A__"
-            alt="Sài Gòn - Cần Thơ" />
+          <img src="./images/tuyen-sai-gon-binh-thuan.webp" alt="Sài Gòn - Cần Thơ" />
           <div class="card-text">
-            <h3>Sài Gòn - Cần Thơ</h3>
-            <p>170.000đ</p>
+            <h3>Sài Gòn - Bình Thuận</h3>
+            <p>180.000đ</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <img src="./images/tuyen-sai-gon-binh-dinh.webp" alt="Sài Gòn - Cần Thơ" />
+          <div class="card-text">
+            <h3>Sài Gòn - Bình Định</h3>
+            <p>240.000đ</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <img src="./images/tuyen-da-nang-quy-nhon.webp" alt="Sài Gòn - Cần Thơ" />
+          <div class="card-text">
+            <h3>Đà Nẵng - Quy Nhơn</h3>
+            <p>200.000đ</p>
           </div>
         </div>
       </div>

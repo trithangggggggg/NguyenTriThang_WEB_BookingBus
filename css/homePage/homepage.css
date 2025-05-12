@@ -320,7 +320,6 @@
     color: #FFA901;
     cursor: pointer;
     z-index: 1;
-    padding: 10px;
     border-radius: 50%;
 }
 
@@ -725,17 +724,17 @@
 .auth-buttons {
     position: relative;
     display: inline-block;
-  }
+}
 
-  .user-icon {
+.user-icon {
     background: none;
     border: none;
     cursor: pointer;
     font-size: 20px;
     color: #333;
-  }
+}
 
-  .dropdown-menu {
+.dropdown-menu {
     display: none;
     position: absolute;
     right: 0;
@@ -745,13 +744,13 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 5px;
     z-index: 1000;
-  }
+}
 
-  .dropdown-menu.active {
+.dropdown-menu.active {
     display: block;
-  }
+}
 
-  .dropdown-menu a {
+.dropdown-menu a {
     display: flex;
     align-items: center;
     padding: 10px 15px;
@@ -759,36 +758,36 @@
     text-decoration: none;
     font-size: 14px;
     border-bottom: 1px solid #f0f0f0;
-  }
+}
 
-  .dropdown-menu a:last-child {
+.dropdown-menu a:last-child {
     border-bottom: none;
-  }
+}
 
-  .dropdown-menu a i {
+.dropdown-menu a i {
     margin-right: 10px;
     color: #666;
-  }
+}
 
-  .dropdown-menu a:hover {
+.dropdown-menu a:hover {
     background-color: #f5f5f5;
-  }
+}
 
-  .dropdown-menu a.logout {
+.dropdown-menu a.logout {
     color: #ff4d4d;
-  }
+}
 
-  .dropdown-menu a.logout:hover {
+.dropdown-menu a.logout:hover {
     background-color: #ffe6e6;
-  }
+}
 
 
-  .user-container {
+.user-container {
     position: relative;
     display: inline-block;
-  }
-  
-  .dropdown-menu {
+}
+
+.dropdown-menu {
     display: none;
     position: absolute;
     top: 100%;
@@ -798,21 +797,20 @@
     padding: 10px;
     z-index: 1000;
     width: 200px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  }
-  
-  .dropdown-menu a {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu a {
     display: block;
     color: #333;
     text-decoration: none;
     padding: 5px 10px;
-  }
-  
-  .dropdown-menu a:hover {
+}
+
+.dropdown-menu a:hover {
     background-color: #f0f0f0;
-  }
-  
-  .dropdown-menu.active {
+}
+
+.dropdown-menu.active {
     display: block;
-  }
-  
+}
