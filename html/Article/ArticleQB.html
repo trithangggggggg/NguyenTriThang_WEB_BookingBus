@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài viết</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../../css/Article/Article.css" />
+    <script src="../../js/Article/Article.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/offcanvas-menu.css" />
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="container">
+        <span
+          ><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn
+          Quốc</span
+        >
+        <div class="contact-info">
+          <span
+            ><i class="fa-solid fa-square-envelope"></i>
+            info.vivutoday@gmail.com</span
+          >
+          <span>|</span>
+          <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
+        </div>
+        <div class="auth-buttons">
+          <button class="login-btn">Đăng Nhập</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-menu" id="navMenu"></div>
+
+    <div class="offcanvas-menu" id="menu">
+      <div class="menu-header">
+        <input type="text" placeholder="Tìm kiếm" />
+        <span class="search-icon"
+          ><i class="fa-solid fa-magnifying-glass"></i
+        ></span>
+      </div>
+      <ul class="menu-list">
+        <li><a href="../homaPage/homepage.html">Trang chủ</a></li>
+        <li><a href="../contruction/contruction.html">Giới thiệu</a></li>
+        <li><a href="../busOperator/busOperator.html">Thông tin nhà xe</a></li>
+        <li><a href="../busStations/busStations.html">Bến xe</a></li>
+        <li><a href="../routeBus/route.html">Tuyến đường</a></li>
+        <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
+      </ul>
+      <div class="auth-buttons">
+        <button
+          class="login-btn"
+          onclick="loginAccount()"
+          id="login-btn-mobile"
+        >
+          Đăng Nhập
+        </button>
+        <div
+          id="user-container-mobile"
+          class="user-container"
+          style="display: none"
+        >
+          <button class="user-icon" id="user-icon-mobile">
+            <i class="fa-solid fa-user"></i>
+          </button>
+          <span id="currentUser-mobile"></span>
+          <div class="dropdown-menu" id="dropdown-menu-mobile">
+            <a href="#" onclick="intruction()"
+              ><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a
+            >
+            <a href="#" class="logout" id="logout-btn-mobile"
+              ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <div class="main-header">
+      <div class="container">
+        <div class="logo">
+          <img
+            src="./image/066f63f44ea85a00f27446bbac7d894f7174da9b.png"
+            alt="logo"
+          />
+        </div>
+        <div class="nav-menu">
+          <a href="../homaPage/homepage.html">TRANG CHỦ</a>
+          <a href="../contruction/contruction.html">GIỚI THIỆU</a>
+          <a href="../busOperator/busOperator.html">THÔNG TIN NHÀ XE</a>
+          <a href="../Article/Article.html" class="active">BẾN XE</a>
+          <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
+          <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
+        </div>
+        <div class="search-box">
+          <button class="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="busStations">
+      <div class="busStations2">
+        <img src="./image/BX-DONG-HOI.jpg" alt="Bến xe Quảng Bình" />
+        <div class="busStations-text">
+          <h1>BẾN XE</h1>
+          <p>
+            Các bến xe khách Quảng Bình: Thông tin, lịch trình những nhà xe đi
+            và đến tại bến
+          </p>
+          <div class="divider"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container1">
+      <b
+        >Các bến xe Quảng Bình: Địa chỉ, thông tin tuyến xe khách đi và đến tại
+        bến</b
+      >
+      <b>I. Giới thiệu đôi nét về Quảng Bình</b>
+      <p>
+         Đây là tỉnh thuộc vùng Duyên Hải Bắc Trung Bộ, được nhiều người biết
+        đến qua những địa điểm check in đẹp mắt và khám phá khung cảnh thiên
+        nhiên qua từng hang động nổi tiếng như: Động Thiên Đường, Hang Én, Hang
+        Sơn Đoòng, Sông Chày Hang Tối và không nên bỏ qua Động Phong Nha – Kẻ
+        Bàng với vẻ đẹp được tạo nên bởi thiên nhiên, còn là một trong những di
+        sản thiên nhiên Thế giới được UNESCO công nhận vào năm 2015.
+      </p>
+      <img
+        src="./image/PHONG-NHA-KE-BANG.jpg"
+        alt="Động Phong Nha - Quảng Bình"
+      />
+      <p>
+        Nơi đây còn được biết đến qua những món ăn đặc sản thu hút rất nhiều du
+        khách có niềm đam mê với ẩm thực có thể nếm thử hương vị đặc trưng như:
+        Cháo canh Quảng Bình, bánh bột lộc, bánh khoái hay còn được gọi là bánh
+        xèo Quảng Bình, lẩu cá khoai, gỏi cá nghéo, ram Đẻn biển,…
+      </p>
+      <img
+        src="./image/LAU-CA-KHOAI.jpg"
+        alt="Đặc sản lẩu cá khoai - Quảng Bình"
+      />
+      <p>
+        - Quãng đường từ Hà Nội đến Quảng Bình có chiều dài khoảng 484km nếu di
+        chuyển theo dọc quốc lộ 1A mất khoảng 9 giờ đồng hồ và tính luôn thời
+        gian dừng nghỉ ngơi tại trạm thì có thể dài hơn tầm 10 tiếng.
+      </p>
+      <img
+        src="./image/TP-DONG-HOI.jpg"
+        alt="Thành Phố Đồng Hới - Quảng Bình"
+      />
+      <p>
+        Mỗi năm đều thu hút một lượng lớn khách du lịch trên khắp cả nước đổ về
+        nên Quảng Bình đã không ngừng đầu tư và phát triển thêm các bến xe lớn
+        nhỏ trong tỉnh như: bến xe Đồng Hới, bến xe Lệ Thủy, bến xe Hoàn Lão,
+        bến xe Quy Đạt, bến xe Ba Đồn, bến xe Nam Lý, bến xe Đồng Lê,… nhằm mang
+        đến sự thuận tiện hơn trong việc đón trả khách và giúp người dân nơi đây
+        có thể đón xe đi các nơi khác một cách dễ dàng.
+      </p>
+      <p>
+        Hãy cùng hệ thống vivutoday cùng tìm hiểu thêm về các bến xe khách tại
+        Quảng Bình và giải đáp các câu hỏi mà mọi người thường hay tìm kiếm như:
+        thông tin, địa chỉ các bến xe hay lịch trình những nhà xe đi và đến tại
+        các bến,…
+      </p>
+      <b>II. Thông tin về các bến xe khách Quảng Bình </b>
+      <b>1. Bến xe khách Đồng Hới</b>
+      <p>
+         Là bến xe trung tâm thành phố được xây dựng lâu đời và quen thuộc với
+        người người dân nơi đây, bến xe Đồng Hới được thành lập với mục đích tập
+        trung các tuyến xe trong nội thành, liên tỉnh và mang đến sự thuận tiện
+        hơn cho việc đón trả khách, để loại bỏ và tránh việc xuất hiện các bến
+        xe dù chưa qua kiểm định làm mất an ninh trật tự trong thành phố.
+      </p>
+      <img src="./image/BX-DONG-HOI (1).jpg" alt="" />
+      <p>
+        Ngoài chức năng vận chuyển khách thì tại bến xe khách Đồng Hới còn là
+        điểm tập kết hàng hóa trong nội thành và đi ngoại thành, nên hầu như bến
+        xe đều trong trạng thái hoạt động 24/24 và có nhân viên bảo vệ thay
+        phiên nhau trực xuyên suốt để đảm bảo an ninh trật tự. Số điện thoại bến
+        xe: 02323 822 150 Địa chỉ của bến xe Đồng Hới: Số 156 Trần Hưng Đạo, P.
+        Hải Thịnh, Tp Đồng Hới, Quảng Bình.
+      </p>
+      <b>2. Bến xe khách Quy Đạt</b>
+      <p>
+        Là một trong những bến xe tuyến huyện được xây dựng lại vào năm 2016 với
+        tổng diện tích bến lên đến 4 ha tổng kinh phí dự kiến khoảng 15 tỷ đồng,
+        do Sở Giao thông Vận tải Quảng Bình chịu trách nhiệm đầu tư và quản lý
+        bởi Trung tâm dịch vụ bến xe khách Quảng Bình.
+      </p>
+      <img src="./image/BX-QUY-DAT.jpg" alt="" />
+      <p>
+        Số điện thoại bến xe: 02323 572 480 Địa chỉ bến xe Quy Đạt: QL 12B, TT.
+        Quy Đạt, H. Minh Hóa, Quảng Bình.
+      </p>
+    </div>
+    <div class="footer">
+      <div class="footer-container">
+        <div class="footer-row-1">
+          <div class="footer-column col-span-2">
+            <h4>Tin tức</h4>
+            <ul>
+              <li>
+                <a href="#"
+                  >Xe Limousine – Đẳng cấp hạng thương gia thời đại mới</a
+                >
+              </li>
+              <li>
+                <a href="#"
+                  >Tổng quan các bến xe Vũng Tàu – Giới thiệu thông tin lịch
+                  trình nhà xe</a
+                >
+              </li>
+              <li>
+                <a href="#">Top 31 nhà xe limousine, xe giường nằm đi Đà Lạt</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Tuyến đường</h4>
+            <ul>
+              <li><a href="#">Xe đi Buôn Mê Thuột từ Sài Gòn</a></li>
+              <li><a href="#">Xe đi Vũng Tàu từ Sài Gòn</a></li>
+              <li><a href="#">Xe đi Nha Trang từ Sài Gòn</a></li>
+              <li><a href="#">Xe đi Đà Lạt từ Sài Gòn</a></li>
+              <li><a href="#">Xe đi Sapa từ Hà Nội</a></li>
+              <li><a href="#">Xe đi Hải Phòng từ Hà Nội</a></li>
+              <li><a href="#">Xe đi Vinh từ Hà Nội</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Xe Limousine</h4>
+            <ul>
+              <li><a href="#">Xe Limousine đi Đà Lạt từ Sài Gòn</a></li>
+              <li><a href="#">Xe Limousine đi Vũng Tàu từ Sài Gòn</a></li>
+              <li><a href="#">Xe Limousine đi Nha Trang từ Sài Gòn</a></li>
+              <li><a href="#">Xe Limousine đi Hải Phòng từ Hà Nội</a></li>
+              <li><a href="#">Xe Limousine đi Hạ Long từ Hà Nội</a></li>
+              <li><a href="#">Xe Limousine đi Sapa Từ Hà Nội</a></li>
+              <li><a href="#">Xe Limousine đi Quảng Ninh từ Hà Nội</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-row-2">
+          <div class="footer-column">
+            <h4>Bến xe</h4>
+            <ul>
+              <li><a href="#">Bến xe Miền Đông</a></li>
+              <li><a href="#">Bến xe Trung tâm Đà Nẵng</a></li>
+              <li><a href="#">Bến xe Gia Lâm</a></li>
+              <li><a href="#">Bến xe Mỹ Đình</a></li>
+              <li><a href="#">Bến xe An Sương</a></li>
+              <li><a href="#">Bến xe Nước Ngầm</a></li>
+              <li><a href="#">Bến xe Miền Tây</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Nhà xe</h4>
+            <ul>
+              <li><a href="#">Xe Sao Việt</a></li>
+              <li><a href="#">Xe Hoa Mai</a></li>
+              <li><a href="#">Xe Hạ Long Travel</a></li>
+              <li><a href="#">Xe Quốc Đạt</a></li>
+              <li><a href="#">Xe Thanh Bình Xanh</a></li>
+              <li><a href="#">Xe Thiện Thành limousine</a></li>
+              <li><a href="#">Xe Hồng Sơn Phú Yên</a></li>
+              <li><a href="#">Xe Tiến Oanh</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <ul>
+              <li><a href="#">Xe Hải Âu </a></li>
+              <li><a href="#">Xe Chí Nghĩa</a></li>
+              <li><a href="#">Xe Hưng Long</a></li>
+              <li><a href="#">Xe Kim Mạnh Hùng</a></li>
+              <li><a href="#">Xe Tuấn Hưng</a></li>
+              <li><a href="#">Xe Khanh Phong</a></li>
+              <li><a href="#">Xe An Anh (Quê Hương)</a></li>
+              <li><a href="#">Xe Minh Quốc</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <ul>
+              <li><a href="#">Xe Văn Minh</a></li>
+              <li><a href="#">Xe Anh Tuyên</a></li>
+              <li><a href="#">Xe Điền Linh</a></li>
+              <li><a href="#">Xe Hạnh Cafe</a></li>
+              <li><a href="#">Xe Tuấn Nga</a></li>
+              <li><a href="#">Xe Ngọc Ánh Sài Gòn</a></li>
+              <li><a href="#">Xe Hùng Cường</a></li>
+              <li><a href="#">Xe Thuận Tiến</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-row-3">
+          <div class="footer-column">
+            <h4>Về chúng tôi</h4>
+            <ul>
+              <li><a href="#">Giới Thiệu Vivutoday</a></li>
+              <li><a href="#">Liên Hệ</a></li>
+              <li><a href="#">Giá trị cốt lõi</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Hỗ trợ</h4>
+            <ul>
+              <li><a href="#">Chính sách bảo mật</a></li>
+              <li><a href="#">Chính sách điều khoản và giao dịch chung</a></li>
+              <li><a href="#">Chính sách đổi trả và hoàn tiền</a></li>
+              <li><a href="#">Chính sách thanh toán</a></li>
+              <li><a href="#">Quy chế hoạt động</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Liên hệ</h4>
+            <div class="hotline">
+              Hotline: 1900 1234
+              <small>(Cước phí: 3.000 đồng/phút)</small>
+              <ul>
+                <li><a href="#">Hotline: 1900.996.678</a></li>
+                <small>(Cước phí: 1.000 đồng/phút)</small>
+                <li><a href="#">Hotline: 1900.0179</a></li>
+                <small>Cước phí: 8000đ/phút (dịch Vụ đặt vé nhanh 24/7)</small>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-column certificates">
+            <h4>Chứng nhận</h4>
+            <img
+              src="./image/dmca_protected_15_120.png.png"
+              alt="DMCA Protected"
+            /><br />
+            <img src="./image/handle_cert.png.png" alt="NCSC Certified" /><br />
+            <img
+              src="./image/BCT-LOGO.webp.png"
+              alt="Bộ Công Thương Certified"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

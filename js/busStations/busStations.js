@@ -1,32 +1,35 @@
 let stationData = [
   {
-    id: 1,
-    name: "Bến xe Gia Lâm",
-    address: "Hà Nội có nghĩa là được bao quanh bởi các con sông, tên gọi này phản ánh vị trí địa lý của nơi này. Vì đây là vùng đất được dòng sông Hồng và các nhánh phụ lưu bồi đắp qua mấy ngàn năm tạo nên.",
-    image: "./img/bx-gia-lam.png",
-    alt: "Bến xe Gia Lâm tại Hà Nội",
-    articleUrl: "http://127.0.0.1:5501/nhom_6_jpnb_2/html/Article/Article.html" // URL bài viết cho Bến xe Gia Lâm
+    "id": 1,
+    "name": "Bến xe Gia Lâm",
+    "address": "Hà Nội có nghĩa là được bao quanh bởi các con sông, tên gọi này phản ánh vị trí địa lý của nơi này. Vì đây là vùng đất được dòng sông Hồng và các nhánh phụ lưu bồi đắp qua mấy ngàn năm tạo nên.",
+    "image": "./img/bx-gia-lam.png",
+    "alt": "Bến xe Gia Lâm tại Hà Nội",
+    "articleUrl": "http://127.0.0.1:5500/nhom_6_jpnb_2/html/Article/Article.html" // URL bài viết cho Bến xe Gia Lâm
   },
   {
-    id: 2,
-    name: "Bến xe Quảng Bình",
-    address: "Đây là tỉnh thuộc vùng Duyên Hải Bắc Trung Bộ, được nhiều người biết đến qua những địa điểm check in đẹp mắt và khám phá khung cảnh thiên nhiên qua từng hang động nổi tiếng như: Động Thiên Đường, Hang Én, Hang Sơn Đoòng, Sông Chày Hang Tối và không nên bỏ qua Động Phong Nha – Kẻ Bàng với vẻ đẹp được tạo nên bởi thiên nhiên, còn là một trong những di sản thiên nhiên Thế giới được UNESCO công nhận vào năm 2015.",
-    image: "./img/bx-quang-binh.png",
-    alt: "Bến xe Quảng Bình"
+    "id": 2,
+    "name": "Bến xe Quảng Bình",
+    "address": "Đây là tỉnh thuộc vùng Duyên Hải Bắc Trung Bộ, được nhiều người biết đến qua những địa điểm check in đẹp mắt và khám phá khung cảnh thiên nhiên qua từng hang động nổi tiếng như: Động Thiên Đường, Hang Én, Hang Sơn Đoòng, Sông Chày Hang Tối và không nên bỏ qua Động Phong Nha – Kẻ Bàng với vẻ đẹp được tạo nên bởi thiên nhiên, còn là một trong những di sản thiên nhiên Thế giới được UNESCO công nhận vào năm 2015.",
+    "image": "./img/bx-quang-binh.png",
+    "alt": "Bến xe Quảng Bình",
+    "articleUrl": "http://127.0.0.1:5500/nhom_6_jpnb_2/html/Article/ArticleQB.html" // URL bài viết cho Bến xe Quảng Bình
   },
   {
-    id: 3,
-    name: "Bến xe Cần Thơ",
-    address: "Cần Thơ đang ngày càng phát triển và thay đổi về mọi mặt, theo đó ngành du lịch cũng phát triển nhanh chóng và những khu di tích như: khu nhà cổ Bình Thủy, Chùa Ông hay chợ nổi Cái Răng, làng du lịch Mỹ Khánh, hoặc các khu du lịch sinh thái vườn Cò Bằng Lăng, đảo ngọt Cù Lao,… luôn là những điểm đến thu hút hàng ngàn lượt khách du lịch đến với Cần Thơ – miền đất “gạo trắng nước trong” này.",
-    image: "./img/bx-can-tho.png",
-    alt: "Bến xe Cần Thơ"
+    "id": 3,
+    "name": "Bến xe Cần Thơ",
+    "address": "Cần Thơ đang ngày càng phát triển và thay đổi về mọi mặt, theo đó ngành du lịch cũng phát triển nhanh chóng và những khu di tích như: khu nhà cổ Bình Thủy, Chùa Ông hay chợ nổi Cái Răng, làng du lịch Mỹ Khánh, hoặc các khu du lịch sinh thái vườn Cò Bằng Lăng, đảo ngọt Cù Lao,… luôn là những điểm đến thu hút hàng ngàn lượt khách du lịch đến với Cần Thơ – miền đất “gạo trắng nước trong” này.",
+    "image": "./img/bx-can-tho.png",
+    "alt": "Bến xe Cần Thơ",
+    "articleUrl": "http://127.0.0.1:5500/nhom_6_jpnb_2/html/Article/ArticleCT.html" // URL bài viết cho Bến xe Cần Thơ
   },
   {
-    id: 4,
-    name: "Bến xe Vũng Tàu",
-    address: "Vũng Tàu là thành phố thuộc tỉnh Bà Rịa – Vũng Tàu, nằm ở vùng Đông Nam Bộ với khí hậu nhiệt đới gió mùa là tỉnh có tốc độ phát triển kinh tế nổi bật trong những năm gần đây, nhất là du lịch.",
-    image: "./img/bx-vung-tau.png",
-    alt: "Bến xe Vũng Tàu"
+    "id": 4,
+    "name": "Bến xe Vũng Tàu",
+    "address": "Vũng Tàu là thành phố thuộc tỉnh Bà Rịa – Vũng Tàu, nằm ở vùng Đông Nam Bộ với khí hậu nhiệt đới gió mùa là tỉnh có tốc độ phát triển kinh tế nổi bật trong những năm gần đây, nhất là du lịch.",
+    "image": "./img/bx-vung-tau.png",
+    "alt": "Bến xe Vũng Tàu",
+    "articleUrl": "http://127.0.0.1:5500/nhom_6_jpnb_2/html/Article/ArticleVT.html" // URL bài viết cho Bến xe Vũng Tàu
   },
   {
     id: 5,
