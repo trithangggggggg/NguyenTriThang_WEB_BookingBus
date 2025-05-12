@@ -1,96 +1,105 @@
-/* Phần form kiểm tra vé - Đã chỉnh sửa */
+/* Phần form kiểm tra vé */
 .form-section {
-  max-width: 800px; /* Mở rộng form hơn */
-  width: 90%; /* Đảm bảo form responsive trên các kích thước màn hình */
-  margin: 40px auto; /* Căn giữa với khoảng cách lớn hơn */
-  padding: 30px; /* Tăng padding để không gian thoáng hơn */
-  background-color: #f9f9f9; /* Nền nhạt hơn để dễ nhìn */
-  border-radius: 15px; /* Bo góc lớn hơn cho hiện đại */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Bóng nhẹ, tăng chiều sâu */
+  max-width: 800px;
+  width: 90%;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #f9f9f9;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .form-section h2 {
-  font-size: 28px; /* Tăng kích thước tiêu đề */
-  margin-bottom: 25px; /* Tăng khoảng cách dưới tiêu đề */
+  font-size: 28px;
+  margin-bottom: 25px;
   text-align: center;
   color: #333;
-  font-weight: 600; /* Đậm hơn một chút */
+  font-weight: 600;
 }
 
 .input-field {
   width: 100%;
-  padding: 12px 15px; /* Tăng padding để dễ nhập liệu */
-  margin-bottom: 20px; /* Tăng khoảng cách giữa các trường */
-  border: 1px solid #ddd; /* Viền nhạt hơn */
-  border-radius: 8px; /* Bo góc mềm mại */
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
   font-size: 16px;
-  background-color: #fff; /* Nền trắng để nổi bật */
-  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Hiệu ứng khi focus */
+  background-color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .input-field:focus {
   outline: none;
-  border-color: #008cdb; /* Viền xanh khi focus */
-  box-shadow: 0 0 5px rgba(0, 140, 219, 0.3); /* Bóng nhẹ khi focus */
+  border-color: #008cdb;
+  box-shadow: 0 0 5px rgba(0, 140, 219, 0.3);
 }
 
 .check-button {
   width: 100%;
-  padding: 12px; /* Tăng padding cho nút */
+  padding: 12px;
   background-color: #008cdb;
   color: #fff;
   border: none;
-  border-radius: 8px; /* Bo góc nút đồng bộ với input */
-  font-size: 18px; /* Tăng kích thước chữ */
+  border-radius: 8px;
+  font-size: 18px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease; /* Hiệu ứng hover */
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .check-button:hover {
   background-color: #006bb3;
-  transform: translateY(-2px); /* Hiệu ứng nâng lên khi hover */
+  transform: translateY(-2px);
 }
 
 .note {
-  margin-top: 20px; /* Tăng khoảng cách */
-  font-size: 15px; /* Tăng kích thước chữ */
-  color: #555; /* Màu chữ nhạt hơn */
+  margin-top: 20px;
+  font-size: 15px;
+  color: #555;
   text-align: center;
-  line-height: 1.5; /* Tăng khoảng cách dòng cho dễ đọc */
+  line-height: 1.5;
 }
 
 .note strong {
   color: #d32f2f;
 }
 
-/* Snackbar styling - Giữ nguyên */
+/* Snackbar styling - Mặc định (Desktop) */
 .snackbar {
   visibility: hidden;
-  min-width: 400px;
-  max-width: 600px;
-  margin-left: -200px;
+  min-width: 600px;
+  max-width: 650px;
+  width: 90%;
+  margin-left: 0;
   background-color: #fff;
   color: #333;
   text-align: left;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
   position: fixed;
   z-index: 1000;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  font-size: 14px;
+  font-size: 16px;
+  padding: 20px;
 }
 
 .snackbar.success {
-  border-left: 5px solid #4caf50;
+  border-left: 6px solid #4caf50;
 }
 
 .snackbar.error {
-  background-color: #ff4d4d; /* Màu đỏ đậm hơn, nổi bật */
-  border-left: 5px solid #cc0000; /* Viền đỏ đậm */
-  color: #fff; /* Chữ trắng để tương phản */
+  min-width: 350px;
+  max-width: 450px;
+  background-color: #ff4d4d;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
 }
 
 .snackbar.show {
@@ -104,43 +113,204 @@
 }
 
 .snackbar-content h3 {
-  font-size: 18px;
-  margin-bottom: 15px;
+  font-size: 24px;
+  margin-bottom: 20px;
   color: #333;
+  font-weight: 600;
+}
+
+.snackbar-content span {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.snackbar.error .snackbar-content {
+  padding: 10px 40px 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.snackbar.error .snackbar-content span {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
 }
 
 .ticket-details {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ticket-details div {
   display: flex;
   justify-content: space-between;
-  padding: 5px 0;
+  padding: 8px 0;
   border-bottom: 1px solid #eee;
 }
 
 .ticket-details div strong {
-  color: #555;
+  color: #444;
+  font-weight: 500;
+}
+
+.ticket-details div:last-child {
+  border-bottom: none;
 }
 
 .snackbar-close {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 15px;
+  right: 15px;
   background: none;
   border: none;
-  font-size: 20px;
+  font-size: 24px;
   color: #666;
   cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.snackbar.error .snackbar-close {
+  font-size: 20px;
+  color: #fff;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
 }
 
 .snackbar-close:hover {
   color: #333;
 }
 
+.snackbar.error .snackbar-close:hover {
+  color: #ddd;
+}
+
 @keyframes fadein {
   from { opacity: 0; transform: translate(-50%, -40%); }
   to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* Media Query cho Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+  .snackbar {
+    min-width: 450px; /* Giảm kích thước cho tablet */
+    max-width: 550px;
+    padding: 15px; /* Giảm padding */
+    font-size: 14px; /* Giảm kích thước chữ */
+  }
+
+  .snackbar.success {
+    border-left: 5px solid #4caf50; /* Viền mỏng hơn */
+  }
+
+  .snackbar.error {
+    min-width: 300px; /* Giảm kích thước thông báo lỗi */
+    max-width: 400px;
+    padding: 10px; /* Giảm padding */
+    font-size: 14px; /* Giảm kích thước chữ */
+    border-radius: 8px; /* Bo góc nhỏ hơn */
+  }
+
+  .snackbar-content {
+    padding: 15px; /* Giảm padding nội dung */
+  }
+
+  .snackbar-content h3 {
+    font-size: 20px; /* Giảm kích thước tiêu đề */
+    margin-bottom: 15px;
+  }
+
+  .snackbar-content span {
+    font-size: 14px; /* Giảm kích thước chữ thông báo lỗi */
+  }
+
+  .snackbar.error .snackbar-content {
+    padding: 8px 35px 8px 8px; /* Điều chỉnh padding */
+  }
+
+  .ticket-details {
+    gap: 10px; /* Giảm khoảng cách giữa các hàng */
+  }
+
+  .ticket-details div {
+    padding: 6px 0; /* Giảm padding mỗi hàng */
+  }
+
+  .snackbar-close {
+    font-size: 20px; /* Giảm kích thước nút đóng */
+    top: 12px;
+    right: 12px;
+  }
+
+  .snackbar.error .snackbar-close {
+    font-size: 18px; /* Giảm kích thước nút đóng cho lỗi */
+    right: 8px;
+  }
+}
+
+/* Media Query cho Mobile (max-width: 390px) */
+@media (max-width: 390px) {
+  .snackbar {
+    min-width: 320px; /* Giảm kích thước tối thiểu cho mobile */
+    max-width: 350px;
+    padding: 10px; /* Giảm padding */
+    font-size: 13px; /* Giảm kích thước chữ */
+    border-radius: 10px; /* Bo góc nhỏ hơn */
+  }
+
+  .snackbar.success {
+    border-left: 4px solid #4caf50; /* Viền mỏng hơn */
+  }
+
+  .snackbar.error {
+    min-width: 280px; /* Giảm kích thước thông báo lỗi */
+    max-width: 320px;
+    padding: 8px; /* Giảm padding */
+    font-size: 13px; /* Giảm kích thước chữ */
+    border-radius: 6px; /* Bo góc nhỏ hơn */
+  }
+
+  .snackbar-content {
+    padding: 10px; /* Giảm padding nội dung */
+  }
+
+  .snackbar-content h3 {
+    font-size: 18px; /* Giảm kích thước tiêu đề */
+    margin-bottom: 12px;
+  }
+
+  .snackbar-content span {
+    font-size: 13px; /* Giảm kích thước chữ thông báo lỗi */
+  }
+
+  .snackbar.error .snackbar-content {
+    padding: 6px 30px 6px 6px; /* Điều chỉnh padding */
+  }
+
+  .ticket-details {
+    gap: 8px; /* Giảm khoảng cách giữa các hàng */
+  }
+
+  .ticket-details div {
+    padding: 5px 0; /* Giảm padding mỗi hàng */
+    flex-direction: column; /* Chuyển sang hiển thị dọc để tiết kiệm không gian */
+    gap: 4px; /* Khoảng cách giữa nhãn và giá trị */
+  }
+
+  .ticket-details div strong {
+    font-size: 13px;
+  }
+
+  .snackbar-close {
+    font-size: 18px; /* Giảm kích thước nút đóng */
+    top: 10px;
+    right: 10px;
+  }
+
+  .snackbar.error .snackbar-close {
+    font-size: 16px; /* Giảm kích thước nút đóng cho lỗi */
+    right: 6px;
+  }
 }
