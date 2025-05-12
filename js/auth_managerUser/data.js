@@ -1,6 +1,7 @@
 const initialTrips = [
     {
         tripId: 'CX001',
+        busId: '29B-12345',
         busCompany: 'Nhà xe Hạnh Phúc',
         route: 'Hà Nội - Hải Phòng',
         departureTime: '2024-06-10 08:00',
@@ -10,34 +11,28 @@ const initialTrips = [
     },
     {
         tripId: 'CX002',
-        busCompany: 'Nhà xe An Bình',
-        route: 'Hà Nội - Quảng Ninh',
+        busId: '29B-54321',
+        busCompany: 'Nhà xe Tế Tiêu',
+        route: 'Hương Sơn - Mỹ Đình',
         departureTime: '2024-06-11 14:30',
         seats: 16,
         price: '120,000₫',
         status: 'upcoming'
     },
-    {
-        tripId: 'CX003',
-        busCompany: 'Nhà xe Thành Công',
-        route: 'Hà Nội - Thanh Hóa',
-        departureTime: '2024-06-09 10:00',
-        seats: 45,
-        price: '200,000₫',
-        status: 'canceled'
-    }
 ];
 
 const initialBuses = [
     {
         busId: '29B-12345',
+        busCompany: 'Nhà xe Hạnh Phúc',
         type: '29 chỗ',
         seats: 29,
         driver: 'Nguyễn Văn A',
         status: 'active'
     },
     {
-        busId: '16B-54321',
+        busId: '29B-54321',
+        busCompany: 'Nhà xe Tế Tiêu',
         type: '16 chỗ',
         seats: 16,
         driver: 'Trần Thị B',
@@ -52,6 +47,7 @@ const initialTickets = [
         busId: '29B-12345',
         seatPosition: 12,
         customerName: 'Lê Văn C',
+        customerId:'KH001',
         phone: '0987654321',
         pickup: 'Bến Mỹ Đình',
         dropoff: 'Bến Hải Phòng',
@@ -65,6 +61,7 @@ const initialTickets = [
         busId: '16B-54321',
         seatPosition: 5,
         customerName: 'Phạm Thị D',
+        customerId:'KH002',
         phone: '0912345678',
         pickup: 'Bến Gia Lâm',
         dropoff: 'Bến Quảng Ninh',
@@ -91,11 +88,17 @@ const initialCustomers = [
         bookingHistory: 'V003 - CX003',
         totalSpent: '200,000₫',
         usualPickup: 'Bến Gia Lâm',
-        usualDropoff: 'Bến Quảng Ninh'
+        usualDropoff: 'Bến Quảng Ninh'  
     }
 ];
 
 const initialUsers = [
+    {
+        email: "user@gmail.com",
+        password: "000001",
+        userId: 1746694387912,
+        userName: "User",
+    }
 ];
 const initialAccounts = [
     {
