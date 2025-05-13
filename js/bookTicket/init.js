@@ -1,5 +1,3 @@
-
-
 // Khởi tạo khi tải trang
 document.addEventListener('DOMContentLoaded', () => {
     // Khởi tạo Flatpickr cho trường ngày khởi hành
@@ -63,4 +61,23 @@ document.addEventListener('DOMContentLoaded', () => {
             selectTrip(tripId);
         }
     });
+
+    // Khởi tạo dữ liệu mẫu khi trang load
+    const searchInfo = JSON.parse(localStorage.getItem('lastSearch')) || {};
+    
+    // Điền thông tin vào form nếu có
+    if (searchInfo.departure) {
+        document.getElementById('departure').value = searchInfo.departure;
+    }
+    if (searchInfo.destination) {
+        document.getElementById('destination').value = searchInfo.destination;
+    }
+    if (searchInfo.date) {
+        document.getElementById('departure-date').value = searchInfo.date;
+    }
+
+    // Nếu có đủ thông tin, tự động tìm kiếm
+    if (searchInfo.departure && searchInfo.destination && searchInfo.date) {
+        saveTrip();
+    }
 });

@@ -1,20 +1,17 @@
-
-// Hàm xử lý khi người dùng tìm kiếm chuyến xe
+// Chuyển đổi định dạng ngày từ dd-mm-yyyy sang yyyy-mm-dd
 function convertDateToYMD(dateStr) {
     if (!dateStr) return '';
     const [d, m, y] = dateStr.split('-');
     return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
+// Xử lý tìm kiếm chuyến xe
 function saveTrip() {
-    const departureSelect = document.getElementById('departure');
-    const destinationSelect = document.getElementById('destination');
+    const departure = document.getElementById('departure').value;
+    const destination = document.getElementById('destination').value;
     const date = document.getElementById('departure-date').value.trim();
 
-    const departure = departureSelect.value;
-    const destination = destinationSelect.value;
-
-    // Kiểm tra input bắt buộc
+    // Kiểm tra thông tin đầu vào
     if (!departure || !destination || !date) {
         Swal.fire({
             icon: 'error',
@@ -24,119 +21,53 @@ function saveTrip() {
         return;
     }
 
-    // Chuẩn hóa định dạng ngày từ input (dd-mm-yyyy -> yyyy-mm-dd)
+    // Lưu thông tin tìm kiếm vào localStorage
+    const searchInfo = {
+        departure: departure,
+        destination: destination,
+        date: date
+    };
+    localStorage.setItem('lastSearch', JSON.stringify(searchInfo));
+
+    // Lọc chuyến xe phù hợp
     const searchDate = convertDateToYMD(date);
     const tripsData = JSON.parse(localStorage.getItem('trips')) || [];
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    console.log('--- Bắt đầu lọc chuyến xe ---');
-    console.log('Giá trị nhập:', { departure, destination, date: searchDate });
-
     const filteredTrips = tripsData.filter(trip => {
-        // Kiểm tra dữ liệu chuyến xe hợp lệ
         if (!trip.route || !trip.departureTime) return false;
 
-        // Tách điểm bắt đầu và kết thúc từ trip.route (VD: "Hà Nội - Hải Phòng")
         const [tripDeparture, tripDestination] = trip.route.split(' - ').map(s => s.trim().toLowerCase());
+        const [datePart] = trip.departureTime.split(' ');
+        const tripDateObj = new Date(datePart);
 
-        // Lấy ngày từ trip.departureTime (VD: "2025-05-14 08:30" -> "2025-05-14")
-        const [datePart] = trip.departureTime.split(' '); // Chỉ lấy phần ngày
-        const [y, m, d] = datePart.split('-');
-        const tripDate = `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`; // Chuẩn hóa yyyy-mm-dd
-        const tripDateObj = new Date(tripDate);
-
-        // Kiểm tra ngày không trong quá khứ
-        if (tripDateObj < today) return false;
-
-        // So sánh các giá trị
-        const matchDeparture = tripDeparture === departure.trim().toLowerCase();
-        const matchDestination = tripDestination === destination.trim().toLowerCase();
-        const matchDate = tripDate === searchDate;
-        const matchSeats = trip.seats > 0;
-
-        console.log({
-            route: trip.route,
-            tripDeparture,
-            tripDestination,
-            tripDate,
-            inputDeparture: departure.trim().toLowerCase(),
-            inputDestination: destination.trim().toLowerCase(),
-            inputDate: searchDate,
-            matchDeparture,
-            matchDestination,
-            matchDate,
-            matchSeats
-        });
-
-        return matchDeparture && matchDestination && matchDate && matchSeats;
+        return tripDateObj >= today && 
+               tripDeparture === departure.trim().toLowerCase() &&
+               tripDestination === destination.trim().toLowerCase() &&
+               datePart === searchDate &&
+               trip.seats > 0;
     });
 
-    console.log('Kết quả filteredTrips:', filteredTrips);
-
+    // Hiển thị kết quả
     if (filteredTrips.length === 0) {
-        Swal.fire({
-            icon: 'info',
-            title: 'Không tìm thấy chuyến xe',
-            text: 'Không có chuyến xe nào phù hợp với tiêu chí tìm kiếm của bạn. Vui lòng thử lại với ngày khác hoặc tuyến đường khác.'
-        });
-        const tripsContainer = document.querySelector('.trips-container');
-        if (tripsContainer) {
-            tripsContainer.innerHTML = `
-                <div class="no-results">
-                    <i class="fa-solid fa-bus-simple"></i>
-                    <p>Không tìm thấy chuyến xe phù hợp</p>
-                    <p>Vui lòng thử lại với:</p>
-                    <ul>
-                        <li>Ngày khởi hành khác</li>
-                        <li>Tuyến đường khác</li>
-                        <li>Hoặc liên hệ hotline để được hỗ trợ</li>
-                    </ul>
-                </div>
-            `;
-        }
+        displayNoResults();
         return;
     }
 
     displayTrips(filteredTrips);
-
-    let userTrips = JSON.parse(localStorage.getItem('userTrips')) || [];
-    userTrips.push({
-        departure: departure,
-        destination: destination,
-        departureDate: date
-    });
-    localStorage.setItem('userTrips', JSON.stringify(userTrips));
-
-    updateRouteDisplay({ departure, destination });
+    saveSearchHistory(departure, destination, date);
 }
 
+// Hiển thị danh sách chuyến xe
 function displayTrips(trips) {
     const tripsContainer = document.querySelector('.trips-container');
-    if (!tripsContainer) {
-        console.error('Không tìm thấy .trips-container');
-        Swal.fire({
-            icon: 'error',
-            title: 'Lỗi!',
-            text: 'Không thể hiển thị kết quả tìm kiếm. Vui lòng thử lại sau.'
-        });
-        return;
-    }
+    if (!tripsContainer) return;
 
-    console.log('Hiển thị kết quả tìm kiếm:', trips);
-
-    if (!trips || trips.length === 0) {
-        tripsContainer.innerHTML = '<p>Không tìm thấy chuyến xe phù hợp.</p>';
-        return;
-    }
-
-    tripsContainer.innerHTML = '';
-    trips.forEach(trip => {
-        const tripCard = createTripCard(trip);
-        tripsContainer.insertAdjacentHTML('beforeend', tripCard);
-    });
+    tripsContainer.innerHTML = trips.map(trip => createTripCard(trip)).join('');
 }
 
+// Tạo card chuyến xe
 function createTripCard(trip) {
     const [departure, destination] = trip.route.split(' - ').map(s => s.trim());
     const [date, time] = trip.departureTime.split(' ');
@@ -184,20 +115,94 @@ function createTripCard(trip) {
                     <button class="bookTicket-select-btn" data-trip-id="${trip.tripId}">Chọn xe</button>
                 </div>
             </div>
+            <div class="chi-tiet" style="display: none;">
+                <div class="tab">
+                    <button onclick="showTab(this, 'hinhAnh')" class="active">Hình ảnh</button>
+                    <button onclick="showTab(this, 'phiHuy')">Phí hủy</button>
+                </div>
+                <div class="tab-content hinhAnh" style="display: block;">
+                    <div class="slider">
+                        <div class="track">
+                            <img src="https://i.pinimg.com/736x/14/90/fb/1490fb38fc6b004b5b0250e1a88a0b98.jpg" alt="Bus Image" class="item">
+                            <img src="https://i.pinimg.com/736x/40/42/f8/4042f84f9ec4516b240cbfb64c4c8626.jpg" alt="Bus Image" class="item">
+                            <img src="https://i.pinimg.com/736x/e3/f6/1f/e3f61f3681e960c091c284ac94b5483b.jpg" alt="Bus Image" class="item">
+                        </div>
+                        <div class="dots">
+                            <div class="dot selected"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <button class="nav-btn left"><</button>
+                        <button class="nav-btn right">></button>
+                    </div>
+                </div>
+                <div class="tab-content phiHuy" style="display: none;">
+                    <table>
+                        <tr>
+                            <th>Hủy từ</th>
+                            <th>Đến trước</th>
+                            <th>Phí hủy</th>
+                        </tr>
+                        <tr>
+                            <td>Sau khi đặt</td>
+                            <td>06:45 25/11/2024</td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td>06:45 25/11/2024</td>
+                            <td>Giờ khởi hành</td>
+                            <td>100%</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
         </div>
     `;
 }
 
+// Hiển thị thông báo không tìm thấy kết quả
+function displayNoResults() {
+    const tripsContainer = document.querySelector('.trips-container');
+    if (!tripsContainer) return;
+
+    tripsContainer.innerHTML = `
+        <div class="no-results">
+            <i class="fa-solid fa-bus-simple"></i>
+            <p>Không tìm thấy chuyến xe phù hợp</p>
+            <p>Vui lòng thử lại với:</p>
+            <ul>
+                <li>Ngày khởi hành khác</li>
+                <li>Tuyến đường khác</li>
+                <li>Hoặc liên hệ hotline để được hỗ trợ</li>
+            </ul>
+        </div>
+    `;
+}
+
+// Lưu lịch sử tìm kiếm
+function saveSearchHistory(departure, destination, date) {
+    let userTrips = JSON.parse(localStorage.getItem('userTrips')) || [];
+    userTrips.push({ departure, destination, departureDate: date });
+    localStorage.setItem('userTrips', JSON.stringify(userTrips));
+    updateRouteDisplay({ departure, destination });
+}
+
+// Cập nhật hiển thị tuyến đường
+function updateRouteDisplay({ departure, destination }) {
+    const routeDisplay = document.querySelector('.softOfRoute span');
+    if (routeDisplay) {
+        routeDisplay.textContent = `Tuyến đường: ${departure} - ${destination}`;
+    }
+}
+
+// Xử lý khi người dùng chọn xe
 function selectTrip(tripId) {
-    console.log('selectTrip called with tripId:', tripId);
     const allTrips = JSON.parse(localStorage.getItem('trips')) || [];
-    console.log('All trips:', allTrips);
     const trip = allTrips.find(t => t.tripId === tripId);
+    
     if (trip) {
-        console.log('Found trip:', trip);
         showBookingForm(trip);
     } else {
-        console.error('Trip not found for tripId:', tripId);
         Swal.fire({
             icon: 'error',
             title: 'Lỗi!',
@@ -206,11 +211,10 @@ function selectTrip(tripId) {
     }
 }
 
+// Hiển thị form đặt vé
 function showBookingForm(trip) {
-    console.log('showBookingForm called with trip:', trip);
     const overlay = document.getElementById('bookingFormOverlay');
     if (!overlay) {
-        console.error('bookingFormOverlay not found in DOM');
         Swal.fire({
             icon: 'error',
             title: 'Lỗi!',
@@ -218,27 +222,23 @@ function showBookingForm(trip) {
         });
         return;
     }
+
     overlay.style.display = 'flex';
     const tripInfo = document.getElementById('tripInfo');
-    if (!tripInfo) {
-        console.error('tripInfo element not found');
-        return;
+    if (tripInfo) {
+        tripInfo.textContent = `${trip.busCompany} - ${trip.departureTime} - ${trip.route}`;
     }
-    tripInfo.textContent = `${trip.busCompany} - ${trip.departureTime} - ${trip.route}`;
+
     const seatSelect = document.getElementById('seatNumber');
-    if (!seatSelect) {
-        console.error('seatNumber element not found');
-        return;
-    }
-    seatSelect.innerHTML = '<option value="">Chọn số ghế</option>';
-    for (let i = 1; i <= trip.seats; i++) {
-        const option = document.createElement('option');
-        option.value = `Ghế ${i}`;
-        option.textContent = `Ghế ${i}`;
-        seatSelect.appendChild(option);
+    if (seatSelect) {
+        seatSelect.innerHTML = '<option value="">Chọn số ghế</option>';
+        for (let i = 1; i <= trip.seats; i++) {
+            seatSelect.innerHTML += `<option value="Ghế ${i}">Ghế ${i}</option>`;
+        }
     }
 }
 
+// Đóng form đặt vé
 function closeBookingForm() {
     const overlay = document.getElementById('bookingFormOverlay');
     if (overlay) {
@@ -246,11 +246,12 @@ function closeBookingForm() {
     }
 }
 
-function updateRouteDisplay({ departure, destination }) {
-    const routeDisplay = document.querySelector('.softOfRoute span');
-    if (routeDisplay) {
-        routeDisplay.textContent = `Tuyến đường: ${departure} - ${destination}`;
+// Thêm sự kiện click cho nút chọn xe
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('bookTicket-select-btn')) {
+        const tripId = e.target.dataset.tripId;
+        selectTrip(tripId);
     }
-}
+});
 
 
