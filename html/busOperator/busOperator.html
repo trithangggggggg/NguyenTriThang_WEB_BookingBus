@@ -1,34 +1,28 @@
 <!DOCTYPE html>
 <html lang="vi">
-
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nhà Xe</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
-      crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="../../css/busOperator/busOperator.css">
-    <link rel="stylesheet" href="../../css/infomationUser.css">
-    <link rel="stylesheet" href="../../css/offcanvas-menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../css/busOperator/busOperator.css" />
+    <link rel="stylesheet" href="../../css/infomationUser.css" />
+    <link rel="stylesheet" href="../../css/offcanvas-menu.css" />
   </head>
   <body>
     <div class="top-bar">
       <div class="container">
         <span><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn Quốc</span>
-        
         <div class="contact-info">
           <span><i class="fa-solid fa-square-envelope"></i> info.vivutoday@gmail.com</span>
           <span>|</span>
           <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
         </div>
-    
         <div class="auth-buttons">
           <button class="login-btn" onclick="loginAccount()" id="login-btn">Đăng Nhập</button>
-          
           <div id="user-container" class="user-container" style="display: none;">
-            <button class="user-icon" id="user-icon"><i class="fa-solid fa-user"></i></button> 
+            <button class="user-icon" id="user-icon"><i class="fa-solid fa-user"></i></button>
             <span id="currentUser"></span>
             <div class="dropdown-menu" id="dropdown-menu">
               <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
@@ -39,206 +33,72 @@
       </div>
     </div>
 
-  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
 
-  <div class="nav-menu" id="navMenu">
-  </div>
+    <div class="nav-menu" id="navMenu"></div>
 
-  <div class="offcanvas-menu" id="menu">
+    <div class="offcanvas-menu" id="menu">
       <div class="menu-header">
-          <input type="text" placeholder="Tìm kiếm">
-          <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+        <input type="text" placeholder="Tìm kiếm" />
+        <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
       </div>
       <ul class="menu-list">
-          <li><a href="../homaPage/homepage.html">Trang chủ</a></li>
-          <li><a href="../contruction/contruction.html">Giới thiệu</a></li>
-          <li><a href="../busOperator/busOperator.html">Thông tin nhà xe</a></li>
-          <li><a href="../busStations/busStations.html">Bến xe</a></li>
-          <li><a href="../routeBus/route.html">Tuyến đường</a></li>
-          <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
+        <li><a href="../homaPage/homepage.html">Trang chủ</a></li>
+        <li><a href="../contruction/contruction.html">Giới thiệu</a></li>
+        <li><a href="../busOperator/busOperator.html">Thông tin nhà xe</a></li>
+        <li><a href="../busStations/busStations.html">Bến xe</a></li>
+        <li><a href="../routeBus/route.html">Tuyến đường</a></li>
+        <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
       </ul>
       <div class="auth-buttons">
-        <button class="login-btn" onclick="loginAccount()" id="login-btn-mobile">
-            Đăng Nhập
-        </button>
+        <button class="login-btn" onclick="loginAccount()" id="login-btn-mobile">Đăng Nhập</button>
         <div id="user-container-mobile" class="user-container" style="display: none">
-            <button class="user-icon" id="user-icon-mobile">
-                <i class="fa-solid fa-user"></i>
-            </button>
-            <span id="currentUser-mobile"></span>
-            <div class="dropdown-menu" id="dropdown-menu-mobile">
-                <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
-                <a href="#" class="logout" id="logout-btn-mobile"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
-            </div>
+          <button class="user-icon" id="user-icon-mobile"><i class="fa-solid fa-user"></i></button>
+          <span id="currentUser-mobile"></span>
+          <div class="dropdown-menu" id="dropdown-menu-mobile">
+            <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
+            <a href="#" class="logout" id="logout-btn-mobile"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+          </div>
         </div>
-    </div>
-  </div>
-
-  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
-
-  <div class="main-header">
-      <div class="container">
-          <div class="logo">
-              <a href="../../html/homaPage/homepage.html"><img src="./imgae/066f63f44ea85a00f27446bbac7d894f7174da9b.png" alt="logo" /></a>
-          </div>
-          <div class="nav-menu">
-              <a href="../homaPage/homepage.html">TRANG CHỦ</a>
-              <a href="../contruction/contruction.html">GIỚI THIỆU</a>
-              <a href="../busOperator/busOperator.html"class="active">THÔNG TIN NHÀ XE</a>
-              <a href="../busStations/busStations.html">BẾN XE</a>
-              <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
-              <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
-          </div>
-          <div class="search-box">
-              <button class="search-btn">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-              </button>
-          </div>
       </div>
-  </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <div class="main-header">
+      <div class="container">
+        <div class="logo">
+          <a href="../../html/homaPage/homepage.html"><img src="./imgae/066f63f44ea85a00f27446bbac7d894f7174da9b.png" alt="logo" /></a>
+        </div>
+        <div class="nav-menu">
+          <a href="../homaPage/homepage.html">TRANG CHỦ</a>
+          <a href="../contruction/contruction.html">GIỚI THIỆU</a>
+          <a href="../busOperator/busOperator.html" class="active">THÔNG TIN NHÀ XE</a>
+          <a href="../busStations/busStations.html">BẾN XE</a>
+          <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
+          <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
+        </div>
+        <div class="search-box">
+          <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+      </div>
+    </div>
+
     <div class="main-container">
       <div class="title-container">
         <div class="title-bar"></div>
-        <div class="title-text">NHÀ XE</div>
-      </div>
-      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-4" id="bus-list">
-        <div class="col">
-          <div class="bus-card">
-            <img src="./imgae/nha-xe-thanh-nhung-bac-giang-lao-cai-414x297.jpg.png" class="bus-card-img"
-              alt="Nhà xe Thanh Nhung - Bắc Giang to Lào Cai" />
-            <div class="bus-card-body">
-              <h5 class="bus-card-title">Nhà xe Thanh Nhung</h5>
-              <p class="bus-card-text">
-                Trụ sở chính: 446 Xương Giang, P. Ngô Quyền, Tp. Bắc Giang, tỉnh Bắc Giang
-              </p>
-              <br />
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="bus-card">
-            <img src="./imgae/nha-xe-xuan-quynh-e1732075961539-414x297.jpg.png" class="bus-card-img"
-              alt="Nhà xe Xuân Quỳnh - Hải Phòng" />
-            <div class="bus-card-body">
-              <h5 class="bus-card-title">Nhà xe Xuân Quỳnh</h5>
-              <p class="bus-card-text">
-                Trụ sở chính: 38 Bùi Thị Xuân, P. Lê Thanh Nghị, Hải Phòng
-              </p>
-              <br />
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="bus-card">
-            <img src="./imgae/nha-xe-quang-giang-1-414x297.jpg (1).png" class="bus-card-img"
-              alt="Nhà xe Quang Giang - Hà Giang" />
-            <div class="bus-card-body">
-              <h5 class="bus-card-title">Nhà xe Quang Giang (Quang Tuyến)</h5>
-              <p class="bus-card-text">
-                Trụ sở chính: 101 Nguyễn Trãi, P. Nguyễn Trãi, TP. Hà Giang, Hà Giang
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="bus-card">
-            <img src="./imgae/nha-xe-van-nam-414x298.jpg (1).png" class="bus-card-img" alt="Nhà xe Văn Nam - Phú Thọ" />
-            <div class="bus-card-body">
-              <h5 class="bus-card-title">Nhà xe Văn Nam</h5>
-              <p class="bus-card-text">
-                Trụ sở chính: X. Phượng Vĩ, H. Cẩm Khê, Phú Thọ
-              </p>
-              <br />
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="bus-card">
-            <img src="./imgae/nha-xe-chi-tam-414x297.jpg.png" class="bus-card-img" alt="Nhà xe Chí Tâm - Đắk Lắk" />
-            <div class="bus-card-body">
-              <h5 class="bus-card-title">Nhà xe Chí Tâm</h5>
-              <p class="bus-card-text">
-                Trụ sở chính: Thôn Tân Lập 4, X. Pơng Đrang, H. Krông Búk, Đắk Lắk
-              </p>
-              <br />
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="bus-card">
-            <img src="./imgae/nha-xe-hong-thinh-1-e1732000217142-414x298.jpg.png" class="bus-card-img"
-              alt="Nhà xe Hồng Thịnh - Tuyên Quang" />
-            <div class="bus-card-body">
-              <h5 class="bus-card-title">Nhà xe Hồng Thịnh</h5>
-              <p class="bus-card-text">
-                Trụ sở chính: 62 Phạm Văn Đồng, Tổ 1, P. Hưng Thành, Tuyên Quang
-              </p>
-              <br />
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="bus-card">
-            <img src="./imgae/nha-xe-binh-ha-nam-dinh-vinh-phuc-414x297.jpg.png" class="bus-card-img"
-              alt="Nhà xe Bình Hà - Nam Định" />
-            <div class="bus-card-body">
-              <h5 class="bus-card-title">Nhà xe Bình Hà</h5>
-              <p class="bus-card-text">
-                Trụ sở chính: Quốc Lộ 21B, X. Hải Quang, H. Hải Hậu, Nam Định
-              </p>
-              <br />
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="bus-card">
-            <img src="./imgae/nha-xe-van-nam-414x298.jpg (2).png" class="bus-card-img"
-              alt="Nhà xe Khang Phát - Đắk Lắk" />
-            <div class="bus-card-body">
-              <h5 class="bus-card-title">Nhà xe Khang Phát</h5>
-              <p class="bus-card-text">
-                Trụ sở chính: 238 Nguyễn Tất Thành, TT Krông Kmar, H. Krông Bông, Đắk Lắk
-              </p>
-            </div>
-          </div>
+        <div class="title-text">
+          <span></span>
+          <span>Nhà Xe</span>
         </div>
       </div>
-      <div class="pagination-container">
-        <ul class="pagination" id="pagination">
-          <li class="page-item">
-            <a class="page-link pagination-btn" href="#" id="prev-btn">
-              << /a>
-          </li>
-          <li class="page-item">
-            <a class="page-link pagination-btn active" href="#">1</a>
-          </li>
-          <li class="page-item">
-            <a class="page-link pagination-btn" href="#">2</a>
-          </li>
-          <li class="page-item">
-            <a class="page-link pagination-btn" href="#">3</a>
-          </li>
-          <li class="page-item">
-            <a class="page-link pagination-btn" href="#">4</a>
-          </li>
-          <li class="page-item">
-            <a class="page-link pagination-btn" href="#">...</a>
-          </li>
-          <li class="page-item">
-            <a class="page-link pagination-btn" href="#">148</a>
-          </li>
-          <li class="page-item">
-            <a class="page-link pagination-btn" href="#" id="next-btn">></a>
-          </li>
-        </ul>
-      </div>
-      <div>
-        <div class="description-section">
-          Nhà xe – Vivutoday.com | Hệ thống đặt vé xe online cao cấp, dễ dàng tra cứu giá vé, lịch trình, số điện thoại,
-          tuyến đường của 1000+ hãng xe chất lượng tốt nhất.
-        </div>
+      <div class="bus-grid"></div>
+      <div class="pagination-container" id="pagination"></div>
+      <div class="description-section">
+        Nhà xe – Vivutoday.com | Hệ thống đặt vé xe online cao cấp, dễ dàng tra cứu giá vé, lịch trình, số điện thoại, tuyến đường của 1000+ hãng xe chất lượng tốt nhất.
       </div>
     </div>
+
     <div class="footer">
       <div class="footer-container">
         <div class="footer-row-1">
@@ -275,7 +135,6 @@
             </ul>
           </div>
         </div>
-
         <div class="footer-row-2">
           <div class="footer-column">
             <h4>Bến xe</h4>
@@ -304,7 +163,7 @@
           </div>
           <div class="footer-column">
             <ul>
-              <li><a href="#">Xe Hải Âu </a></li>
+              <li><a href="#">Xe Hải Âu</a></li>
               <li><a href="#">Xe Chí Nghĩa</a></li>
               <li><a href="#">Xe Hưng Long</a></li>
               <li><a href="#">Xe Kim Mạnh Hùng</a></li>
@@ -356,7 +215,7 @@
                 <li><a href="#">Hotline: 1900.996.678</a></li>
                 <small>(Cước phí: 1.000 đồng/phút)</small>
                 <li><a href="#">Hotline: 1900.0179</a></li>
-                <small>Cước phí: 8000đ/phút (dịch Vụ đặt vé nhanh 24/7)</small>
+                <small>Cước phí: 8000đ/phút (dịch vụ đặt vé nhanh 24/7)</small>
               </ul>
             </div>
           </div>
@@ -369,6 +228,7 @@
         </div>
       </div>
     </div>
+
     <script src="../../js/busOperator/busOperator.js"></script>
     <script src="../../js/homePage/homepage.js"></script>
     <script src="../../js/homePage/informationUser.js"></script>
