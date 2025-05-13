@@ -1,19 +1,19 @@
-import { saveTrip, displayTrips, selectTrip, showBookingForm, closeBookingForm } from './filterBookTicket.js';
+
 
 // Khởi tạo khi tải trang
 document.addEventListener('DOMContentLoaded', () => {
-    // Thêm event listener cho nút tìm kiếm
-    const searchButton = document.querySelector('.search-btn');
-    if (searchButton) {
-        searchButton.addEventListener('click', saveTrip);
-    }
-
-    // Khởi tạo Flatpickr
+    // Khởi tạo Flatpickr cho trường ngày khởi hành
     flatpickr('#departure-date', {
         dateFormat: 'd-m-Y',
         locale: 'vn',
         minDate: 'today'
     });
+
+    // Thêm event listener cho nút tìm kiếm
+    const searchButton = document.querySelector('.search-btn');
+    if (searchButton) {
+        searchButton.addEventListener('click', saveTrip);
+    }
 
     // Thêm event listener cho form đặt vé
     const bookingForm = document.getElementById('bookingForm');
@@ -43,13 +43,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Thêm event listener cho nút đóng form
+    // Thêm event listener cho nút đóng và hủy
     const closeButton = document.querySelector('.close-btn');
     if (closeButton) {
         closeButton.addEventListener('click', closeBookingForm);
     }
 
-    // Thêm event listener cho nút hủy
     const cancelButton = document.querySelector('.cancel-btn');
     if (cancelButton) {
         cancelButton.addEventListener('click', closeBookingForm);
@@ -57,9 +56,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Thêm event listener cho các nút chọn xe
     document.addEventListener('click', (e) => {
-        if (e.target.classList.contains('select-btn')) {
+        if (e.target.classList.contains('bookTicket-select-btn')) {
+            console.log('BookTicket select button clicked!');
             const tripId = e.target.closest('.trip-card').dataset.tripId;
+            console.log('Trip ID:', tripId);
             selectTrip(tripId);
         }
     });
-}); 
+});
