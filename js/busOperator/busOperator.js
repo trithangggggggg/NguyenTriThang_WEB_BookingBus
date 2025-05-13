@@ -171,42 +171,29 @@ let busData = [
 
 let itemsPerPage = 8;
 let currentPage = parseInt(localStorage.getItem('currentPage')) || 1;
-let busList = document.querySelector(".row.row-cols-1.row-cols-md-2.row-cols-lg-4");
+let busList = document.querySelector(".bus-grid");
 let pagination = document.getElementById("pagination");
 
 function displayBuses(page) {
   busList.innerHTML = "";
   let start = (page - 1) * itemsPerPage;
   let end = start + itemsPerPage;
-
-  // Kiểm tra dữ liệu trong localStorage
-  let paginatedBuses = JSON.parse(localStorage.getItem('busOperatorPage')) || busData.slice(start, end);
-
-  // Nếu không có dữ liệu trong localStorage hoặc trang không khớp, lấy từ busData
-  if (!paginatedBuses || paginatedBuses.length === 0 || page !== parseInt(localStorage.getItem('currentPage'))) {
-    paginatedBuses = busData.slice(start, end);
-  }
+  let paginatedBuses = busData.slice(start, end);
 
   paginatedBuses.forEach(bus => {
     let busCard = `
-      <div class="col">
-        <div class="bus-card">
-          <img src="${bus.image}" class="bus-card-img" alt="${bus.alt}" loading="lazy" />
-          <div class="bus-card-body">
-            <h5 class="bus-card-title">${bus.name}</h5>
-            <p class="bus-card-text">${bus.address}</p>
-          </div>
+      <div class="bus-card">
+        <img src="${bus.image}" class="bus-card-img" alt="${bus.alt}" loading="lazy" />
+        <div class="bus-info">
+          <h3>${bus.name}</h3>
+          <p>${bus.address}</p>
         </div>
       </div>
     `;
     busList.innerHTML += busCard;
   });
 
-  // Lưu dữ liệu của trang hiện tại vào localStorage
-  localStorage.setItem('busOperatorPage', JSON.stringify(paginatedBuses));
   localStorage.setItem('currentPage', page);
-
-  // In dữ liệu của trang hiện tại ra console
   console.log({
     busOperator: paginatedBuses.map(bus => ({
       id: bus.id,
@@ -218,36 +205,34 @@ function displayBuses(page) {
 }
 
 function setupPagination() {
-  pagination.innerHTML = `
-    <li class="page-item">
-      <a class="page-link pagination-btn" href="#" id="prev-btn"><</a>
-    </li>
-  `;
+  pagination.innerHTML = "";
   let totalPages = Math.ceil(busData.length / itemsPerPage);
 
-  for (let i = 1; i <= Math.min(totalPages, 4); i++) {
+  pagination.innerHTML += `
+    <a class="pagination-btn ${currentPage === 1 ? 'disabled' : ''}" href="#" id="prev-btn"><i class="fas fa-angle-left"></i></a>
+  `;
+
+  let startPage = Math.max(1, currentPage - 2);
+  let endPage = Math.min(totalPages, currentPage + 2);
+
+  if (startPage > 1) {
+    pagination.innerHTML += `<a class="pagination-btn" href="#">1</a>`;
+    if (startPage > 2) pagination.innerHTML += `<span class="pagination-ellipsis">...</span>`;
+  }
+
+  for (let i = startPage; i <= endPage; i++) {
     pagination.innerHTML += `
-      <li class="page-item">
-        <a class="page-link pagination-btn ${i === currentPage ? 'active' : ''}" href="#">${i}</a>
-      </li>
+      <a class="pagination-btn ${i === currentPage ? 'active' : ''}" href="#">${i}</a>
     `;
   }
 
-  if (totalPages > 4) {
-    pagination.innerHTML += `
-      <li class="page-item">
-        <a class="page-link pagination-btn" href="#">...</a>
-      </li>
-      <li class="page-item">
-        <a class="page-link pagination-btn" href="#">${totalPages}</a>
-      </li>
-    `;
+  if (endPage < totalPages) {
+    if (endPage < totalPages - 1) pagination.innerHTML += `<span class="pagination-ellipsis">...</span>`;
+    pagination.innerHTML += `<a class="pagination-btn" href="#">${totalPages}</a>`;
   }
 
   pagination.innerHTML += `
-    <li class="page-item">
-      <a class="page-link pagination-btn" href="#" id="next-btn">></a>
-    </li>
+    <a class="pagination-btn ${currentPage === totalPages ? 'disabled' : ''}" href="#" id="next-btn"><i class="fas fa-angle-right"></i></a>
   `;
 
   let pageLinks = pagination.querySelectorAll(".pagination-btn");
@@ -255,30 +240,23 @@ function setupPagination() {
     link.addEventListener("click", (e) => {
       e.preventDefault();
       let text = link.textContent;
-      if (text === "<") {
-        if (currentPage > 1) {
-          currentPage--;
-          displayBuses(currentPage);
-          setupPagination();
-        }
-      } else if (text === ">") {
-        if (currentPage < totalPages) {
-          currentPage++;
-          displayBuses(currentPage);
-          setupPagination();
-        }
-      } else if (text !== "...") {
+      if (link.id === "prev-btn" && currentPage > 1) {
+        currentPage--;
+      } else if (link.id === "next-btn" && currentPage < totalPages) {
+        currentPage++;
+      } else if (!isNaN(parseInt(text))) {
         currentPage = parseInt(text);
-        displayBuses(currentPage);
-        setupPagination();
       }
+      displayBuses(currentPage);
+      setupPagination();
     });
   });
 }
 
-// Khởi tạo trang
 displayBuses(currentPage);
 setupPagination();
 
-// menu
-
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("active");
+  document.getElementById("overlay").classList.toggle("active");
+}
