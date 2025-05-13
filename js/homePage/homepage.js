@@ -211,39 +211,28 @@ function validateForm() {
 
 // Hàm lưu chuyến đi
 function saveTrip() {
-  // Validate
-  if (!validateForm()) {
-      return; // ko lưu nếu không hợp lệ
+  const departure = document.getElementById('departure').value;
+  const destination = document.getElementById('destination').value;
+  const date = document.getElementById('departure-date').value.trim();
+
+  // Kiểm tra thông tin đầu vào
+  if (!departure || !destination || !date) {
+      Swal.fire({
+          icon: 'error',
+          title: 'Lỗi!',
+          text: 'Vui lòng điền đầy đủ thông tin tìm kiếm!'
+      });
+      return;
   }
 
-  let departureSelect = document.getElementById('departure');
-  let destinationSelect = document.getElementById('destination');
-  let dateInput = document.getElementById('departure-date');
-
-  let departure = departureSelect.options[departureSelect.selectedIndex].text;
-  let destination = destinationSelect.options[destinationSelect.selectedIndex].text;
-  let departureDate = dateInput.value;
-
-  // Lưu vào localStorage
-  let userTrips = JSON.parse(localStorage.getItem('userTrips')) || [];
-  let newTrip = {
+  // Lưu thông tin tìm kiếm vào localStorage
+  const searchInfo = {
       departure: departure,
       destination: destination,
-      departureDate: departureDate
+      date: date
   };
+  localStorage.setItem('lastSearch', JSON.stringify(searchInfo));
 
-  userTrips.push(newTrip);
-  localStorage.setItem('userTrips', JSON.stringify(userTrips));
-
-  // Hiển thị thông báo thành công trước khi chuyển trang
-  Swal.fire({
-      position: "top-end",
-      icon: "success",
-      title: "Thành công!",
-      showConfirmButton: false,
-      timer: 500
-  }).then(() => {
-      // Chuyển trang sau khi thông báo đóng
-      window.location.href = "../bookTicket/bookTiket.html";
-  });
+  // Chuyển hướng đến trang đặt vé
+  window.location.href = '../bookTicket/bookTiket.html';
 }
