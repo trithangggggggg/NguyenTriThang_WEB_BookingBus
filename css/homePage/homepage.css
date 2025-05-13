@@ -330,6 +330,18 @@
 .slider-btn.right {
     right: 0;
 }
+.bus-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: black; /* Set link color to black */
+  transition: transform 0.2s;
+  min-width: 200px;
+}
+.bus-card:hover {
+  transform: scale(1.05);
+}
 
 .route-card,
 .bus-card {
@@ -347,6 +359,7 @@
     height: 130px;
     object-fit: cover;
 }
+
 
 .card-text,
 .bus-text {
