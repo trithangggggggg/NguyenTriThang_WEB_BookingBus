@@ -1,0 +1,169 @@
+/* CSS cho nút Chọn xe */
+.bookTicket-select-btn {
+    background-color: #3b82f6; /* Màu xanh dương */
+    color: white;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.bookTicket-select-btn:hover {
+    background-color: #2563eb; /* Xanh đậm hơn khi hover */
+}
+
+.bookTicket-select-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); /* Viền xanh khi focus */
+}
+
+/* CSS cho form đăng ký vé xe khách */
+#bookingFormOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.3); /* Nền mờ */
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+#bookingForm {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Bóng nhẹ */
+    width: 100%;
+    max-width: 500px;
+    padding: 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Khoảng cách giữa các phần tử */
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #ee071e; /* Xám nhạt */
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.close-btn:hover {
+    color: #4b5563; /* Xám đậm hơn khi hover */
+}
+
+.close-btn:focus {
+    outline: none;
+}
+
+#tripInfo {
+    font-weight: 600;
+    color: #111827; /* Đen đậm */
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+#bookingForm label {
+    display: block;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+#bookingForm input,
+#bookingForm select {
+    width: 100%;
+    border: 1px solid #d1d5db; /* Viền xám nhạt */
+    border-radius: 4px;
+    padding: 8px 12px;
+    color: #6b7280; /* Xám đậm */
+    font-size: 14px;
+}
+
+#bookingForm input::placeholder,
+#bookingForm select:invalid {
+    color: #9ca3af; /* Xám nhạt cho placeholder */
+}
+
+#bookingForm input:focus,
+#bookingForm select:focus {
+    outline: none;
+    border-color: #3b82f6; /* Viền xanh khi focus */
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); /* Hiệu ứng focus */
+}
+
+#bookingForm .form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+#bookingForm button[type="submit"] {
+    background-color: #16a34a; /* Xanh lá */
+    color: white;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#bookingForm button[type="submit"]:hover {
+    background-color: #15803d; /* Xanh lá đậm hơn khi hover */
+}
+
+#bookingForm button[type="submit"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.5);
+}
+
+.cancel-btn {
+    background-color: #dc2626; /* Đỏ */
+    color: white;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cancel-btn:hover {
+    background-color: #b91c1c; /* Đỏ đậm hơn khi hover */
+}
+
+.cancel-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    #bookingForm {
+        padding: 16px;
+        max-width: 90%;
+    }
+
+    .bookTicket-select-btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    #bookingForm button[type="submit"],
+    .cancel-btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}
