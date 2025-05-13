@@ -1,120 +1,120 @@
 const stations = [
   {
     id: 1,
-    name: "Nhà xe Thanh Nhung",
-    address: "Trụ sở chính: 446 Xương Giang, P. Ngô Quyền, Tp. Bắc Giang, tỉnh Bắc Giang",
+    name: "Đặt vé xe tuyến Bến xe Ngã Tư Ga đi Bắc Giang",
+    address: "Bạn đang tìm kiếm một chuyến xe chất lượng cao từ Bến xe Ngã Tư...",
     image: "./img/1.png",
-    alt: "Bến xe"
+    alt: "Tuyến đường"
   },
   {
     id: 2,
-    name: "Nhà xe Xuân Quỳnh",
-    address: "Trụ sở chính: 38 Bùi Thị Xuân, P. Lê Thanh Nghị, Hải Phòng",
+    name: "Đặt vé xe tuyến Sài Gòn đi Rạch Giá – Kiên Giang",
+    address: "Bạn đang tìm kiếm phương tiện di chuyển thuận tiện và nhanh chóng giữa Sài Gòn và Kiên Giang",
     image: "./img/2.png",
-    alt: "Bến xe"
+    alt: "Tuyến đường"
   },
   {
     id: 3,
-    name: "Nhà xe Quang Giang (Quang Tuyến)",
-    address: "Trụ sở chính: 101 Nguyễn Trãi, P. Nguyễn Trãi, TP. Hà Giang, Hà Giang",
+    name: "Tuyến Sài Gòn đi Cam Ranh Khánh Hòa",
+    address: "Top 10 nhà xe tuyến Sài Gòn đi Cam Ranh Khánh Hòa được đánh giá...",
     image: "./img/3.png",
-    alt: "Bến xe"
+    alt: "Tuyến đường"
   },
   {
     id: 4,
-    name: "Nhà xe Văn Nam",
-    address: "Trụ sở chính: X. Phượng Vĩ, H. Cẩm Khê, Phú Thọ",
+    name: "Đặt vé xe Bình Thuận đi Cam Ranh – Khánh Hòa",
+    address: "Bạn đang tìm kiếm chuyến xe chất lượng trên tuyến đường Bình Thuận...",
     image: "./img/4.png",
-    alt: "Bến xe"
+    alt: "Tuyến đường"
   },
   {
     id: 5,
-    name: "Nhà xe Chí Tâm",
-    address: "Trụ sở chính: Thôn Tân Lập 4, X. Pơng Đrang, H. Krông Búk, Đắk Lắk",
+    name: "Top 8 nhà xe từ Bến xe Gia Lai đi Sài Gòn",
+    address: "Bạn đang tìm kiếm một chuyến xe chất lượng cao từ Bến xe Ngã Tư...",
     image: "./img/5.png",
-    alt: "Bến xe"
+    alt: "Tuyến đường"
   },
   {
     id: 6,
-    name: "Nhà xe Hồng Thịnh",
-    address: "Trụ sở chính: 62 Phạm Văn Đồng, Tổ 1, P. Hưng Thành, Tuyên Quang",
+    name: "Vé xe từ bến xe phía nam Buôn Ma Thuột đi Sài Gòn",
+    address: "Bạn đang tìm kiếm phương tiện di chuyển thuận tiện và nhanh chóng giữa Sài Gòn và Kiên Giang",
     image: "./img/6.png",
-    alt: "Bến xe"
+    alt: "Tuyến đường"
   },
   {
     id: 7,
-    name: "Nhà xe Bình Hà",
-    address: "Trụ sở chính: Quốc Lộ 21B, X. Hải Quang, H. Hải Hậu, Nam Định",
+    name: "Đặt vé xe tuyến Hà Nội đi Vân Đồn – Quảng Ninh ",
+    address: "Top 10 nhà xe tuyến Sài Gòn đi Cam Ranh Khánh Hòa được đánh giá...",
     image: "./img/7.png",
-    alt: "Bến xe"
+    alt: "Tuyến xe"
   },
   {
     id: 8,
-    name: "Nhà xe Khang Phát",
-    address: "Trụ sở chính: 238 Nguyễn Tất Thành, TT Krông Kmar, H. Krông Bông, Đắk Lắk",
+    name: "Đặt vé xe từ Vũng Tàu đi Sân bay Tân Sơn Nhất",
+    address: "Bạn đang tìm kiếm chuyến xe chất lượng trên tuyến đường Bình Thuận...",
     image: "./img/8.png",
-    alt: "Bến xe"
+    alt: "Tuyến xe"
   },
-  {
+    {
     id: 9,
-    name: "Nhà xe Minh Anh",
-    address: "Trụ sở chính: 123 Lê Lợi, TP. Huế, Thừa Thiên Huế",
+    name: "Đặt vé xe Nhà xe Minh Anh đi các tỉnh miền Trung",
+    address: "Trụ sở chính: 123 Lê Lợi, TP. Huế, Thừa Thiên Huế. Nhà xe Minh Anh chuyên các tuyến cố định đi các tỉnh miền Trung với chất lượng dịch vụ cao.",
     image: "./img/1.png",
     alt: "Bến xe"
   },
   {
     id: 10,
-    name: "Nhà xe Hoàng Long",
-    address: "Trụ sở chính: 456 Trần Phú, TP. Đà Nẵng",
+    name: "Đặt vé xe Nhà xe Hoàng Long đi các tuyến Bắc – Nam",
+    address: "Trụ sở chính: 456 Trần Phú, TP. Đà Nẵng. Hoàng Long là một trong những nhà xe uy tín chạy tuyến Bắc – Nam với nhiều chuyến mỗi ngày.",
     image: "./img/2.png",
     alt: "Bến xe"
   },
   {
     id: 11,
-    name: "Nhà xe Phúc Lộc",
-    address: "Trụ sở chính: 789 Nguyễn Huệ, TP. Quy Nhơn, Bình Định",
+    name: "Đặt vé xe Nhà xe Phúc Lộc đi Quy Nhơn – Sài Gòn",
+    address: "Trụ sở chính: 789 Nguyễn Huệ, TP. Quy Nhơn, Bình Định. Nhà xe Phúc Lộc phục vụ hành khách tuyến đường Quy Nhơn – TP. HCM với tiện nghi hiện đại.",
     image: "./img/3.png",
     alt: "Bến xe"
   },
   {
     id: 12,
-    name: "Nhà xe Thiên Phú",
-    address: "Trụ sở chính: 101 Phạm Ngũ Lão, TP. Nha Trang, Khánh Hòa",
+    name: "Đặt vé xe Nhà xe Thiên Phú tuyến Nha Trang – Đà Lạt",
+    address: "Trụ sở chính: 101 Phạm Ngũ Lão, TP. Nha Trang, Khánh Hòa. Thiên Phú chuyên tuyến đường Nha Trang đi Đà Lạt và ngược lại với thời gian linh hoạt.",
     image: "./img/4.png",
     alt: "Bến xe"
   },
   {
     id: 13,
-    name: "Nhà xe Nam Phát",
-    address: "Trụ sở chính: 321 Lý Thường Kiệt, TP. Vũng Tàu",
+    name: "Đặt vé xe Nhà xe Nam Phát đi Vũng Tàu – TP.HCM",
+    address: "Trụ sở chính: 321 Lý Thường Kiệt, TP. Vũng Tàu. Nhà xe Nam Phát mang đến trải nghiệm thoải mái cho tuyến Vũng Tàu – TP. HCM.",
     image: "./img/5.png",
     alt: "Bến xe"
   },
   {
     id: 14,
-    name: "Nhà xe Hương Giang",
-    address: "Trụ sở chính: 654 Nguyễn Văn Cừ, TP. Cần Thơ",
+    name: "Đặt vé xe Nhà xe Hương Giang tuyến Cần Thơ – Sài Gòn",
+    address: "Trụ sở chính: 654 Nguyễn Văn Cừ, TP. Cần Thơ. Hương Giang phục vụ hành khách với nhiều chuyến mỗi ngày từ Cần Thơ đến TP. HCM.",
     image: "./img/6.png",
     alt: "Bến xe"
   },
   {
     id: 15,
-    name: "Nhà xe Tâm An",
-    address: "Trụ sở chính: 987 Hai Bà Trưng, TP. Đà Lạt, Lâm Đồng",
+    name: "Đặt vé xe Nhà xe Tâm An đi Đà Lạt – Nha Trang",
+    address: "Trụ sở chính: 987 Hai Bà Trưng, TP. Đà Lạt, Lâm Đồng. Nhà xe Tâm An cung cấp dịch vụ xe giường nằm chất lượng trên tuyến Đà Lạt – Nha Trang.",
     image: "./img/7.png",
     alt: "Bến xe"
   },
   {
     id: 16,
-    name: "Nhà xe Việt Hùng",
-    address: "Trụ sở chính: 147 Hùng Vương, TP. Pleiku, Gia Lai",
+    name: "Đặt vé xe Nhà xe Việt Hùng tuyến Gia Lai – TP. HCM",
+    address: "Trụ sở chính: 147 Hùng Vương, TP. Pleiku, Gia Lai. Việt Hùng là lựa chọn uy tín cho hành khách đi lại giữa Pleiku và Sài Gòn.",
     image: "./img/8.png",
     alt: "Bến xe"
   },
   {
     id: 17,
-    name: "Nhà xe Quang Minh",
-    address: "Trụ sở chính: 258 Lê Duẩn, TP. Vinh",
+    name: "Đặt vé xe Nhà xe Quang Minh đi TP. Vinh – Hà Nội",
+    address: "Trụ sở chính: 258 Lê Duẩn, TP. Vinh. Nhà xe Quang Minh cung cấp dịch vụ xe giường nằm cao cấp trên tuyến Vinh – Hà Nội.",
     image: "./img/1.png",
     alt: "Bến xe"
   }
