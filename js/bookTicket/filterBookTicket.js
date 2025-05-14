@@ -67,7 +67,6 @@ function displayTrips(trips) {
     tripsContainer.innerHTML = trips.map(trip => createTripCard(trip)).join('');
 }
 
-// Tạo card chuyến xe
 function createTripCard(trip) {
     const [departure, destination] = trip.route.split(' - ').map(s => s.trim());
     const [date, time] = trip.departureTime.split(' ');
@@ -76,7 +75,8 @@ function createTripCard(trip) {
     const arrivalTime = departureDateTime.toTimeString().slice(0, 5);
     const [y, m, d] = date.split('-');
     const formattedDate = `${d}-${m}-${y}`;
-
+// Chuyển đổi departureTime thành định dạng HH:MM dd/mm/yyyy cho phí hủy
+const departureDateFormatted = `${time} ${d}/${m}/${y}`;    
     return `
         <div class="trip-card" data-trip-id="${trip.tripId}">
             <div class="contact">
@@ -145,20 +145,28 @@ function createTripCard(trip) {
                         </tr>
                         <tr>
                             <td>Sau khi đặt</td>
-                            <td>06:45 25/11/2024</td>
+                             <td>${departureDateFormatted}</td>
                             <td>0%</td>
                         </tr>
                         <tr>
-                            <td>06:45 25/11/2024</td>
+                             <td>${departureDateFormatted}</td>
                             <td>Giờ khởi hành</td>
                             <td>100%</td>
                         </tr>
                     </table>
+                    <br>
+                    <hr>
+                    <br>
+                    <b>Chú ý:</b>
+                     <p>Phí hủy sẽ được tính trên giá gốc, không giảm trừ khuyến mãi <br>
+                     hoặc giảm giá; đồng thời không vướt quá số tiền quý khách đã <br>
+                     thanh toán.</p>
                 </div>
             </div>
         </div>
     `;
 }
+
 
 // Hiển thị thông báo không tìm thấy kết quả
 function displayNoResults() {
