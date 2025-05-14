@@ -76,6 +76,85 @@ function showTab(btn, tabName) {
     container.querySelector("." + tabName).style.display = "block";
 }
 
+// Hàm hiển thị thông tin tuyến đường ở cả phần trên (info) và dưới (softOfRoute)
+function renderRouteInfo(tripData) {
+    // Hiển thị tuyến đường ở phần trên form
+    let infoDiv = document.querySelector('.info');
+    if (infoDiv) {
+        infoDiv.innerHTML = `
+            <span class="goTo">
+                <span>${tripData.departure || ''}</span>
+                <span class="to">Đến</span>
+                <span>${tripData.destination || ''}</span>
+            </span>
+        `;
+    }
+    // Hiển thị tuyến đường ở phần dưới form (giữ lại các nút sắp xếp nếu có)
+    let softDiv = document.querySelector('.softOfRoute');
+    if (softDiv) {
+        let sortButtons = softDiv.querySelector('.timeAndPrice'); // Lấy các nút sắp xếp nếu có
+        let sortHTML = sortButtons ? sortButtons.outerHTML : '';
+        softDiv.innerHTML = `<span>Tuyến đường: ${tripData.departure || ''} - ${tripData.destination || ''}</span>${sortHTML}`;
+    }
+}
+
+function updateSelectValues(tripData) {
+    if (!tripData) return;
+
+    let elements = {
+        departure: document.getElementById('departure'),
+        destination: document.getElementById('destination'),
+        date: document.getElementById('departure-date')
+    };
+
+    for (let key in elements) {
+        if (tripData[key]) {
+            if (key === 'date') {
+                elements[key].value = tripData.departureDate;
+            } else {
+                let options = elements[key].options;
+                for (let i = 0; i < options.length; i++) {
+                    if (options[i].text === tripData[key]) {
+                        elements[key].selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Kiểm tra tính hợp lệ của form
+function validateForm() {
+    let departure = document.getElementById('departure').value;
+    let destination = document.getElementById('destination').value;
+    let departureDate = document.getElementById('departure-date').value;
+
+    // Danh sách các điều kiện cần kiểm tra
+    let validations = [
+        { condition: departure === "Chọn điểm đi" || departure === "Chọn điểm khởi hành", message: 'Vui lòng chọn điểm khởi hành.' },
+        { condition: destination === "Chọn điểm đến", message: 'Vui lòng chọn điểm đến.' },
+        { condition: departure === destination, message: 'Điểm khởi hành và điểm đến không được trùng nhau.' },
+        { condition: !departureDate, message: 'Vui lòng chọn ngày khởi hành.' }
+    ];
+
+    // Kiểm tra từng điều kiện
+    for (let validation of validations) {
+        if (validation.condition) {
+            Swal.fire({
+                position: "top-end",
+                icon: "error",
+                title: "Lỗi!",
+                text: validation.message,
+                showConfirmButton: false,
+                timer: 500
+            });
+            return false;
+        }
+    }
+    return true;
+}
+
 // Tạo card chuyến xe
 function createTripCard(trip) {
     const [departure, destination] = trip.route.split(' - ').map(s => s.trim());
@@ -171,22 +250,63 @@ function createTripCard(trip) {
 
 // Khởi tạo khi trang load xong
 document.addEventListener("DOMContentLoaded", function () {
-    // Khởi tạo date picker
-    flatpickr("#departure-date", {
-        locale: "vn",
-        dateFormat: "d-m-Y",
-        minDate: "today"
-    });
-
-    // Load lịch sử tìm kiếm
-    let userTrips = JSON.parse(localStorage.getItem("userTrips")) || [];
-    let latestTrip = userTrips[userTrips.length - 1];
-
-    if (latestTrip) {
-        updateRouteDisplay(latestTrip);
-        updateSelectValues(latestTrip);
+    console.log('== DOMContentLoaded fired ==');
+    try {
+        flatpickr("#departure-date", {
+            locale: "vn",
+            dateFormat: "d-m-Y",
+            minDate: "today"
+        });
+        console.log('flatpickr initialized');
+    } catch (e) {
+        console.error('flatpickr error:', e);
     }
 
-    // Thêm sự kiện tìm kiếm
-    document.querySelector(".search-btn").addEventListener("click", saveTrip);
+    let lastSearch = JSON.parse(localStorage.getItem("lastSearch"));
+    let userTrips = JSON.parse(localStorage.getItem("userTrips")) || [];
+    let latestTrip = userTrips[userTrips.length - 1];
+    let tripData = lastSearch || latestTrip;
+
+    if (tripData && tripData.departure && tripData.destination) {
+        renderRouteInfo(tripData);
+        updateSelectValues(tripData);
+    }
+
+    try {
+        document.querySelector(".search-btn").addEventListener("click", saveTrip);
+        console.log('search-btn event attached');
+    } catch (e) {
+        console.error('search-btn event error:', e);
+    }
+
+    // Lắng nghe thay đổi trên các trường form để cập nhật tuyến đường ngay lập tức
+    ['departure', 'destination', 'departure-date'].forEach(function(id) {
+        let el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('change', function() {
+                // Lấy giá trị mới
+                let departure = document.getElementById('departure').options[document.getElementById('departure').selectedIndex].text.trim();
+                let destination = document.getElementById('destination').options[document.getElementById('destination').selectedIndex].text.trim();
+                let departureDate = document.getElementById('departure-date').value.trim();
+
+                // Tạo object chuyến đi mới
+                let newTrip = {
+                    departure: departure,
+                    destination: destination,
+                    departureDate: departureDate
+                };
+
+                // Lưu vào lastSearch
+                localStorage.setItem('lastSearch', JSON.stringify(newTrip));
+
+                // Cập nhật userTrips (nếu muốn lưu lịch sử)
+                let userTrips = JSON.parse(localStorage.getItem('userTrips')) || [];
+                userTrips.push(newTrip);
+                localStorage.setItem('userTrips', JSON.stringify(userTrips));
+
+                // Render lại info và softOfRoute
+                renderRouteInfo(newTrip);
+            });
+        }
+    });
 });
