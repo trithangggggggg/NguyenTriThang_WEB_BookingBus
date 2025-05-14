@@ -4,7 +4,7 @@ const initialTrips = [
         busId: '29B-12345',
         busCompany: 'Nhà xe Hạnh Phúc',
         route: 'Hà Nội - Hải Phòng',
-        departureTime: '2025-05-13 08:00',
+        departureTime: '2025-05-10 08:00',
         seats: 29,
         price: '150,000₫',
         status: 'running'
@@ -13,8 +13,8 @@ const initialTrips = [
         tripId: 'CX002',
         busId: '29B-54321',
         busCompany: 'Nhà xe Tế Tiêu',
-        route: 'Hương Sơn - Mỹ Đình',
-        departureTime: '2025-05-13 14:30',
+        route: 'Hà Nội - Hải Phòng',
+        departureTime: '2025-05-20 14:30',
         seats: 16,
         price: '120,000₫',
         status: 'upcoming'
@@ -27,7 +27,7 @@ const initialBuses = [
         busCompany: 'Nhà xe Hạnh Phúc',
         type: '29 chỗ',
         seats: 29,
-        driver: 'Nguyễn Văn A',
+        driver: 'Nguyễn Văn Ánh',
         status: 'active'
     },
     {
@@ -35,7 +35,7 @@ const initialBuses = [
         busCompany: 'Nhà xe Tế Tiêu',
         type: '16 chỗ',
         seats: 16,
-        driver: 'Trần Thị B',
+        driver: 'Phạm Quốc Lộc',
         status: 'maintenance'
     }
 ];
@@ -95,7 +95,7 @@ const initialCustomers = [
 const initialUsers = [
     {
         email: "user@gmail.com",
-        password: "000001",
+        password: "010101",
         userId: 1746694387912,
         userName: "User",
     }
