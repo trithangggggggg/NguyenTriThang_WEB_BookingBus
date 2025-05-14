@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="../../css/infomationUser.css">
     <link rel="stylesheet" href="../../css/offcanvas-menu.css">
     <link rel="stylesheet" href="../../css/bookTicket/filterBookTicket.css">
+    <link rel="stylesheet" href="../../css/bookTicket/bookForm.css">
 </head>
 
 <body>
@@ -454,30 +455,47 @@
         </div>
     </div>
 
-
-    <div id="bookingFormOverlay" style="display: none;">
+   
+<div id="bookingFormOverlay">
         <form id="bookingForm">
             <p id="tripInfo"></p>
-            <select id="seatNumber" name="seatNumber"></select>
-            <input type="text" name="fullName" placeholder="Họ và tên">
-            <input type="tel" name="phone" placeholder="Số điện thoại">
-            <input type="text" name="idCard" placeholder="CMND/CCCD">
-            <select name="paymentMethod">
-                <option value="">Chọn phương thức thanh toán</option>
-                <option value="cash">Tiền mặt</option>
-                <option value="card">Thẻ ngân hàng</option>
-            </select>
-            <button type="submit">Xác nhận</button>
-            <button type="button" class="close-btn">x</button>
-            <button type="button" class="cancel-btn">Hủy</button>
+            <div class="form-field">
+                <label>Chọn ghế</label>
+                <div class="seat-selection"></div>
+            </div>
+            <div class="form-field">
+                <label for="fullName">Họ và tên</label>
+                <input type="text" name="fullName" id="fullName" placeholder="Họ và tên">
+            </div>
+            <div class="form-field">
+                <label for="phone">Số điện thoại</label>
+                <input type="tel" name="phone" id="phone" placeholder="Số điện thoại">
+            </div>
+            <div class="form-field">
+                <label for="paymentMethod">Phương thức thanh toán</label>
+                <select name="paymentMethod" id="paymentMethod">
+                    <option value="">Chọn phương thức thanh toán</option>
+                    <option value="cash">Tiền mặt</option>
+                    <option value="card">Thẻ ngân hàng</option>
+                </select>
+            </div>
+            <div class="form-buttons">
+                <button type="submit" class="confirm-btn" disabled>Xác nhận</button>
+                <button type="button" class="cancel-btn">Hủy</button>
+                <button type="button" class="close-btn">×</button>
+            </div>
         </form>
     </div>
+    <div id="snackbar"></div>
+
+
     <script src="../../js/bookTicket/bookTicker.js"></script>
     <script src="../../js/auth_managerUser/data.js"></script>
     <script src="../../js/homePage/homepage.js"></script>
     <script src="../../js/homePage/informationUser.js"></script>
     <script src="../../js/bookTicket/filterBookTicket.js"></script>
     <script src="../../js/bookTicket/init.js"></script>
+    <script src="../../js/bookTicket/form.js"></script>
 </body>
 
 </html>
