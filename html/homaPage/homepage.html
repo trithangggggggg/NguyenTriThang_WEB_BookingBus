@@ -1,907 +1,756 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="../../css/homePage/homepage.css" />
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css"
-    />
-    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-    <link rel="stylesheet" href="../../css/infomationUser.css" />
-    <link rel="stylesheet" href="../../css/offcanvas-menu.css" />
-  </head>
 
-  <body>
-    <div class="top-bar">
-      <div class="container">
-        <span
-          ><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn
-          Quốc</span
-        >
-        <div class="contact-info">
-          <span
-            ><i class="fa-solid fa-square-envelope"></i>
-            info.vivutoday@gmail.com</span
-          >
-          <span>|</span>
-          <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/homePage/homepage.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <link rel="stylesheet" href="../../css/infomationUser.css" />
+  <link rel="stylesheet" href="../../css/offcanvas-menu.css" />
+</head>
 
-        <div class="auth-buttons">
-          <button class="login-btn" onclick="loginAccount()" id="login-btn">
-            Đăng Nhập
-          </button>
-
-          <div id="user-container" class="user-container" style="display: none">
-            <button class="user-icon" id="user-icon">
-              <i class="fa-solid fa-user"></i>
-            </button>
-            <span id="currentUser"></span>
-            <div class="dropdown-menu" id="dropdown-menu">
-              <a href="#" onclick="intruction()"
-                ><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a
-              >
-              <a href="#" class="logout" id="logout-btn"
-                ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
-              >
-            </div>
-          </div>
-        </div>
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <span><i class="fa-solid fa-bus-simple"></i> Hệ thống Đặt Vé Xe Toàn
+        Quốc</span>
+      <div class="contact-info">
+        <span><i class="fa-solid fa-square-envelope"></i>
+          info.vivutoday@gmail.com</span>
+        <span>|</span>
+        <span><i class="fa-solid fa-phone"></i> 1900 0152</span>
       </div>
-    </div>
 
-    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-
-    <div class="nav-menu" id="navMenu"></div>
-
-    <div class="offcanvas-menu" id="menu">
-      <div class="menu-header">
-        <input type="text" placeholder="Tìm kiếm" />
-        <span class="search-icon"
-          ><i class="fa-solid fa-magnifying-glass"></i
-        ></span>
-      </div>
-      <ul class="menu-list">
-        <li><a href="../homaPage/homepage.html">Trang chủ</a></li>
-        <li><a href="../contruction/contruction.html">Giới thiệu</a></li>
-        <li><a href="../busOperator/busOperator.html">Thông tin nhà xe</a></li>
-        <li><a href="../busStations/busStations.html">Bến xe</a></li>
-        <li><a href="../routeBus/route.html">Tuyến đường</a></li>
-        <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
-      </ul>
       <div class="auth-buttons">
-        <button
-          class="login-btn"
-          onclick="loginAccount()"
-          id="login-btn-mobile"
-        >
+        <button class="login-btn" onclick="loginAccount()" id="login-btn">
           Đăng Nhập
         </button>
-        <div
-          id="user-container-mobile"
-          class="user-container"
-          style="display: none"
-        >
-          <button class="user-icon" id="user-icon-mobile">
+
+        <div id="user-container" class="user-container" style="display: none">
+          <button class="user-icon" id="user-icon">
             <i class="fa-solid fa-user"></i>
           </button>
-          <span id="currentUser-mobile"></span>
-          <div class="dropdown-menu" id="dropdown-menu-mobile">
-            <a href="#" onclick="intruction()"
-              ><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a
-            >
-            <a href="#" class="logout" id="logout-btn-mobile"
-              ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
-            >
+          <span id="currentUser"></span>
+          <div class="dropdown-menu" id="dropdown-menu">
+            <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
+            <a href="#" class="logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
 
-    <div class="main-header">
-      <div class="container">
-        <div class="logo">
-          <a href="../../html/homaPage/homepage.html"
-            ><img src="./images/logo.svg" alt="logo"
-          /></a>
-        </div>
-        <div class="nav-menu">
-          <a href="../homaPage/homepage.html" class="active">TRANG CHỦ</a>
-          <a href="../contruction/contruction.html">GIỚI THIỆU</a>
-          <a href="../busOperator/busOperator.html">THÔNG TIN NHÀ XE</a>
-          <a href="../busStations/busStations.html">BẾN XE</a>
-          <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
-          <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
-        </div>
-        <div class="search-box">
-          <button class="search-btn">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </button>
+  <div class="nav-menu" id="navMenu"></div>
+
+  <div class="offcanvas-menu" id="menu">
+    <div class="menu-header">
+      <input type="text" placeholder="Tìm kiếm" />
+      <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+    </div>
+    <ul class="menu-list">
+      <li><a href="../homaPage/homepage.html">Trang chủ</a></li>
+      <li><a href="../contruction/contruction.html">Giới thiệu</a></li>
+      <li><a href="../busOperator/busOperator.html">Thông tin nhà xe</a></li>
+      <li><a href="../busStations/busStations.html">Bến xe</a></li>
+      <li><a href="../routeBus/route.html">Tuyến đường</a></li>
+      <li><a href="../checkIn/checkln.html">Kiểm tra vé</a></li>
+    </ul>
+    <div class="auth-buttons">
+      <button class="login-btn" onclick="loginAccount()" id="login-btn-mobile">
+        Đăng Nhập
+      </button>
+      <div id="user-container-mobile" class="user-container" style="display: none">
+        <button class="user-icon" id="user-icon-mobile">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <span id="currentUser-mobile"></span>
+        <div class="dropdown-menu" id="dropdown-menu-mobile">
+          <a href="#" onclick="intruction()"><i class="fa-solid fa-circle-info"></i> Thông tin tài khoản</a>
+          <a href="#" class="logout" id="logout-btn-mobile"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
         </div>
       </div>
     </div>
-    <div class="hero-section">
-      <img
-        src="./images/advertisement.png"
-        alt="Banner Vivu Today"
-        class="bg-banner"
-      />
-      <div class="form-background">
-        <div class="form-wrapper">
-          <div class="form-group">
-            <div class="form-box">
-              <div class="form-card">
-                <label>Điểm Khởi Hành</label>
-                <select id="departure">
-                  <option disabled selected>
-                    <strong>Chọn điểm khởi hành</strong>
-                  </option>
-                  <option disabled selected>Chọn điểm đi</option>
-                  <option>An Giang</option>
-                  <option>Bà Rịa - Vũng Tàu</option>
-                  <option>Bắc Giang</option>
-                  <option>Bắc Kạn</option>
-                  <option>Bạc Liêu</option>
-                  <option>Bắc Ninh</option>
-                  <option>Bến Tre</option>
-                  <option>Bình Định</option>
-                  <option>Bình Dương</option>
-                  <option>Bình Phước</option>
-                  <option>Bình Thuận</option>
-                  <option>Cà Mau</option>
-                  <option>Cần Thơ</option>
-                  <option>Cao Bằng</option>
-                  <option>Đà Nẵng</option>
-                  <option>Đắk Lắk</option>
-                  <option>Đắk Nông</option>
-                  <option>Điện Biên</option>
-                  <option>Đồng Nai</option>
-                  <option>Đồng Tháp</option>
-                  <option>Gia Lai</option>
-                  <option>Hà Giang</option>
-                  <option>Hà Nam</option>
-                  <option>Hà Nội</option>
-                  <option>Hà Tĩnh</option>
-                  <option>Hải Dương</option>
-                  <option>Hải Phòng</option>
-                  <option>Hậu Giang</option>
-                  <option>Hòa Bình</option>
-                  <option>Hưng Yên</option>
-                  <option>Khánh Hòa</option>
-                  <option>Kiên Giang</option>
-                  <option>Kon Tum</option>
-                  <option>Lai Châu</option>
-                  <option>Lâm Đồng</option>
-                  <option>Lạng Sơn</option>
-                  <option>Lào Cai</option>
-                  <option>Long An</option>
-                  <option>Nam Định</option>
-                  <option>Nghệ An</option>
-                  <option>Ninh Bình</option>
-                  <option>Ninh Thuận</option>
-                  <option>Phú Thọ</option>
-                  <option>Phú Yên</option>
-                  <option>Quảng Bình</option>
-                  <option>Quảng Nam</option>
-                  <option>Quảng Ngãi</option>
-                  <option>Quảng Ninh</option>
-                  <option>Quảng Trị</option>
-                  <option>Sóc Trăng</option>
-                  <option>Sơn La</option>
-                  <option>Tây Ninh</option>
-                  <option>Thái Bình</option>
-                  <option>Thái Nguyên</option>
-                  <option>Thanh Hóa</option>
-                  <option>Thừa Thiên Huế</option>
-                  <option>Tiền Giang</option>
-                  <option>TP. Hồ Chí Minh</option>
-                  <option>Trà Vinh</option>
-                  <option>Tuyên Quang</option>
-                  <option>Vĩnh Long</option>
-                  <option>Vĩnh Phúc</option>
-                  <option>Yên Bái</option>
-                </select>
-              </div>
-            </div>
+  </div>
 
-            <div class="form-box">
-              <div class="form-card">
-                <label>Điểm Đến</label>
-                <select id="destination">
-                  <option disabled selected>Chọn điểm đến</option>
-                  <option>An Giang</option>
-                  <option>Bà Rịa - Vũng Tàu</option>
-                  <option>Bắc Giang</option>
-                  <option>Bắc Kạn</option>
-                  <option>Bạc Liêu</option>
-                  <option>Bắc Ninh</option>
-                  <option>Bến Tre</option>
-                  <option>Bình Định</option>
-                  <option>Bình Dương</option>
-                  <option>Bình Phước</option>
-                  <option>Bình Thuận</option>
-                  <option>Cà Mau</option>
-                  <option>Cần Thơ</option>
-                  <option>Cao Bằng</option>
-                  <option>Đà Nẵng</option>
-                  <option>Đắk Lắk</option>
-                  <option>Đắk Nông</option>
-                  <option>Điện Biên</option>
-                  <option>Đồng Nai</option>
-                  <option>Đồng Tháp</option>
-                  <option>Gia Lai</option>
-                  <option>Hà Giang</option>
-                  <option>Hà Nam</option>
-                  <option>Hà Nội</option>
-                  <option>Hà Tĩnh</option>
-                  <option>Hải Dương</option>
-                  <option>Hải Phòng</option>
-                  <option>Hậu Giang</option>
-                  <option>Hòa Bình</option>
-                  <option>Hưng Yên</option>
-                  <option>Khánh Hòa</option>
-                  <option>Kiên Giang</option>
-                  <option>Kon Tum</option>
-                  <option>Lai Châu</option>
-                  <option>Lâm Đồng</option>
-                  <option>Lạng Sơn</option>
-                  <option>Lào Cai</option>
-                  <option>Long An</option>
-                  <option>Nam Định</option>
-                  <option>Nghệ An</option>
-                  <option>Ninh Bình</option>
-                  <option>Ninh Thuận</option>
-                  <option>Phú Thọ</option>
-                  <option>Phú Yên</option>
-                  <option>Quảng Bình</option>
-                  <option>Quảng Nam</option>
-                  <option>Quảng Ngãi</option>
-                  <option>Quảng Ninh</option>
-                  <option>Quảng Trị</option>
-                  <option>Sóc Trăng</option>
-                  <option>Sơn La</option>
-                  <option>Tây Ninh</option>
-                  <option>Thái Bình</option>
-                  <option>Thái Nguyên</option>
-                  <option>Thanh Hóa</option>
-                  <option>Thừa Thiên Huế</option>
-                  <option>Tiền Giang</option>
-                  <option>TP. Hồ Chí Minh</option>
-                  <option>Trà Vinh</option>
-                  <option>Tuyên Quang</option>
-                  <option>Vĩnh Long</option>
-                  <option>Vĩnh Phúc</option>
-                  <option>Yên Bái</option>
-                </select>
-              </div>
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <div class="main-header">
+    <div class="container">
+      <div class="logo">
+        <a href="../../html/homaPage/homepage.html"><img src="./images/logo.svg" alt="logo" /></a>
+      </div>
+      <div class="nav-menu">
+        <a href="../homaPage/homepage.html" class="active">TRANG CHỦ</a>
+        <a href="../contruction/contruction.html">GIỚI THIỆU</a>
+        <a href="../busOperator/busOperator.html">THÔNG TIN NHÀ XE</a>
+        <a href="../busStations/busStations.html">BẾN XE</a>
+        <a href="../routeBus/route.html">TUYẾN ĐƯỜNG</a>
+        <a href="../checkIn/checkln.html">KIỂM TRA VÉ</a>
+      </div>
+      <div class="search-box">
+        <button class="search-btn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-section">
+    <img src="./images/advertisement.png" alt="Banner Vivu Today" class="bg-banner" />
+    <div class="form-background">
+      <div class="form-wrapper">
+        <div class="form-group">
+          <div class="form-box">
+            <div class="form-card">
+              <label>Điểm Khởi Hành</label>
+              <select id="departure">
+                <option disabled selected>
+                  <strong>Chọn điểm khởi hành</strong>
+                </option>
+                <option disabled selected>Chọn điểm đi</option>
+                <option>An Giang</option>
+                <option>Bà Rịa - Vũng Tàu</option>
+                <option>Bắc Giang</option>
+                <option>Bắc Kạn</option>
+                <option>Bạc Liêu</option>
+                <option>Bắc Ninh</option>
+                <option>Bến Tre</option>
+                <option>Bình Định</option>
+                <option>Bình Dương</option>
+                <option>Bình Phước</option>
+                <option>Bình Thuận</option>
+                <option>Cà Mau</option>
+                <option>Cần Thơ</option>
+                <option>Cao Bằng</option>
+                <option>Đà Nẵng</option>
+                <option>Đắk Lắk</option>
+                <option>Đắk Nông</option>
+                <option>Điện Biên</option>
+                <option>Đồng Nai</option>
+                <option>Đồng Tháp</option>
+                <option>Gia Lai</option>
+                <option>Hà Giang</option>
+                <option>Hà Nam</option>
+                <option>Hà Nội</option>
+                <option>Hà Tĩnh</option>
+                <option>Hải Dương</option>
+                <option>Hải Phòng</option>
+                <option>Hậu Giang</option>
+                <option>Hòa Bình</option>
+                <option>Hưng Yên</option>
+                <option>Khánh Hòa</option>
+                <option>Kiên Giang</option>
+                <option>Kon Tum</option>
+                <option>Lai Châu</option>
+                <option>Lâm Đồng</option>
+                <option>Lạng Sơn</option>
+                <option>Lào Cai</option>
+                <option>Long An</option>
+                <option>Nam Định</option>
+                <option>Nghệ An</option>
+                <option>Ninh Bình</option>
+                <option>Ninh Thuận</option>
+                <option>Phú Thọ</option>
+                <option>Phú Yên</option>
+                <option>Quảng Bình</option>
+                <option>Quảng Nam</option>
+                <option>Quảng Ngãi</option>
+                <option>Quảng Ninh</option>
+                <option>Quảng Trị</option>
+                <option>Sóc Trăng</option>
+                <option>Sơn La</option>
+                <option>Tây Ninh</option>
+                <option>Thái Bình</option>
+                <option>Thái Nguyên</option>
+                <option>Thanh Hóa</option>
+                <option>Thừa Thiên Huế</option>
+                <option>Tiền Giang</option>
+                <option>TP. Hồ Chí Minh</option>
+                <option>Trà Vinh</option>
+                <option>Tuyên Quang</option>
+                <option>Vĩnh Long</option>
+                <option>Vĩnh Phúc</option>
+                <option>Yên Bái</option>
+              </select>
             </div>
-            <div class="form-box">
-              <div class="form-card">
-                <label for="departure-date">Ngày Khởi Hành</label>
-                <input
-                  type="text"
-                  id="departure-date"
-                  placeholder="Chọn ngày khởi hành"
-                />
-              </div>
+          </div>
+
+          <div class="form-box">
+            <div class="form-card">
+              <label>Điểm Đến</label>
+              <select id="destination">
+                <option disabled selected>Chọn điểm đến</option>
+                <option>An Giang</option>
+                <option>Bà Rịa - Vũng Tàu</option>
+                <option>Bắc Giang</option>
+                <option>Bắc Kạn</option>
+                <option>Bạc Liêu</option>
+                <option>Bắc Ninh</option>
+                <option>Bến Tre</option>
+                <option>Bình Định</option>
+                <option>Bình Dương</option>
+                <option>Bình Phước</option>
+                <option>Bình Thuận</option>
+                <option>Cà Mau</option>
+                <option>Cần Thơ</option>
+                <option>Cao Bằng</option>
+                <option>Đà Nẵng</option>
+                <option>Đắk Lắk</option>
+                <option>Đắk Nông</option>
+                <option>Điện Biên</option>
+                <option>Đồng Nai</option>
+                <option>Đồng Tháp</option>
+                <option>Gia Lai</option>
+                <option>Hà Giang</option>
+                <option>Hà Nam</option>
+                <option>Hà Nội</option>
+                <option>Hà Tĩnh</option>
+                <option>Hải Dương</option>
+                <option>Hải Phòng</option>
+                <option>Hậu Giang</option>
+                <option>Hòa Bình</option>
+                <option>Hưng Yên</option>
+                <option>Khánh Hòa</option>
+                <option>Kiên Giang</option>
+                <option>Kon Tum</option>
+                <option>Lai Châu</option>
+                <option>Lâm Đồng</option>
+                <option>Lạng Sơn</option>
+                <option>Lào Cai</option>
+                <option>Long An</option>
+                <option>Nam Định</option>
+                <option>Nghệ An</option>
+                <option>Ninh Bình</option>
+                <option>Ninh Thuận</option>
+                <option>Phú Thọ</option>
+                <option>Phú Yên</option>
+                <option>Quảng Bình</option>
+                <option>Quảng Nam</option>
+                <option>Quảng Ngãi</option>
+                <option>Quảng Ninh</option>
+                <option>Quảng Trị</option>
+                <option>Sóc Trăng</option>
+                <option>Sơn La</option>
+                <option>Tây Ninh</option>
+                <option>Thái Bình</option>
+                <option>Thái Nguyên</option>
+                <option>Thanh Hóa</option>
+                <option>Thừa Thiên Huế</option>
+                <option>Tiền Giang</option>
+                <option>TP. Hồ Chí Minh</option>
+                <option>Trà Vinh</option>
+                <option>Tuyên Quang</option>
+                <option>Vĩnh Long</option>
+                <option>Vĩnh Phúc</option>
+                <option>Yên Bái</option>
+              </select>
             </div>
-            <div class="form-box">
-              <button class="search-btn" onclick="saveTrip()">
-                <i class="fa-solid fa-magnifying-glass"></i> TÌM CHUYẾN XE
-              </button>
+          </div>
+          <div class="form-box">
+            <div class="form-card">
+              <label for="departure-date">Ngày Khởi Hành</label>
+              <input type="text" id="departure-date" placeholder="Chọn ngày khởi hành" />
             </div>
+          </div>
+          <div class="form-box">
+            <button class="search-btn" onclick="saveTrip()">
+              <i class="fa-solid fa-magnifying-glass"></i> TÌM CHUYẾN XE
+            </button>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <div class="section-wrapper">
-      <div class="section-header">
-        <div class="section-title"><span></span>Tuyến Đường Phổ Biến</div>
-      </div>
-      <div class="slider-container">
-        <button
-          class="slider-btn left"
-          onclick="scrollSlider('route-slider', -1)"
-        >
-          <i class="fas fa-arrow-circle-left"></i>
-        </button>
-        <div class="slider" id="route-slider">
-          <div class="route-card">
-            <img
-              src="./images/tuyen-sai-gon-vung-tau.webp.jpg"
-              alt="Sài Gòn - Vũng Tàu"
-            />
-            <div class="card-text">
-              <h3>Sài Gòn - Vũng Tàu</h3>
-              <p>150.000đ</p>
-            </div>
-          </div>
-          <div class="route-card">
-            <img
-              src="./images/tuyen-sai-gon-mui-ne.webp.jpg"
-              alt="Sài Gòn - Mũi Né"
-            />
-            <div class="card-text">
-              <h3>Sài Gòn - Mũi Né</h3>
-              <p>180.000đ</p>
-            </div>
-          </div>
-          <div class="route-card">
-            <img
-              src="./images/tuyen-sai-gon-nha-trang.webp.jpg"
-              alt="Sài Gòn - Nha Trang"
-            />
-            <div class="card-text">
-              <h3>Sài Gòn - Nha Trang</h3>
-              <p>240.000đ</p>
-            </div>
-          </div>
-          <div class="route-card">
-            <img
-              src="./images/tuyen-nha-trang-da-lat.webp.jpg"
-              alt="Nha Trang - Đà Lạt"
-            />
-            <div class="card-text">
-              <h3>Nha Trang - Đà Lạt</h3>
-              <p>200.000đ</p>
-            </div>
-          </div>
-          <div class="route-card">
-            <img
-              src="./images/tuyen-binh-duong-can-tho.webp"
-              alt="Sài Gòn - Đà Lạt"
-            />
-            <div class="card-text">
-              <h3>Bình Dương - Cần thơ</h3>
-              <p>150.000đ</p>
-            </div>
-          </div>
-          <div class="route-card">
-            <img
-              src="./images/tuyen-sai-gon-binh-thuan.webp"
-              alt="Sài Gòn - Cần Thơ"
-            />
-            <div class="card-text">
-              <h3>Sài Gòn - Bình Thuận</h3>
-              <p>180.000đ</p>
-            </div>
-          </div>
-          <div class="route-card">
-            <img
-              src="./images/tuyen-sai-gon-binh-dinh.webp"
-              alt="Sài Gòn - Cần Thơ"
-            />
-            <div class="card-text">
-              <h3>Sài Gòn - Bình Định</h3>
-              <p>240.000đ</p>
-            </div>
-          </div>
-          <div class="route-card">
-            <img
-              src="./images/tuyen-da-nang-quy-nhon.webp"
-              alt="Sài Gòn - Cần Thơ"
-            />
-            <div class="card-text">
-              <h3>Đà Nẵng - Quy Nhơn</h3>
-              <p>200.000đ</p>
-            </div>
+  <div class="section-wrapper">
+    <div class="section-header">
+      <div class="section-title"><span></span>Tuyến Đường Phổ Biến</div>
+    </div>
+    <div class="slider-container">
+      <button class="slider-btn left" onclick="scrollSlider('route-slider', -1)">
+        <i class="fas fa-arrow-circle-left"></i>
+      </button>
+      <div class="slider" id="route-slider">
+        <div class="route-card">
+          <img src="./images/tuyen-sai-gon-vung-tau.webp.jpg" alt="Sài Gòn - Vũng Tàu" />
+          <div class="card-text">
+            <h3>Sài Gòn - Vũng Tàu</h3>
+            <p>150.000đ</p>
           </div>
         </div>
-        <button
-          class="slider-btn right"
-          onclick="scrollSlider('route-slider', 1)"
-        >
-          <i class="fas fa-arrow-circle-right"></i>
-        </button>
-      </div>
-    </div>
-
-    <div class="section-wrapper">
-      <div class="section-header">
-        <div class="section-title"><span></span>Ưu Đãi Nổi Bật</div>
-      </div>
-      <div class="slider-container">
-        <button
-          class="slider-btn left"
-          onclick="scrollSlider('promo-slider', -1)"
-        >
-          <i class="fas fa-arrow-circle-left"></i>
-        </button>
-        <div class="slider" id="promo-slider">
-          <div class="promo-banner">
-            <img
-              src="./images/banner-pc_1170x155-2.jpg.jpg"
-              alt="Ưu đãi khứ hồi"
-            />
-          </div>
-          <div class="promo-banner">
-            <img
-              src="https://s3-alpha-sig.figma.com/img/1b63/21e3/dacc97e6e9750c96402e8b907f13696c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=NXyzOMbfAOTODnZHMLO5HXP~18i2XbtUCDIRG7e5czPtQG4AiUxuRJVkfj9kD9BDfMRRHhlgK3MzPxRCvlN~4bODL87HjePfkau1~8kPYHtvbj9pQq-ArM2j~CK4h6K3pQnGI4Z~gAizy~DxDjUE7ddWLgsC0SJPbBYurETcHirqxw0c-aoBRwCMtau33DNI0X0SzEc3BYPx9yWwWI7CQRFg83xX1XZ3uSGbNGLoKcncyAOnVCI7ZCHWWaeo2-KhLD0~uj93QFSKZwVM-k2YIY~dSVh~NJdm5HtaxDIuGcB74sfi4KJPpkngoT35aSMcdm5RD1laGTUSYY8mDl3utw__"
-              alt="Ưu đãi mùa hè"
-            />
-          </div>
-          <div class="promo-banner">
-            <img
-              src="https://s3-alpha-sig.figma.com/img/1b63/21e3/dacc97e6e9750c96402e8b907f13696c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=NXyzOMbfAOTODnZHMLO5HXP~18i2XbtUCDIRG7e5czPtQG4AiUxuRJVkfj9kD9BDfMRRHhlgK3MzPxRCvlN~4bODL87HjePfkau1~8kPYHtvbj9pQq-ArM2j~CK4h6K3pQnGI4Z~gAizy~DxDjUE7ddWLgsC0SJPbBYurETcHirqxw0c-aoBRwCMtau33DNI0X0SzEc3BYPx9yWwWI7CQRFg83xX1XZ3uSGbNGLoKcncyAOnVCI7ZCHWWaeo2-KhLD0~uj93QFSKZwVM-k2YIY~dSVh~NJdm5HtaxDIuGcB74sfi4KJPpkngoT35aSMcdm5RD1laGTUSYY8mDl3utw__"
-              alt="Ưu đãi lễ hội"
-            />
+        <div class="route-card">
+          <img src="./images/tuyen-sai-gon-mui-ne.webp.jpg" alt="Sài Gòn - Mũi Né" />
+          <div class="card-text">
+            <h3>Sài Gòn - Mũi Né</h3>
+            <p>180.000đ</p>
           </div>
         </div>
-        <button
-          class="slider-btn right"
-          onclick="scrollSlider('promo-slider', 1)"
-        >
-          <i class="fas fa-arrow-circle-right"></i>
-        </button>
-      </div>
-    </div>
-
-    <div class="section-wrapper">
-      <div class="section-header">
-        <div class="section-title"><span></span>Nhà Xe Phổ Biến</div>
-      </div>
-      <div class="slider-container">
-        <button
-          class="slider-btn left"
-          onclick="scrollSlider('bus-slider', -1)"
-        >
-          <i class="fas fa-arrow-circle-left"></i>
-        </button>
-        <div class="slider" id="bus-slider">
-          <div class="bus-card">
-            <img
-              src="./images/nha-xe-an-hoa-hiep-ca-mau-kon-tum.jpg.jpg"
-              alt="Nhà xe An Hòa Hiệp"
-            />
-            <div class="bus-text">
-              <h3>Nhà xe An Hòa Hiệp</h3>
-            </div>
-          </div>
-          <div class="bus-card">
-            <img
-              src="./images/nha-xe-futa-ha-son.jpg.png"
-              alt="Nhà xe Futa Hà Sơn"
-            />
-            <div class="bus-text">
-              <h3>Nhà xe Futa Hà Sơn</h3>
-            </div>
-          </div>
-          <div class="bus-card">
-            <img
-              src="./images/nha-xe-vu-linh-limousine-chat-luong.png.png"
-              alt="Nhà xe Vũ Linh"
-            />
-            <div class="bus-text">
-              <h3>Nhà xe Vũ Linh</h3>
-            </div>
-          </div>
-          <div class="bus-card">
-            <img
-              src="./images/nha-xe-toan-thang-vung-tau.jpg.png"
-              alt="Nhà xe Toàn Thắng"
-            />
-            <div class="bus-text">
-              <h3>Nhà xe Toàn Thắng</h3>
-            </div>
-          </div>
-          <div class="bus-card">
-            <img
-              src="https://s3-alpha-sig.figma.com/img/68fd/1153/2268b78487f70ea9b60feb5c5ba894d8?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=KUYEFwuPJMeWT8SeJRpuOo~N16ko0-6d9UB7DBCQZIFlmvvlM1WfZlSdjygWD7U~ljSoeKy8n1l2oQmfNijyNacuyOTBJO-Q3kfUgimqeFj2rcQy30FQ2h2qU4JttMPnf1TtS1VoIN41YhpDSJJBuuAI3yfc0ocgJx3-pKf5lBHdtslTuV2m9~IwMcnPb0HPQEKGKX~nzFpa1MUf2M9ktzCbsINjTBUHpmbu2NGy~gdwado6J~YkwrDDx8mrdZ664hVu1je4RU4TcGnWCAxxJxDdGkYbmsrnXZ96CJH8oUgJBzPpwDU0M~xo~FG06eNGvCYcyDg0tnLRhLPczCR8jg__"
-              alt="Nhà xe Minh Tâm"
-            />
-            <div class="bus-text">
-              <h3>Nhà xe Minh Tâm</h3>
-            </div>
-          </div>
-          <div class="bus-card">
-            <img
-              src="https://s3-alpha-sig.figma.com/img/34de/cecd/2fb15d050f28b4c34539c696d17ca303?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=GhZ0SyY2Lo71xNz5cbpjcgAZZjywDZ2KjZhlzeAf0xA2~9fjUPp9MIFLGWMCbAYzR8rEOonse9HoViu5Oyx-yEa4W3Cg4gjjVELob5Fofp9lSRP3xPXvBfcCrKkshaVTNYp1a4W5Pbm1iADHR3vuezvbGWg0Zw0VQ-gSIrG9qs-M6FqrdrhyH6v2DD~GWAFx9Sr3qAL~8JD7k~wteEv0Gns-4vt6mGp08aPy-UjLnlSyBIUi5jX9yGMCVdxhJYRd0NIv7M~zayPT5T71Bb3Bz4rRgrOpFOy3SeoZ92BVMRn5xFp-0NFsolxzWgHA6pv8nx3N86JQ-fnsdUSibd--xw__"
-              alt="Nhà xe Hoàng Long"
-            />
-            <div class="bus-text">
-              <h3>Nhà xe Hoàng Long</h3>
-            </div>
+        <div class="route-card">
+          <img src="./images/tuyen-sai-gon-nha-trang.webp.jpg" alt="Sài Gòn - Nha Trang" />
+          <div class="card-text">
+            <h3>Sài Gòn - Nha Trang</h3>
+            <p>240.000đ</p>
           </div>
         </div>
-        <button
-          class="slider-btn right"
-          onclick="scrollSlider('bus-slider', 1)"
-        >
-          <i class="fas fa-arrow-circle-right"></i>
-        </button>
+        <div class="route-card">
+          <img src="./images/tuyen-nha-trang-da-lat.webp.jpg" alt="Nha Trang - Đà Lạt" />
+          <div class="card-text">
+            <h3>Nha Trang - Đà Lạt</h3>
+            <p>200.000đ</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <img src="./images/tuyen-binh-duong-can-tho.webp" alt="Sài Gòn - Đà Lạt" />
+          <div class="card-text">
+            <h3>Bình Dương - Cần thơ</h3>
+            <p>150.000đ</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <img src="./images/tuyen-sai-gon-binh-thuan.webp" alt="Sài Gòn - Cần Thơ" />
+          <div class="card-text">
+            <h3>Sài Gòn - Bình Thuận</h3>
+            <p>180.000đ</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <img src="./images/tuyen-sai-gon-binh-dinh.webp" alt="Sài Gòn - Cần Thơ" />
+          <div class="card-text">
+            <h3>Sài Gòn - Bình Định</h3>
+            <p>240.000đ</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <img src="./images/tuyen-da-nang-quy-nhon.webp" alt="Sài Gòn - Cần Thơ" />
+          <div class="card-text">
+            <h3>Đà Nẵng - Quy Nhơn</h3>
+            <p>200.000đ</p>
+          </div>
+        </div>
       </div>
+      <button class="slider-btn right" onclick="scrollSlider('route-slider', 1)">
+        <i class="fas fa-arrow-circle-right"></i>
+      </button>
     </div>
+  </div>
 
-    <div class="section-wrapper">
-      <div class="section-header">
-        <div class="section-title"><span></span>Top Reviews</div>
+  <div class="section-wrapper">
+    <div class="section-header">
+      <div class="section-title"><span></span>Ưu Đãi Nổi Bật</div>
+    </div>
+    <div class="slider-container">
+      <button class="slider-btn left" onclick="scrollSlider('promo-slider', -1)">
+        <i class="fas fa-arrow-circle-left"></i>
+      </button>
+      <div class="slider" id="promo-slider">
+        <div class="promo-banner">
+          <img src="./images/banner-pc_1170x155-2.jpg.jpg" alt="Ưu đãi khứ hồi" />
+        </div>
+        <div class="promo-banner">
+          <img src="./images/banner-tet.png" alt="Ưu đãi mùa hè" />
+        </div>
+        <div class="promo-banner">
+          <img src="./images/banner-cool.png" alt="Ưu đãi lễ hội" />
+        </div>
       </div>
-      <div class="review-container">
-        <div class="row">
-          <div class="review large">
-            <img
-              src="./images/53bbd8a2e90b0a4a2eaf5ed482cf893561fe8c79.png"
-              alt="Sài Gòn"
-            />
+      <button class="slider-btn right" onclick="scrollSlider('promo-slider', 1)">
+        <i class="fas fa-arrow-circle-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="section-wrapper">
+    <div class="section-header">
+      <div class="section-title"><span></span>Nhà Xe Phổ Biến</div>
+    </div>
+    <div class="slider-container">
+      <button class="slider-btn left" onclick="scrollSlider('bus-slider', -1)">
+        <i class="fas fa-arrow-circle-left"></i>
+      </button>
+      <div class="slider" id="bus-slider">
+        <div class="bus-card">
+          <img src="./images/nha-xe-an-hoa-hiep-ca-mau-kon-tum.jpg.jpg" alt="Nhà xe An Hòa Hiệp" />
+          <div class="bus-text">
+            <h3>Nhà xe An Hòa Hiệp</h3>
+          </div>
+        </div>
+        <div class="bus-card">
+          <img src="./images/nha-xe-futa-ha-son.jpg.png" alt="Nhà xe Futa Hà Sơn" />
+          <div class="bus-text">
+            <h3>Nhà xe Futa Hà Sơn</h3>
+          </div>
+        </div>
+        <div class="bus-card">
+          <img src="./images/nha-xe-vu-linh-limousine-chat-luong.png.png" alt="Nhà xe Vũ Linh" />
+          <div class="bus-text">
+            <h3>Nhà xe Vũ Linh</h3>
+          </div>
+        </div>
+        <div class="bus-card">
+          <img src="./images/nha-xe-toan-thang-vung-tau.jpg.png" alt="Nhà xe Toàn Thắng" />
+          <div class="bus-text">
+            <h3>Nhà xe Toàn Thắng</h3>
+          </div>
+        </div>
+        <div class="bus-card">
+          <img src="./images/NX-HOANG-LONG-2-768x551.jpg" alt="Nhà xe Minh Tâm" />
+          <div class="bus-text">
+            <h3>Nhà xe Hoàng Long</h3>
+          </div>
+        </div>
+        <div class="bus-card">
+          <img src="./images/NX-HUNG-CUONG-1-768x551.jpg" alt="Nhà xe Hoàng Long" />
+          <div class="bus-text">
+            <h3>Nhà xe Hùng Cường</h3>
+          </div>
+        </div>
+        <div class="bus-card">
+          <img src="./images/NX-THANH-BUOI-1-e1719473698664-768x551.jpg" alt="Nhà xe Hoàng Long" />
+          <div class="bus-text">
+            <h3>Nhà xe Thành Bưởi</h3>
+          </div>
+        </div>
+        <div class="bus-card">
+          <img src="./images/NHA-XE-NGUYEN-KIM-768x554.jpg" alt="Nhà xe Hoàng Long" />
+          <div class="bus-text">
+            <h3>Nhà xe Nguyễn Kim</h3>
+          </div>
+        </div>
+      </div>
+      <button class="slider-btn right" onclick="scrollSlider('bus-slider', 1)">
+        <i class="fas fa-arrow-circle-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="section-wrapper">
+    <div class="section-header">
+      <div class="section-title"><span></span>Top Reviews</div>
+    </div>
+    <div class="review-container">
+      <div class="row">
+        <div class="review large">
+          <img src="./images/53bbd8a2e90b0a4a2eaf5ed482cf893561fe8c79.png" alt="Sài Gòn" />
+          <div class="text">
+            <h3>Sài Gòn</h3>
+            <p>287 bài viết</p>
+          </div>
+        </div>
+        <div class="review small">
+          <img src="./images/4269c72b5a06b8cf26f8f058d41c868ec5ff3f54.png" alt="Vũng Tàu" />
+          <div class="text">
+            <h3>Vũng Tàu</h3>
+            <p>98 bài viết</p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="column">
+          <div class="review">
+            <img src="./images/202a875aa331df0e80f37ef79ff442a61a21b919.png" alt="Đà Lạt" />
             <div class="text">
-              <h3>Sài Gòn</h3>
-              <p>287 bài viết</p>
+              <h3>Đà Lạt</h3>
+              <p>87 bài viết</p>
             </div>
           </div>
-          <div class="review small">
-            <img
-              src="./images/4269c72b5a06b8cf26f8f058d41c868ec5ff3f54.png"
-              alt="Vũng Tàu"
-            />
+          <div class="review">
+            <img src="./images/0057fe4d5f8307211f13f5806bbbbb29ef9b8fb0.png" alt="Quy Nhơn" />
             <div class="text">
-              <h3>Vũng Tàu</h3>
-              <p>98 bài viết</p>
+              <h3>Quy Nhơn</h3>
+              <p>81 bài viết</p>
             </div>
           </div>
         </div>
-        <div class="row">
-          <div class="column">
-            <div class="review">
-              <img
-                src="./images/202a875aa331df0e80f37ef79ff442a61a21b919.png"
-                alt="Đà Lạt"
-              />
-              <div class="text">
-                <h3>Đà Lạt</h3>
-                <p>87 bài viết</p>
-              </div>
-            </div>
-            <div class="review">
-              <img
-                src="./images/0057fe4d5f8307211f13f5806bbbbb29ef9b8fb0.png"
-                alt="Quy Nhơn"
-              />
-              <div class="text">
-                <h3>Quy Nhơn</h3>
-                <p>81 bài viết</p>
-              </div>
-            </div>
+        <div class="review large">
+          <img src="./images/ba4a04c93cf156bdf8bd5af1dc075bc88a6f373b.png" alt="Hà Nội" />
+          <div class="text">
+            <h3>Hà Nội</h3>
+            <p>612 bài viết</p>
           </div>
-          <div class="review large">
-            <img
-              src="./images/ba4a04c93cf156bdf8bd5af1dc075bc88a6f373b.png"
-              alt="Hà Nội"
-            />
+        </div>
+      </div>
+      <div class="row">
+        <div class="review large">
+          <img src="./images/924d54b9d9dca45ff676616cf5e0007fe28b6001.png" alt="Nha Trang" />
+          <div class="text">
+            <h3>Nha Trang</h3>
+            <p>557 bài viết</p>
+          </div>
+        </div>
+        <div class="column">
+          <div class="review">
+            <img src="./images/ced44f147b504ef911ce4b7454bef571c94d9641.png" alt="Đà Nẵng" />
             <div class="text">
-              <h3>Hà Nội</h3>
-              <p>612 bài viết</p>
+              <h3>Đà Nẵng</h3>
+              <p>570 bài viết</p>
             </div>
           </div>
-        </div>
-        <div class="row">
-          <div class="review large">
-            <img
-              src="./images/924d54b9d9dca45ff676616cf5e0007fe28b6001.png"
-              alt="Nha Trang"
-            />
+          <div class="review">
+            <img src="./images/5113199f887a0c349f2185e27fc156a46829b277.png" alt="Phan Thiết" />
             <div class="text">
-              <h3>Nha Trang</h3>
-              <p>557 bài viết</p>
-            </div>
-          </div>
-          <div class="column">
-            <div class="review">
-              <img
-                src="./images/ced44f147b504ef911ce4b7454bef571c94d9641.png"
-                alt="Đà Nẵng"
-              />
-              <div class="text">
-                <h3>Đà Nẵng</h3>
-                <p>570 bài viết</p>
-              </div>
-            </div>
-            <div class="review">
-              <img
-                src="./images/5113199f887a0c349f2185e27fc156a46829b277.png"
-                alt="Phan Thiết"
-              />
-              <div class="text">
-                <h3>Phan Thiết</h3>
-                <p>276 bài viết</p>
-              </div>
+              <h3>Phan Thiết</h3>
+              <p>276 bài viết</p>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <div class="section-wrapper">
-      <div class="section-header">
-        <div class="section-title"><span></span>Bến Xe Phổ Biến</div>
+  <div class="section-wrapper">
+    <div class="section-header">
+      <div class="section-title"><span></span>Bến Xe Phổ Biến</div>
+    </div>
+    <div class="slider-container">
+      <button class="slider-btn left" onclick="scrollSlider('bus-slider', -1)">
+        <i class="fas fa-arrow-circle-left"></i>
+      </button>
+      <div class="slider special">
+        <a href="../Article/ArticleQB.html" class="bus-card only">
+          <img src="./images/f72ba38dbadc2f3eee6c70b6c96475ff46b7d6ab.jpg" alt="Nhà xe An Hòa Hiệp" />
+          <div class="bus-text">
+            <h3>Bến xe Miền Đông Mới</h3>
+          </div>
+        </a>
+        <a href="../Article/ArticleCT.html" class="bus-card only">
+          <img src="./images/01c506e84aca65537b810e71ca1b9363d87ddf2f.jpg" alt="Nhà xe Futa Hà Sơn" />
+          <div class="bus-text">
+            <h3>Bến xe Miền Tây</h3>
+          </div>
+        </a>
+        <a href="../Article/ArticleVT.html" class="bus-card only">
+          <img src="./images/628ebacdae29e3e93bce9a9e73317f87836fec20.jpg" alt="Nhà xe Futa Hà Sơn" />
+          <div class="bus-text">
+            <h3>Bến xe Giáp Bát</h3>
+          </div>
+        </a>
+        <a href="../Article/Article.html" class="bus-card only">
+          <img src="./images/55baa9807104a5ef76a469cf185b0c168e2e7801.jpg" alt="Nhà xe Futa Hà Sơn" />
+          <div class="bus-text">
+            <h3>Bến xe Mỹ Đình</h3>
+          </div>
+        </a>
       </div>
-      <div class="slider-container">
-        <button class="slider-btn left">
-          <i class="fas fa-arrow-circle-left"></i>
-        </button>
-        <div class="slider">
-          <a href="../Article/ArticleQB.html" class="bus-card">
-            <img
-              src="./images/f72ba38dbadc2f3eee6c70b6c96475ff46b7d6ab.jpg"
-              alt="Nhà xe An Hòa Hiệp"
-            />
-            <div class="bus-text">
-              <h3>Bến xe Miền Đông Mới</h3>
-            </div>
-          </a>
-          <a href="../Article/ArticleCT.html" class="bus-card">
-            <img
-              src="./images/01c506e84aca65537b810e71ca1b9363d87ddf2f.jpg"
-              alt="Nhà xe Futa Hà Sơn"
-            />
-            <div class="bus-text">
-              <h3>Bến xe Miền Tây</h3>
-            </div>
-          </a>
-          <a href="../Article/ArticleVT.html" class="bus-card">
-            <img
-              src="./images/628ebacdae29e3e93bce9a9e73317f87836fec20.jpg"
-              alt="Nhà xe Futa Hà Sơn"
-            />
-            <div class="bus-text">
-              <h3>Bến xe Giáp Bát</h3>
-            </div>
-          </a>
-          <a href="../Article/Article.html" class="bus-card">
-            <img
-              src="./images/55baa9807104a5ef76a469cf185b0c168e2e7801.jpg"
-              alt="Nhà xe Futa Hà Sơn"
-            />
-            <div class="bus-text">
-              <h3>Bến xe Mỹ Đình</h3>
-            </div>
-          </a>
-        </div>
 
-        <button class="slider-btn right">
-          <i class="fas fa-arrow-circle-right"></i>
-        </button>
+      <button class="slider-btn right" onclick="scrollSlider('bus-slider', 1)">
+        <i class="fas fa-arrow-circle-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="section-wrapper">
+    <div class="section-header">
+      <div class="section-title">
+        <span></span>Nền Tảng Kết Nối Người Dùng Và Nhà Xe
       </div>
     </div>
 
-    <div class="section-wrapper">
-      <div class="section-header">
-        <div class="section-title">
-          <span></span>Nền Tảng Kết Nối Người Dùng Và Nhà Xe
+    <div class="benefit-grid">
+      <div class="benefit-item">
+        <img src="./images/satisfaction.png.svg" alt="Đáp ứng" />
+        <div>
+          <b>ĐÁP ỨNG MỌI NHU CẦU TÌM KIẾM</b>
+          <p>Với hơn 5000+ tuyến đường và 1500+ nhà xe trên khắp cả nước</p>
         </div>
       </div>
-
-      <div class="benefit-grid">
-        <div class="benefit-item">
-          <img src="./images/satisfaction.png.svg" alt="Đáp ứng" />
-          <div>
-            <b>ĐÁP ỨNG MỌI NHU CẦU TÌM KIẾM</b>
-            <p>Với hơn 5000+ tuyến đường và 1500+ nhà xe trên khắp cả nước</p>
-          </div>
-        </div>
-        <div class="benefit-item">
-          <img src="./images/ribbon.png.png" alt="Đảm bảo" />
-          <div>
-            <b>ĐẢM BẢO CÓ VÉ</b>
-            <p>
-              Hoàn ngay <b>150%</b> nếu không có vé, mang đến hành trình trọn
-              vẹn
-            </p>
-          </div>
-        </div>
-        <div class="benefit-item">
-          <img src="./images/cooperate.png.png" alt="Cam kết" />
-          <div>
-            <b>CAM KẾT GIỮ VÉ</b>
-            <p>Vivutoday cam kết hoàn <b>150%</b> nếu nhà xe không giữ vé</p>
-          </div>
-        </div>
-        <div class="benefit-item">
-          <img src="./images/telephone.png.png" alt="Hỗ trợ" />
-          <div>
-            <b>TỔNG ĐÀI HỖ TRỢ KHÁCH HÀNG 24/7</b>
-            <p>
-              Giải quyết kịp thời vấn đề của khách hàng một cách nhanh chóng
-            </p>
-          </div>
+      <div class="benefit-item">
+        <img src="./images/ribbon.png.png" alt="Đảm bảo" />
+        <div>
+          <b>ĐẢM BẢO CÓ VÉ</b>
+          <p>
+            Hoàn ngay <b>150%</b> nếu không có vé, mang đến hành trình trọn
+            vẹn
+          </p>
         </div>
       </div>
-
-      <div class="section-header">
-        <div class="section-title">
-          <span></span>Vivutoday Được Nhắc Tên Trên
+      <div class="benefit-item">
+        <img src="./images/cooperate.png.png" alt="Cam kết" />
+        <div>
+          <b>CAM KẾT GIỮ VÉ</b>
+          <p>Vivutoday cam kết hoàn <b>150%</b> nếu nhà xe không giữ vé</p>
         </div>
       </div>
-
-      <div class="partner-logos">
-        <img src="./images/24h-logo.png.jpg" alt="24h" />
-        <img src="./images/vtc-news.png.jpg" alt="VTC News" />
-        <img src="./images/Eva-Logo.png.jpg" alt="Eva.vn" />
-        <img src="./images/Afamily.png.jpg" alt="afamily" />
-        <img
-          src="./images/logo-bao-ba-ria-vung-tau.png.jpg"
-          alt="Bà Rịa Vũng Tàu"
-        />
-        <img
-          src="./images/logo-bao-da-nang-online.png.jpg"
-          alt="Đà Nẵng Online"
-        />
-      </div>
-    </div>
-    <div class="footer">
-      <div class="footer-container">
-        <div class="footer-row-1">
-          <div class="footer-column col-span-2">
-            <h4>Tin tức</h4>
-            <ul>
-              <li>
-                <a href="#"
-                  >Xe Limousine - Đẳng cấp hạng thương gia thời đại mới</a
-                >
-              </li>
-              <li>
-                <a href="#"
-                  >Tổng quan các bến xe Vũng Tàu - Giới thiệu thông tin lịch
-                  trình nhà xe</a
-                >
-              </li>
-              <li>
-                <a href="#">Top 31 nhà xe limousine, xe giường nằm đi Đà Lạt</a>
-              </li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <h4>Tuyến đường</h4>
-            <ul>
-              <li><a href="#">Xe đi Buôn Mê Thuột từ Sài Gòn</a></li>
-              <li><a href="#">Xe đi Vũng Tàu từ Sài Gòn</a></li>
-              <li><a href="#">Xe đi Nha Trang từ Sài Gòn</a></li>
-              <li><a href="#">Xe đi Đà Lạt từ Sài Gòn</a></li>
-              <li><a href="#">Xe đi Sapa từ Hà Nội</a></li>
-              <li><a href="#">Xe đi Hải Phòng từ Hà Nội</a></li>
-              <li><a href="#">Xe đi Vinh từ Hà Nội</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <h4>Xe Limousine</h4>
-            <ul>
-              <li><a href="#">Xe Limousine đi Đà Lạt từ Sài Gòn</a></li>
-              <li><a href="#">Xe Limousine đi Vũng Tàu từ Sài Gòn</a></li>
-              <li><a href="#">Xe Limousine đi Nha Trang từ Sài Gòn</a></li>
-              <li><a href="#">Xe Limousine đi Hải Phòng từ Hà Nội</a></li>
-              <li><a href="#">Xe Limousine đi Hạ Long từ Hà Nội</a></li>
-              <li><a href="#">Xe Limousine đi Sapa Từ Hà Nội</a></li>
-              <li><a href="#">Xe Limousine đi Quảng Ninh từ Hà Nội</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer-row-2">
-          <div class="footer-column">
-            <h4>Bến xe</h4>
-            <ul>
-              <li><a href="#">Bến xe Miền Đông</a></li>
-              <li><a href="#">Bến xe Trung tâm Đà Nẵng</a></li>
-              <li><a href="#">Bến xe Gia Lâm</a></li>
-              <li><a href="#">Bến xe Mỹ Đình</a></li>
-              <li><a href="#">Bến xe An Sương</a></li>
-              <li><a href="#">Bến xe Nước Ngầm</a></li>
-              <li><a href="#">Bến xe Miền Tây</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <h4>Nhà xe</h4>
-            <ul>
-              <li><a href="#">Xe Sao Việt</a></li>
-              <li><a href="#">Xe Hoa Mai</a></li>
-              <li><a href="#">Xe Hạ Long Travel</a></li>
-              <li><a href="#">Xe Quốc Đạt</a></li>
-              <li><a href="#">Xe Thanh Bình Xanh</a></li>
-              <li><a href="#">Xe Thiện Thành limousine</a></li>
-              <li><a href="#">Xe Hồng Sơn Phú Yên</a></li>
-              <li><a href="#">Xe Tiến Oanh</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <ul>
-              <li><a href="#">Xe Hải Âu </a></li>
-              <li><a href="#">Xe Chín Nghĩa</a></li>
-              <li><a href="#">Xe Hưng Long</a></li>
-              <li><a href="#">Xe Kim Mạnh Hùng</a></li>
-              <li><a href="#">Xe Tuấn Hưng</a></li>
-              <li><a href="#">Xe Khanh Phong</a></li>
-              <li><a href="#">Xe An Anh (Quê Hương)</a></li>
-              <li><a href="#">Xe Minh Quốc</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <ul>
-              <li><a href="#">Xe Văn Minh</a></li>
-              <li><a href="#">Xe Anh Tuyên</a></li>
-              <li><a href="#">Xe Điền Linh</a></li>
-              <li><a href="#">Xe Hạnh Cafe</a></li>
-              <li><a href="#">Xe Tuấn Nga</a></li>
-              <li><a href="#">Xe Ngọc Ánh Sài Gòn</a></li>
-              <li><a href="#">Xe Hùng Cường</a></li>
-              <li><a href="#">Xe Thuận Tiến</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-divider"></div>
-        <div class="footer-row-3">
-          <div class="footer-column">
-            <h4>Về chúng tôi</h4>
-            <ul>
-              <li><a href="#">Giới Thiệu Vivutoday</a></li>
-              <li><a href="#">Liên Hệ</a></li>
-              <li><a href="#">Giá trị cốt lõi</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <h4>Hỗ trợ</h4>
-            <ul>
-              <li><a href="#">Chính sách bảo mật</a></li>
-              <li><a href="#">Chính sách điều khoản và giao dịch chung</a></li>
-              <li><a href="#">Chính sách đổi trả và hoàn tiền</a></li>
-              <li><a href="#">Chính sách thanh toán</a></li>
-              <li><a href="#">Quy chế hoạt động</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <h4>Liên hệ</h4>
-            <div class="hotline">
-              Hotline: 1900 1234
-              <small>(Cước phí: 3.000 đồng/phút)</small>
-              <ul>
-                <li><a href="#">Hotline: 1900.996.678</a></li>
-                <small>(Cước phí: 1.000 đồng/phút)</small>
-                <li><a href="#">Hotline: 1900.0179</a></li>
-                <small>Cước phí: 8000đ/phút (dịch Vụ đặt vé nhanh 24/7)</small>
-              </ul>
-            </div>
-          </div>
-          <div class="footer-column certificates">
-            <h4>Chứng nhận</h4>
-            <img
-              src="https://s3-alpha-sig.figma.com/img/98e7/d94c/572314a7d35e07defadc5445df77cb85?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=RejKKpV0UMViMYarPEyTnidlMZp-qJ4n~FVNT6moKJxSXZkXG0sg2f4QHWMPPjb4t5jXp4hjIzuzFWx~RB2SGg~F~bpxUSctJlJxdn1b0rGzROz0tiycd9W~tsAU6p6YJYXwkQ-y5fpBr~klP123qXz4hG0eopH~77yAbCoFi9PXpSXSiHtrxLcqW45JtnpuVmlLx1v9pBX~IuC~Q7MbIJaHfOnmT-wj02IlvKp6475wTPMesnNcMx89ZiV5GFntdcNoQ2RSyLvOn~yBFCkyhWo5EEN9vytvGr7WVGCj84fWRqBad88uOb5WHIyR5sIkJr0nvAwOxE7ZjjYkdDJzhQ__"
-              width="98px"
-              height="55.060001373291016px"
-              max-width="98px"
-              alt="DMCA"
-            /><br />
-            <img
-              src="https://s3-alpha-sig.figma.com/img/3860/e670/b98071cf11f4a846f80810e31190c9de?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=Atoo~tINbGjv6fYFnEDPlVYyOexMMjORZbY~UYbLsvdFVJExUpyH4Gu0djjvSaliHMjJKoZOZYx0rDe5ZaeCFFY2LE0eOdURNd4-7ApewwI9-gUxQaYTxbPjXc7~DnrpmFPEmcTyxm7IjG1waxHHkguS13Zpe3I9Dhb2C-B8QfGJjUBzP-h3apCy7OWiWgHJwbWoHkp3ehPgcut751U9k5TIXDCqTjjYo6u6NrrlVaKEFAyo7eWGmvUIg6T8x5rBrLSFSs-1N982EssAxOOc880VczLRAnEPxG6TkymohVtse1URWylSmgJ-5oMuiJ5deFSUDWSlBY~qEbmufwsUYg__"
-              width="98px"
-              height="55.060001373291016px"
-              max-width="98px"
-              alt="NCSC"
-            /><br />
-            <img
-              src="https://s3-alpha-sig.figma.com/img/0e4d/2aca/4062abc41c0587b8f4a88650b08e7b63?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fye9ge6LMnMjozhQ9mR4dzRj7t-UPsAEB8JbUZkiJ3J7LG0C6h4VU9bPsn6UmLn81fDayRaqPi3tsXivZc-oHK5C04WRV6UA0j3aOJXbVHw9AipWFktILBYv4IVE2bg1-eryat2BcxHMH3fozctek08QOGjvWY-8w8KzcKFWqplNguVBgzOLy-yUFPgCUBwOjlplv8qBmCWponsIHBJSDVF2459nS7tcJsMxoQ611A~Y8J7cSd2zzXjIhHqkCnv0sKUFndKMJ6D0-kcmtiP7pEKas7C0e0sEFORM2SFEPPqOES7NUhnS-FR1sivkurHZ6QKfidK83LUrQOZ0p6CVLA__"
-              width="98px"
-              height="55.060001373291016px"
-              max-width="98px"
-              alt="Bộ Công Thương"
-            />
-          </div>
+      <div class="benefit-item">
+        <img src="./images/telephone.png.png" alt="Hỗ trợ" />
+        <div>
+          <b>TỔNG ĐÀI HỖ TRỢ KHÁCH HÀNG 24/7</b>
+          <p>
+            Giải quyết kịp thời vấn đề của khách hàng một cách nhanh chóng
+          </p>
         </div>
       </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="../../js/auth_managerUser/data.js"></script>
-    <script src="../../js/homePage/homepage.js"></script>
-    <script src="../../js/homePage/informationUser.js"></script>
-    <!-- <script src="../../js/bookTicket/filterBookTicket.js"></script>
+
+    <div class="section-header">
+      <div class="section-title">
+        <span></span>Vivutoday Được Nhắc Tên Trên
+      </div>
+    </div>
+
+    <div class="partner-logos">
+      <img src="./images/24h-logo.png.jpg" alt="24h" />
+      <img src="./images/vtc-news.png.jpg" alt="VTC News" />
+      <img src="./images/Eva-Logo.png.jpg" alt="Eva.vn" />
+      <img src="./images/Afamily.png.jpg" alt="afamily" />
+      <img src="./images/logo-bao-ba-ria-vung-tau.png.jpg" alt="Bà Rịa Vũng Tàu" />
+      <img src="./images/logo-bao-da-nang-online.png.jpg" alt="Đà Nẵng Online" />
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-container">
+      <div class="footer-row-1">
+        <div class="footer-column col-span-2">
+          <h4>Tin tức</h4>
+          <ul>
+            <li>
+              <a href="#">Xe Limousine - Đẳng cấp hạng thương gia thời đại mới</a>
+            </li>
+            <li>
+              <a href="#">Tổng quan các bến xe Vũng Tàu - Giới thiệu thông tin lịch
+                trình nhà xe</a>
+            </li>
+            <li>
+              <a href="#">Top 31 nhà xe limousine, xe giường nằm đi Đà Lạt</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Tuyến đường</h4>
+          <ul>
+            <li><a href="#">Xe đi Buôn Mê Thuột từ Sài Gòn</a></li>
+            <li><a href="#">Xe đi Vũng Tàu từ Sài Gòn</a></li>
+            <li><a href="#">Xe đi Nha Trang từ Sài Gòn</a></li>
+            <li><a href="#">Xe đi Đà Lạt từ Sài Gòn</a></li>
+            <li><a href="#">Xe đi Sapa từ Hà Nội</a></li>
+            <li><a href="#">Xe đi Hải Phòng từ Hà Nội</a></li>
+            <li><a href="#">Xe đi Vinh từ Hà Nội</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Xe Limousine</h4>
+          <ul>
+            <li><a href="#">Xe Limousine đi Đà Lạt từ Sài Gòn</a></li>
+            <li><a href="#">Xe Limousine đi Vũng Tàu từ Sài Gòn</a></li>
+            <li><a href="#">Xe Limousine đi Nha Trang từ Sài Gòn</a></li>
+            <li><a href="#">Xe Limousine đi Hải Phòng từ Hà Nội</a></li>
+            <li><a href="#">Xe Limousine đi Hạ Long từ Hà Nội</a></li>
+            <li><a href="#">Xe Limousine đi Sapa Từ Hà Nội</a></li>
+            <li><a href="#">Xe Limousine đi Quảng Ninh từ Hà Nội</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-row-2">
+        <div class="footer-column">
+          <h4>Bến xe</h4>
+          <ul>
+            <li><a href="#">Bến xe Miền Đông</a></li>
+            <li><a href="#">Bến xe Trung tâm Đà Nẵng</a></li>
+            <li><a href="#">Bến xe Gia Lâm</a></li>
+            <li><a href="#">Bến xe Mỹ Đình</a></li>
+            <li><a href="#">Bến xe An Sương</a></li>
+            <li><a href="#">Bến xe Nước Ngầm</a></li>
+            <li><a href="#">Bến xe Miền Tây</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Nhà xe</h4>
+          <ul>
+            <li><a href="#">Xe Sao Việt</a></li>
+            <li><a href="#">Xe Hoa Mai</a></li>
+            <li><a href="#">Xe Hạ Long Travel</a></li>
+            <li><a href="#">Xe Quốc Đạt</a></li>
+            <li><a href="#">Xe Thanh Bình Xanh</a></li>
+            <li><a href="#">Xe Thiện Thành limousine</a></li>
+            <li><a href="#">Xe Hồng Sơn Phú Yên</a></li>
+            <li><a href="#">Xe Tiến Oanh</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <ul>
+            <li><a href="#">Xe Hải Âu </a></li>
+            <li><a href="#">Xe Chín Nghĩa</a></li>
+            <li><a href="#">Xe Hưng Long</a></li>
+            <li><a href="#">Xe Kim Mạnh Hùng</a></li>
+            <li><a href="#">Xe Tuấn Hưng</a></li>
+            <li><a href="#">Xe Khanh Phong</a></li>
+            <li><a href="#">Xe An Anh (Quê Hương)</a></li>
+            <li><a href="#">Xe Minh Quốc</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <ul>
+            <li><a href="#">Xe Văn Minh</a></li>
+            <li><a href="#">Xe Anh Tuyên</a></li>
+            <li><a href="#">Xe Điền Linh</a></li>
+            <li><a href="#">Xe Hạnh Cafe</a></li>
+            <li><a href="#">Xe Tuấn Nga</a></li>
+            <li><a href="#">Xe Ngọc Ánh Sài Gòn</a></li>
+            <li><a href="#">Xe Hùng Cường</a></li>
+            <li><a href="#">Xe Thuận Tiến</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-row-3">
+        <div class="footer-column">
+          <h4>Về chúng tôi</h4>
+          <ul>
+            <li><a href="#">Giới Thiệu Vivutoday</a></li>
+            <li><a href="#">Liên Hệ</a></li>
+            <li><a href="#">Giá trị cốt lõi</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Hỗ trợ</h4>
+          <ul>
+            <li><a href="#">Chính sách bảo mật</a></li>
+            <li><a href="#">Chính sách điều khoản và giao dịch chung</a></li>
+            <li><a href="#">Chính sách đổi trả và hoàn tiền</a></li>
+            <li><a href="#">Chính sách thanh toán</a></li>
+            <li><a href="#">Quy chế hoạt động</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Liên hệ</h4>
+          <div class="hotline">
+            Hotline: 1900 1234
+            <small>(Cước phí: 3.000 đồng/phút)</small>
+            <ul>
+              <li><a href="#">Hotline: 1900.996.678</a></li>
+              <small>(Cước phí: 1.000 đồng/phút)</small>
+              <li><a href="#">Hotline: 1900.0179</a></li>
+              <small>Cước phí: 8000đ/phút (dịch Vụ đặt vé nhanh 24/7)</small>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-column certificates">
+          <h4>Chứng nhận</h4>
+          <img
+            src="https://s3-alpha-sig.figma.com/img/98e7/d94c/572314a7d35e07defadc5445df77cb85?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=RejKKpV0UMViMYarPEyTnidlMZp-qJ4n~FVNT6moKJxSXZkXG0sg2f4QHWMPPjb4t5jXp4hjIzuzFWx~RB2SGg~F~bpxUSctJlJxdn1b0rGzROz0tiycd9W~tsAU6p6YJYXwkQ-y5fpBr~klP123qXz4hG0eopH~77yAbCoFi9PXpSXSiHtrxLcqW45JtnpuVmlLx1v9pBX~IuC~Q7MbIJaHfOnmT-wj02IlvKp6475wTPMesnNcMx89ZiV5GFntdcNoQ2RSyLvOn~yBFCkyhWo5EEN9vytvGr7WVGCj84fWRqBad88uOb5WHIyR5sIkJr0nvAwOxE7ZjjYkdDJzhQ__"
+            width="98px" height="55.060001373291016px" max-width="98px" alt="DMCA" /><br />
+          <img
+            src="https://s3-alpha-sig.figma.com/img/3860/e670/b98071cf11f4a846f80810e31190c9de?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=Atoo~tINbGjv6fYFnEDPlVYyOexMMjORZbY~UYbLsvdFVJExUpyH4Gu0djjvSaliHMjJKoZOZYx0rDe5ZaeCFFY2LE0eOdURNd4-7ApewwI9-gUxQaYTxbPjXc7~DnrpmFPEmcTyxm7IjG1waxHHkguS13Zpe3I9Dhb2C-B8QfGJjUBzP-h3apCy7OWiWgHJwbWoHkp3ehPgcut751U9k5TIXDCqTjjYo6u6NrrlVaKEFAyo7eWGmvUIg6T8x5rBrLSFSs-1N982EssAxOOc880VczLRAnEPxG6TkymohVtse1URWylSmgJ-5oMuiJ5deFSUDWSlBY~qEbmufwsUYg__"
+            width="98px" height="55.060001373291016px" max-width="98px" alt="NCSC" /><br />
+          <img
+            src="https://s3-alpha-sig.figma.com/img/0e4d/2aca/4062abc41c0587b8f4a88650b08e7b63?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fye9ge6LMnMjozhQ9mR4dzRj7t-UPsAEB8JbUZkiJ3J7LG0C6h4VU9bPsn6UmLn81fDayRaqPi3tsXivZc-oHK5C04WRV6UA0j3aOJXbVHw9AipWFktILBYv4IVE2bg1-eryat2BcxHMH3fozctek08QOGjvWY-8w8KzcKFWqplNguVBgzOLy-yUFPgCUBwOjlplv8qBmCWponsIHBJSDVF2459nS7tcJsMxoQ611A~Y8J7cSd2zzXjIhHqkCnv0sKUFndKMJ6D0-kcmtiP7pEKas7C0e0sEFORM2SFEPPqOES7NUhnS-FR1sivkurHZ6QKfidK83LUrQOZ0p6CVLA__"
+            width="98px" height="55.060001373291016px" max-width="98px" alt="Bộ Công Thương" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../../js/auth_managerUser/data.js"></script>
+  <script src="../../js/homePage/homepage.js"></script>
+  <script src="../../js/homePage/informationUser.js"></script>
+  <!-- <script src="../../js/bookTicket/filterBookTicket.js"></script>
     <script src="../../js/bookTicket/init.js"></script> -->
-  </body>
+</body>
+
 </html>
