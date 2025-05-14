@@ -56,16 +56,16 @@
         <hr>
         <div class="user-info">
           <img src="https://storage.googleapis.com/a1aa/image/b326de03-1abd-4e2b-a5b8-da9340b00284.jpg"
-            alt="User profile photo" width="40" height="40">
+               alt="User profile photo" width="40" height="40">
           <div class="user-details">
-            <p class="user-name">Kawa</p>
-            <p class="user-role">Admin hệ thống</p>
+            <p class="user-name" id="currentAdmin"></p>
+            <p class="user-role"></p>
           </div>
         </div>
-        <button class="logout-button">
+        <button class="logout-account-button" id="logoutAccount-btn">
           <i class="fas fa-redo-alt"></i> Đăng xuất
         </button>
-      </div>
+      </div>        
     </aside>
     <!-- ================================================================================================== -->
     <!-- Main content -->
@@ -564,6 +564,7 @@
   <script src="../../js/auth_managerUser/customers.js"></script>
   <script src="../../js/auth_managerUser/managerUsers.js"></script>
   <script src="../../js/auth_managerUser/stats.js"></script>
+  <script src="../../js/auth_managerUser/managerAdmin.js"></script>
 </body>
 
 </html>
