@@ -652,3 +652,8 @@ body {
     font-size: 0.95rem;
   }
 }
+.logout-account-button{
+  background-color: white;
+  color: red;
+  border: none;
+}
