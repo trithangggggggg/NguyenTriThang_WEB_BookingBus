@@ -72,12 +72,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (searchInfo.destination) {
         document.getElementById('destination').value = searchInfo.destination;
     }
-    if (searchInfo.date) {
-        document.getElementById('departure-date').value = searchInfo.date;
+    if (searchInfo.departureDate) {
+        document.getElementById('departure-date').value = searchInfo.departureDate;
     }
 
-    // Nếu có đủ thông tin, tự động tìm kiếm
-    if (searchInfo.departure && searchInfo.destination && searchInfo.date) {
+    // Kiểm tra xem có đang ở trang bookTiket.html không
+    const currentPageUrl = window.location.pathname;
+    const isOnBookTicketPage = currentPageUrl.includes('bookTiket.html');
+
+    // Chỉ tự động tìm kiếm khi KHÔNG ở trang bookTiket.html
+    if (searchInfo.departure && searchInfo.destination && searchInfo.departureDate && !isOnBookTicketPage) {
         saveTrip();
     }
 });
