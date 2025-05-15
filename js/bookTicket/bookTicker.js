@@ -182,54 +182,6 @@ function selectTrip(tripId) {
     }
 }
 
-// Hiển thị form đặt vé
-function showBookingForm(trip) {
-    console.log('showBookingForm called with trip:', trip);
-    const overlay = document.getElementById('bookingFormOverlay');
-    if (!overlay) {
-        console.error('bookingFormOverlay not found');
-        Swal.fire({
-            icon: 'error',
-            title: 'Lỗi!',
-            text: 'Không tìm thấy form đặt vé.'
-        });
-        return;
-    }
-
-    console.log('Setting overlay display to flex');
-    overlay.style.display = 'flex';
-    const tripInfo = document.getElementById('tripInfo');
-    if (tripInfo) {
-        console.log('Populating tripInfo');
-        tripInfo.textContent = `${trip.busCompany} - ${trip.departureTime} - ${trip.route}`;
-    } else {
-        console.error('tripInfo element not found');
-    }
-
-    const seatSelect = document.getElementById('seatNumber');
-    if (seatSelect) {
-        console.log(`Populating seatSelect with ${trip.seats} seats`);
-        seatSelect.innerHTML = '<option value="">Chọn số ghế</option>';
-        for (let i = 1; i <= trip.seats; i++) {
-            seatSelect.innerHTML += `<option value="Ghế ${i}">Ghế ${i}</option>`;
-        }
-    } else {
-        console.error('seatNumber element not found');
-    }
-}
-
-// Đóng form đặt vé
-function closeBookingForm() {
-    console.log('closeBookingForm called');
-    const overlay = document.getElementById('bookingFormOverlay');
-    if (overlay) {
-        console.log('Setting overlay display to none');
-        overlay.style.display = 'none';
-    } else {
-        console.error('bookingFormOverlay not found');
-    }
-}
-
 // Lưu lịch sử tìm kiếm
 function saveSearchHistory(departure, destination, date) {
     console.log('saveSearchHistory called:', { departure, destination, date });
@@ -296,3 +248,4 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+

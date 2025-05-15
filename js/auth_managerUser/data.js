@@ -1,3 +1,4 @@
+// Dữ liệu ban đầu
 const initialTrips = [
     {
         tripId: 'CX001',
@@ -47,7 +48,7 @@ const initialTickets = [
         busId: '29B-12345',
         seatPosition: 12,
         customerName: 'Lê Văn C',
-        customerId:'KH001',
+        customerId: 'KH001',
         phone: '0987654321',
         pickup: 'Bến Mỹ Đình',
         dropoff: 'Bến Hải Phòng',
@@ -58,10 +59,10 @@ const initialTickets = [
     {
         ticketId: 'V002',
         tripId: 'CX002',
-        busId: '16B-54321',
+        busId: '29B-54321',
         seatPosition: 5,
         customerName: 'Phạm Thị D',
-        customerId:'KH002',
+        customerId: 'KH002',
         phone: '0912345678',
         pickup: 'Bến Gia Lâm',
         dropoff: 'Bến Quảng Ninh',
@@ -88,7 +89,7 @@ const initialCustomers = [
         bookingHistory: 'V003 - CX003',
         totalSpent: '200,000₫',
         usualPickup: 'Bến Gia Lâm',
-        usualDropoff: 'Bến Quảng Ninh'  
+        usualDropoff: 'Bến Quảng Ninh'
     }
 ];
 
@@ -100,6 +101,7 @@ const initialUsers = [
         userName: "User",
     }
 ];
+
 const initialAccounts = [
     {
         username: 'admin01',
@@ -109,7 +111,6 @@ const initialAccounts = [
         password: '010101',
         status: 'enabled'
     },
-
 ];
 
 
