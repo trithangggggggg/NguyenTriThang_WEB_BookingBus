@@ -307,28 +307,80 @@ function initSidebarFeatures() {
 
 // Xử lý tìm kiếm chuyến xe
 function saveTrip() {
-    const departure = document.getElementById('departure').value;
-    const destination = document.getElementById('destination').value;
+    console.log('saveTrip called');
+    const departureSelect = document.getElementById('departure');
+    const destinationSelect = document.getElementById('destination');
     const date = document.getElementById('departure-date').value.trim();
 
-    // Kiểm tra thông tin đầu vào
-    if (!departure || !destination || !date) {
+    // Kiểm tra phần tử tồn tại
+    if (!departureSelect || !destinationSelect || !document.getElementById('departure-date')) {
+        console.error('Một hoặc nhiều phần tử form không tồn tại');
         Swal.fire({
             icon: 'error',
             title: 'Lỗi!',
-            text: 'Vui lòng điền đầy đủ thông tin tìm kiếm!'
+            text: 'Không tìm thấy các trường nhập liệu. Vui lòng kiểm tra HTML.'
+        });
+        return;
+    }
+
+    // Lấy text của option được chọn
+    const departure = departureSelect.options[departureSelect.selectedIndex]?.text;
+    const destination = destinationSelect.options[destinationSelect.selectedIndex]?.text;
+
+    console.log('Input data:', { departure, destination, date });
+
+    // Kiểm tra thông tin đầu vào
+    if (!departure || departure === 'Chọn điểm khởi hành' || departure === 'Chọn điểm đi') {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Vui lòng chọn điểm khởi hành!'
+        });
+        return;
+    }
+    if (!destination || destination === 'Chọn điểm đến') {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Vui lòng chọn điểm đến!'
+        });
+        return;
+    }
+    if (departure === destination) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Điểm khởi hành và điểm đến không được trùng nhau!'
+        });
+        return;
+    }
+    if (!date) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Vui lòng chọn ngày khởi hành!'
+        });
+        return;
+    }
+    // Kiểm tra định dạng ngày
+    if (!date.match(/^\d{2}-\d{2}-\d{4}$/)) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Định dạng ngày không hợp lệ! Vui lòng chọn ngày theo định dạng dd-mm-yyyy.'
         });
         return;
     }
 
     // Lưu thông tin tìm kiếm vào localStorage
     const searchInfo = {
-        departure: departure,
-        destination: destination,
-        date: date
+        departure,
+        destination,
+        departureDate: date
     };
     localStorage.setItem('lastSearch', JSON.stringify(searchInfo));
 
+<<<<<<< Updated upstream
     // Reset sliders and sidebar filters
     initSlider('time', { min: 0, max: 1439 }, updateTimeLabel, filterTrips);
     initSlider('price', { min: 0, max: 2000000 }, updatePriceLabel, filterTrips);
@@ -339,7 +391,34 @@ function saveTrip() {
 
     // Lọc chuyến xe phù hợp
     filterTrips();
+=======
+    // Lưu lịch sử tìm kiếm
+>>>>>>> Stashed changes
     saveSearchHistory(departure, destination, date);
+
+    console.log('Saved to localStorage:', searchInfo);
+
+    // Chuyển hướng sang bookTicket.html
+    try {
+        window.location.href = '../bookTicket/bookTiket.html';
+        console.log('Redirecting to bookTicket.html');
+    } catch (error) {
+        console.error('Redirect failed:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Không thể chuyển hướng. Vui lòng thử lại.'
+        });
+    }
+}
+
+
+// Lưu lịch sử tìm kiếm
+function saveSearchHistory(departure, destination, date) {
+    let userTrips = JSON.parse(localStorage.getItem('userTrips')) || [];
+    userTrips.push({ departure, destination, departureDate: date });
+    localStorage.setItem('userTrips', JSON.stringify(userTrips));
+    console.log('Saved to search history:', { departure, destination, departureDate: date });
 }
 
 // Hiển thị danh sách chuyến xe
