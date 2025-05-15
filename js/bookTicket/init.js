@@ -1,4 +1,5 @@
-// Khởi tạo khi tải trang
+// init.js
+
 document.addEventListener('DOMContentLoaded', () => {
     // Khởi tạo Flatpickr cho trường ngày khởi hành
     flatpickr('#departure-date', {
@@ -7,10 +8,17 @@ document.addEventListener('DOMContentLoaded', () => {
         minDate: 'today'
     });
 
-    // Thêm event listener cho nút tìm kiếm
+    // Thêm event listener cho nút tìm kiếm (để người dùng chủ động tìm kiếm)
     const searchButton = document.querySelector('.search-btn');
     if (searchButton) {
-        searchButton.addEventListener('click', saveTrip);
+        searchButton.addEventListener('click', () => {
+            // Gọi saveTrip từ filterBookTicket.js, nhưng thêm kiểm tra
+            if (typeof saveTrip === 'function') {
+                saveTrip();
+            } else {
+                console.error('saveTrip function is not defined');
+            }
+        });
     }
 
     // Thêm event listener cho form đặt vé
@@ -26,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 idCard: formData.get('idCard'),
                 seatNumber: formData.get('seatNumber'),
                 paymentMethod: formData.get('paymentMethod'),
-                tripInfo: document.getElementById('tripInfo').textContent
+                tripInfo: document.getElementById('tripInfo')?.textContent || ''
             };
 
             Swal.fire({
@@ -56,32 +64,41 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', (e) => {
         if (e.target.classList.contains('bookTicket-select-btn')) {
             console.log('BookTicket select button clicked!');
-            const tripId = e.target.closest('.trip-card').dataset.tripId;
+            const tripId = e.target.closest('.trip-card')?.dataset.tripId;
             console.log('Trip ID:', tripId);
-            selectTrip(tripId);
+            if (tripId && typeof selectTrip === 'function') {
+                selectTrip(tripId);
+            } else {
+                console.error('selectTrip function is not defined or tripId is missing');
+            }
         }
     });
 
-    // Khởi tạo dữ liệu mẫu khi trang load
+    // Điền thông tin vào form nếu có lastSearch
     const searchInfo = JSON.parse(localStorage.getItem('lastSearch')) || {};
-    
-    // Điền thông tin vào form nếu có
+
     if (searchInfo.departure) {
-        document.getElementById('departure').value = searchInfo.departure;
+        const departureSelect = document.getElementById('departure');
+        if (departureSelect) {
+            departureSelect.value = searchInfo.departure;
+        }
     }
     if (searchInfo.destination) {
-        document.getElementById('destination').value = searchInfo.destination;
+        const destinationSelect = document.getElementById('destination');
+        if (destinationSelect) {
+            destinationSelect.value = searchInfo.destination;
+        }
     }
-    if (searchInfo.departureDate) {
-        document.getElementById('departure-date').value = searchInfo.departureDate;
+    if (searchInfo.date) {
+        const dateInput = document.getElementById('departure-date');
+        if (dateInput) {
+            dateInput.value = searchInfo.date;
+        }
     }
 
-    // Kiểm tra xem có đang ở trang bookTiket.html không
-    const currentPageUrl = window.location.pathname;
-    const isOnBookTicketPage = currentPageUrl.includes('bookTiket.html');
-
-    // Chỉ tự động tìm kiếm khi KHÔNG ở trang bookTiket.html
-    if (searchInfo.departure && searchInfo.destination && searchInfo.departureDate && !isOnBookTicketPage) {
-        saveTrip();
+    // Không tự động gọi saveTrip() để tránh vòng lặp reload
+    // Thay vào đó, có thể gọi filterTrips() để hiển thị danh sách chuyến xe nếu cần
+    if (searchInfo.departure && searchInfo.destination && searchInfo.date && typeof filterTrips === 'function') {
+        filterTrips();
     }
 });

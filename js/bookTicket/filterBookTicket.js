@@ -7,6 +7,116 @@ function convertDateToYMD(dateStr) {
     return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
+// Lưu lịch sử tìm kiếm
+function saveSearchHistory(departure, destination, date) {
+    console.log('saveSearchHistory called:', { departure, destination, date });
+    let userTrips = JSON.parse(localStorage.getItem('userTrips')) || [];
+    userTrips.push({ departure, destination, date });
+    localStorage.setItem('userTrips', JSON.stringify(userTrips));
+}
+
+// Xử lý tìm kiếm chuyến xe
+function saveTrip() {
+    console.log('saveTrip called');
+    const departureSelect = document.getElementById('departure');
+    const destinationSelect = document.getElementById('destination');
+    const dateInput = document.getElementById('departure-date');
+
+    // Kiểm tra phần tử tồn tại
+    if (!departureSelect || !destinationSelect || !dateInput) {
+        console.error('Một hoặc nhiều phần tử form không tồn tại');
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Không tìm thấy các trường nhập liệu. Vui lòng kiểm tra HTML.'
+        });
+        return;
+    }
+
+    const departure = departureSelect.options[departureSelect.selectedIndex]?.text.trim();
+    const destination = destinationSelect.options[destinationSelect.selectedIndex]?.text.trim();
+    const date = dateInput.value.trim();
+
+    console.log('Input data:', { departure, destination, date });
+
+    // Kiểm tra thông tin đầu vào
+    if (!departure || departure === 'Chọn điểm khởi hành' || departure === 'Chọn điểm đi') {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Vui lòng chọn điểm khởi hành!'
+        });
+        return;
+    }
+    if (!destination || destination === 'Chọn điểm đến') {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Vui lòng chọn điểm đến!'
+        });
+        return;
+    }
+    if (departure === destination) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Điểm khởi hành và điểm đến không được trùng nhau!'
+        });
+        return;
+    }
+    if (!date) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Vui lòng chọn ngày khởi hành!'
+        });
+        return;
+    }
+    if (!date.match(/^\d{2}-\d{2}-\d{4}$/)) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Định dạng ngày không hợp lệ! Vui lòng chọn ngày theo định dạng dd-mm-yyyy.'
+        });
+        return;
+    }
+
+    // Lưu thông tin tìm kiếm
+    const searchInfo = {
+        departure,
+        destination,
+        date
+    };
+    localStorage.setItem('lastSearch', JSON.stringify(searchInfo));
+
+    // Lưu lịch sử tìm kiếm
+    saveSearchHistory(departure, destination, date);
+
+    // Reset sliders và bộ lọc
+    initSlider('time', { min: 0, max: 1439 }, updateTimeLabel, filterTrips);
+    initSlider('price', { min: 0, max: 2000000 }, updatePriceLabel, filterTrips);
+    const checkboxes = document.querySelectorAll('.sidebar input[type="checkbox"]');
+    checkboxes.forEach(checkbox => checkbox.checked = false);
+    const searchInput = document.querySelector('.search-car');
+    if (searchInput) searchInput.value = '';
+
+    // Lọc chuyến xe
+    filterTrips();
+
+    // Chuyển hướng sang bookTiket.html
+    try {
+        console.log('Attempting to redirect to ../bookTicket/bookTiket.html');
+        window.location.href = '../bookTicket/bookTiket.html';
+    } catch (error) {
+        console.error('Redirect failed:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi!',
+            text: 'Không thể chuyển hướng. Vui lòng thử lại.'
+        });
+    }
+}
+
 // Initialize sliders and sidebar features when the DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     function initializeSliders() {
@@ -28,11 +138,14 @@ document.addEventListener('DOMContentLoaded', () => {
         initSidebarFeatures();
 
         // Attach search button event
-        try {
-            document.querySelector(".search-btn").addEventListener("click", saveTrip);
+        const searchButton = document.querySelector(".search-btn");
+        if (searchButton) {
+            // Xóa sự kiện cũ để tránh trùng lặp
+            searchButton.removeEventListener('click', saveTrip);
+            searchButton.addEventListener('click', saveTrip);
             console.log('search-btn event attached');
-        } catch (e) {
-            console.error('search-btn event error:', e);
+        } else {
+            console.error('search-btn not found');
         }
     }
 
@@ -70,11 +183,6 @@ function initSlider(type, range, updateLabel, onChange) {
 
     if (!leftThumb || !rightThumb || !rangeElement || !leftLabel || !rightLabel) {
         console.error(`Slider elements missing for ${type} slider in container:`, container);
-        console.log('Left thumb:', leftThumb);
-        console.log('Right thumb:', rightThumb);
-        console.log('Range element:', rangeElement);
-        console.log('Left label:', leftLabel);
-        console.log('Right label:', rightLabel);
         return;
     }
 
@@ -107,7 +215,7 @@ function initSlider(type, range, updateLabel, onChange) {
         // Update thumb positions
         leftThumb.style.left = `${leftPos}px`;
         rightThumb.style.left = `${rightPos}px`;
-        leftThumb.style.transform = 'translateY(-50%)'; // Simplify transform
+        leftThumb.style.transform = 'translateY(-50%)';
         rightThumb.style.transform = 'translateY(-50%)';
 
         updateLabel(currentLeft, currentRight, leftLabel, rightLabel);
@@ -303,122 +411,6 @@ function initSidebarFeatures() {
     if (searchInput) {
         searchInput.addEventListener('input', filterTrips);
     }
-}
-
-// Xử lý tìm kiếm chuyến xe
-function saveTrip() {
-    console.log('saveTrip called');
-    const departureSelect = document.getElementById('departure');
-    const destinationSelect = document.getElementById('destination');
-    const date = document.getElementById('departure-date').value.trim();
-
-    // Kiểm tra phần tử tồn tại
-    if (!departureSelect || !destinationSelect || !document.getElementById('departure-date')) {
-        console.error('Một hoặc nhiều phần tử form không tồn tại');
-        Swal.fire({
-            icon: 'error',
-            title: 'Lỗi!',
-            text: 'Không tìm thấy các trường nhập liệu. Vui lòng kiểm tra HTML.'
-        });
-        return;
-    }
-
-    // Lấy text của option được chọn
-    const departure = departureSelect.options[departureSelect.selectedIndex]?.text;
-    const destination = destinationSelect.options[destinationSelect.selectedIndex]?.text;
-
-    console.log('Input data:', { departure, destination, date });
-
-    // Kiểm tra thông tin đầu vào
-    if (!departure || departure === 'Chọn điểm khởi hành' || departure === 'Chọn điểm đi') {
-        Swal.fire({
-            icon: 'error',
-            title: 'Lỗi!',
-            text: 'Vui lòng chọn điểm khởi hành!'
-        });
-        return;
-    }
-    if (!destination || destination === 'Chọn điểm đến') {
-        Swal.fire({
-            icon: 'error',
-            title: 'Lỗi!',
-            text: 'Vui lòng chọn điểm đến!'
-        });
-        return;
-    }
-    if (departure === destination) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Lỗi!',
-            text: 'Điểm khởi hành và điểm đến không được trùng nhau!'
-        });
-        return;
-    }
-    if (!date) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Lỗi!',
-            text: 'Vui lòng chọn ngày khởi hành!'
-        });
-        return;
-    }
-    // Kiểm tra định dạng ngày
-    if (!date.match(/^\d{2}-\d{2}-\d{4}$/)) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Lỗi!',
-            text: 'Định dạng ngày không hợp lệ! Vui lòng chọn ngày theo định dạng dd-mm-yyyy.'
-        });
-        return;
-    }
-
-    // Lưu thông tin tìm kiếm vào localStorage
-    const searchInfo = {
-        departure,
-        destination,
-        departureDate: date
-    };
-    localStorage.setItem('lastSearch', JSON.stringify(searchInfo));
-
-<<<<<<< Updated upstream
-    // Reset sliders and sidebar filters
-    initSlider('time', { min: 0, max: 1439 }, updateTimeLabel, filterTrips);
-    initSlider('price', { min: 0, max: 2000000 }, updatePriceLabel, filterTrips);
-    const checkboxes = document.querySelectorAll('.sidebar input[type="checkbox"]');
-    checkboxes.forEach(checkbox => checkbox.checked = false);
-    const searchInput = document.querySelector('.search-car');
-    if (searchInput) searchInput.value = '';
-
-    // Lọc chuyến xe phù hợp
-    filterTrips();
-=======
-    // Lưu lịch sử tìm kiếm
->>>>>>> Stashed changes
-    saveSearchHistory(departure, destination, date);
-
-    console.log('Saved to localStorage:', searchInfo);
-
-    // Chuyển hướng sang bookTicket.html
-    try {
-        window.location.href = '../bookTicket/bookTiket.html';
-        console.log('Redirecting to bookTicket.html');
-    } catch (error) {
-        console.error('Redirect failed:', error);
-        Swal.fire({
-            icon: 'error',
-            title: 'Lỗi!',
-            text: 'Không thể chuyển hướng. Vui lòng thử lại.'
-        });
-    }
-}
-
-
-// Lưu lịch sử tìm kiếm
-function saveSearchHistory(departure, destination, date) {
-    let userTrips = JSON.parse(localStorage.getItem('userTrips')) || [];
-    userTrips.push({ departure, destination, departureDate: date });
-    localStorage.setItem('userTrips', JSON.stringify(userTrips));
-    console.log('Saved to search history:', { departure, destination, departureDate: date });
 }
 
 // Hiển thị danh sách chuyến xe
