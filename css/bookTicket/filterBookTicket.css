@@ -167,3 +167,141 @@
         font-size: 14px;
     }
 }
+.no-results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto; /* Căn giữa trong container */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.no-results:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.no-results__icon i {
+    font-size: 60px;
+    color: #3b82f6; /* Xanh dương nổi bật */
+    margin-bottom: 20px;
+    animation: iconPulse 2s infinite ease-in-out;
+}
+
+.no-results__title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1f2937; /* Xám đậm */
+    margin: 10px 0;
+}
+
+.no-results__message {
+    font-size: 16px;
+    color: #6b7280; /* Xám nhạt */
+    margin: 10px 0 20px;
+}
+
+.no-results__suggestions {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    width: 100%;
+}
+
+.no-results__suggestions li {
+    font-size: 15px;
+    color: #374151; /* Xám trung */
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.no-results__suggestions li i {
+    font-size: 16px;
+    color: #3b82f6;
+    margin-right: 8px;
+}
+
+.no-results__suggestions li a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.no-results__suggestions li a:hover {
+    text-decoration: underline;
+}
+
+.no-results__retry-btn {
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.no-results__retry-btn:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+
+.no-results__retry-btn:active {
+    transform: scale(0.95);
+}
+
+/* Hiệu ứng pulse cho biểu tượng */
+@keyframes iconPulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 600px) {
+    .no-results {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    .no-results__icon i {
+        font-size: 48px;
+    }
+
+    .no-results__title {
+        font-size: 18px;
+    }
+
+    .no-results__message {
+        font-size: 14px;
+    }
+
+    .no-results__suggestions li {
+        font-size: 14px;
+    }
+
+    .no-results__retry-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}

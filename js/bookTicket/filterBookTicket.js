@@ -425,24 +425,63 @@ function displayTrips(trips) {
 }
 
 // Hiển thị thông báo không tìm thấy kết quả
+// function displayNoResults() {
+//     const tripsContainer = document.querySelector('.trips-container');
+//     if (!tripsContainer) return;
+
+//     tripsContainer.innerHTML = `
+//         <div class="no-results">
+//             <i class="fa-solid fa-bus-simple"></i>
+//             <p>Không tìm thấy chuyến xe phù hợp</p>
+//             <p>Vui lòng thử lại với:</p>
+//             <ul>
+//                 <li>Ngày khởi hành khác</li>
+//                 <li>Tuyến đường khác</li>
+//                 <li>Hoặc liên hệ hotline để được hỗ trợ</li>
+//             </ul>
+//         </div>
+//     `;
+// }
 function displayNoResults() {
     const tripsContainer = document.querySelector('.trips-container');
     if (!tripsContainer) return;
 
     tripsContainer.innerHTML = `
         <div class="no-results">
-            <i class="fa-solid fa-bus-simple"></i>
-            <p>Không tìm thấy chuyến xe phù hợp</p>
-            <p>Vui lòng thử lại với:</p>
-            <ul>
-                <li>Ngày khởi hành khác</li>
-                <li>Tuyến đường khác</li>
-                <li>Hoặc liên hệ hotline để được hỗ trợ</li>
+            <div class="no-results__icon">
+                <i class="fa-solid fa-bus-simple"></i>
+            </div>
+            <h3 class="no-results__title">Không tìm thấy chuyến xe phù hợp</h3>
+            <p class="no-results__message">Hãy thử lại với các tùy chọn khác hoặc liên hệ để được hỗ trợ.</p>
+            <ul class="no-results__suggestions">
+                <li><i class="fa-solid fa-calendar-alt"></i> Thay đổi ngày khởi hành</li>
+                <li><i class="fa-solid fa-map-marker-alt"></i> Chọn tuyến đường khác</li>
+                <li><i class="fa-solid fa-phone"></i> Liên hệ hotline: <a href="../contruction/contruction.html">1900 1234</a></li>
             </ul>
+            <button class="no-results__retry-btn">Thử lại</button>
         </div>
     `;
-}
 
+    // Thêm sự kiện cho nút "Thử lại"
+    const retryButton = document.querySelector('.no-results__retry-btn');
+    if (retryButton) {
+        retryButton.addEventListener('click', () => {
+            // Reset form tìm kiếm
+            const departureSelect = document.getElementById('departure');
+            const destinationSelect = document.getElementById('destination');
+            const dateInput = document.getElementById('departure-date');
+            if (departureSelect) departureSelect.value = '';
+            if (destinationSelect) destinationSelect.value = '';
+            if (dateInput) dateInput.value = '';
+            // Xóa lastSearch
+            localStorage.removeItem('lastSearch');
+            // Gọi lại filterTrips để làm mới danh sách
+            if (typeof filterTrips === 'function') {
+                filterTrips();
+            }
+        });
+    }
+}
 // Tạo card chuyến xe
 function createTripCard(trip) {
     const [departure, destination] = trip.route.split(' - ').map(s => s.trim());
