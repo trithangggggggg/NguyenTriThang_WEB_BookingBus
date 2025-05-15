@@ -1,239 +1,3 @@
-// const phoneRegex = /^(0[3|5|7|8|9])+([0-9]{8})$/;
-// const nameRegex = /^[a-zA-ZÀ-ỹ\s]+$/;
-
-// // Khởi tạo từ localStorage
-// let bookedSeats = JSON.parse(localStorage.getItem('bookedSeats')) || {};
-
-// function showBookingForm(trip) {
-//     const overlay = document.getElementById('bookingFormOverlay');
-//     if (!overlay) {
-//         Swal.fire({
-//             icon: 'error',
-//             title: 'Lỗi!',
-//             text: 'Không tìm thấy form đặt vé.'
-//         });
-//         return;
-//     }
-
-//     overlay.style.display = 'flex';
-//     const tripInfo = document.getElementById('tripInfo');
-//     if (tripInfo) {
-//         tripInfo.textContent = `${trip.busCompany} - ${trip.departureTime} - ${trip.route}`;
-//     }
-
-//     // Tạo danh sách ghế
-//     const seatSelection = document.querySelector('.seat-selection');
-//     const tripId = `${trip.busCompany} - ${trip.departureTime} - ${trip.route}`; // Sử dụng tripInfo làm tripId
-//     if (seatSelection) {
-//         seatSelection.innerHTML = '';
-//         for (let i = 1; i <= trip.seats; i++) {
-//             const seat = `Ghế ${i}`;
-//             // Kiểm tra ghế đã đặt với tripId
-//             const isBooked = bookedSeats[tripId]?.includes(seat) || false;
-//             const seatHtml = `
-//                 <input type="radio" id="${seat}" name="seatNumber" value="${seat}" ${isBooked ? 'disabled' : ''}>
-//                 <label for="${seat}">${seat}</label>
-//             `;
-//             seatSelection.insertAdjacentHTML('beforeend', seatHtml);
-//         }
-//     }
-
-//     // Thêm field-message nếu chưa có
-//     document.querySelectorAll('.form-field').forEach(field => {
-//         if (!field.querySelector('.field-message')) {
-//             const message = document.createElement('div');
-//             message.className = 'field-message';
-//             field.appendChild(message);
-//         }
-//     });
-// }
-
-// function closeBookingForm() {
-//     const overlay = document.getElementById('bookingFormOverlay');
-//     if (overlay) {
-//         overlay.style.display = 'none';
-//         const form = document.getElementById('bookingForm');
-//         form.reset();
-//         document.querySelectorAll('.field-message').forEach(el => {
-//             el.className = 'field-message';
-//             el.textContent = '';
-//         });
-//     }
-// }
-
-// function validateForm() {
-//     const form = document.getElementById('bookingForm');
-//     const fullName = form.fullName.value.trim();
-//     const phone = form.phone.value.trim();
-//     const paymentMethod = form.paymentMethod.value;
-//     const selectedSeats = Array.from(form.querySelectorAll('input[name="seatNumber"]:checked')).map(input => input.value);
-//     const submitBtn = form.querySelector('.confirm-btn');
-
-//     let isValid = true;
-
-//     const nameMessage = form.querySelector('input[name="fullName"]').parentElement.querySelector('.field-message');
-//     if (fullName) {
-//         if (!nameRegex.test(fullName)) {
-//             nameMessage.className = 'field-message error';
-//             nameMessage.textContent = 'Họ và tên chỉ được chứa chữ cái và dấu tiếng Việt';
-//             isValid = false;
-//         } else {
-//             nameMessage.className = 'field-message success';
-//             nameMessage.textContent = 'Họ và tên hợp lệ';
-//         }
-//     } else {
-//         nameMessage.className = 'field-message';
-//         nameMessage.textContent = '';
-//     }
-
-//     const phoneMessage = form.querySelector('input[name="phone"]').parentElement.querySelector('.field-message');
-//     if (phone) {
-//         if (!phoneRegex.test(phone)) {
-//             phoneMessage.className = 'field-message error';
-//             phoneMessage.textContent = 'Số điện thoại không hợp lệ (bắt đầu 03, 05, 07, 08, 09, đủ 10 số)';
-//             isValid = false;
-//         } else {
-//             phoneMessage.className = 'field-message success';
-//             phoneMessage.textContent = 'Số điện thoại hợp lệ';
-//         }
-//     } else {
-//         phoneMessage.className = 'field-message';
-//         nameMessage.textContent = '';
-//     }
-
-//     const paymentMessage = form.querySelector('select[name="paymentMethod"]').parentElement.querySelector('.field-message');
-//     if (paymentMethod) {
-//         paymentMessage.className = 'field-message success';
-//         paymentMessage.textContent = 'Phương thức thanh toán hợp lệ';
-//     } else {
-//         paymentMessage.className = 'field-message';
-//         paymentMessage.textContent = '';
-//     }
-
-//     const seatMessage = form.querySelector('.seat-selection').parentElement.querySelector('.field-message');
-//     if (selectedSeats.length > 0) {
-//         seatMessage.className = 'field-message success';
-//         seatMessage.textContent = 'Đã chọn ghế hợp lệ';
-//     } else {
-//         seatMessage.className = 'field-message';
-//         seatMessage.textContent = '';
-//     }
-
-//     submitBtn.disabled = !isValid || !fullName || !phone || !paymentMethod || selectedSeats.length === 0;
-//     return isValid;
-// }
-
-// function handleSubmit(event) {
-//     event.preventDefault();
-
-//     const form = document.getElementById('bookingForm');
-//     const fullName = form.fullName.value.trim();
-//     const phone = form.phone.value.trim();
-//     const paymentMethod = form.paymentMethod.value;
-//     const selectedSeats = Array.from(form.querySelectorAll('input[name="seatNumber"]:checked')).map(input => input.value);
-
-//     let isValid = true;
-
-//     const nameMessage = form.querySelector('input[name="fullName"]').parentElement.querySelector('.field-message');
-//     if (!fullName) {
-//         nameMessage.className = 'field-message error';
-//         nameMessage.textContent = 'Vui lòng nhập họ và tên';
-//         isValid = false;
-//     } else if (!nameRegex.test(fullName)) {
-//         nameMessage.className = 'field-message error';
-//         nameMessage.textContent = 'Họ và tên chỉ được chứa chữ cái và dấu tiếng Việt';
-//         isValid = false;
-//     }
-
-//     const phoneMessage = form.querySelector('input[name="phone"]').parentElement.querySelector('.field-message');
-//     if (!phone) {
-//         phoneMessage.className = 'field-message error';
-//         phoneMessage.textContent = 'Vui lòng nhập số điện thoại';
-//         isValid = false;
-//     } else if (!phoneRegex.test(phone)) {
-//         phoneMessage.className = 'field-message error';
-//         phoneMessage.textContent = 'Số điện thoại không hợp lệ (bắt đầu 03, 05, 07, 08, 09, đủ 10 số)';
-//         isValid = false;
-//     }
-
-//     const paymentMessage = form.querySelector('select[name="paymentMethod"]').parentElement.querySelector('.field-message');
-//     if (!paymentMethod) {
-//         paymentMessage.className = 'field-message error';
-//         paymentMessage.textContent = 'Vui lòng chọn phương thức thanh toán';
-//         isValid = false;
-//     }
-
-//     const seatMessage = form.querySelector('.seat-selection').parentElement.querySelector('.field-message');
-//     if (selectedSeats.length === 0) {
-//         seatMessage.className = 'field-message error';
-//         seatMessage.textContent = 'Vui lòng chọn ít nhất một ghế';
-//         isValid = false;
-//     }
-
-//     if (!isValid) return;
-
-//     const tripInfo = document.getElementById('tripInfo').textContent;
-//     const bookingData = {
-//         fullName,
-//         phone,
-//         paymentMethod,
-//         seats: selectedSeats,
-//         tripInfo,
-//         tripId: tripId,
-//         timestamp: new Date().toISOString()
-//     };
-
-//     // Cập nhật ghế đã đặt
-//     if (!bookedSeats[tripId]) {
-//         bookedSeats[tripId] = [];
-//     }
-//     selectedSeats.forEach(seat => {
-//         if (!bookedSeats[tripId].includes(seat)) {
-//             bookedSeats[tripId].push(seat);
-//         }
-//     });
-
-//     // Lưu vào localStorage
-//     try {
-//         localStorage.setItem('bookedSeats', JSON.stringify(bookedSeats));
-//         let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
-//         bookings.push(bookingData);
-//         localStorage.setItem('bookings', JSON.stringify(bookings));
-
-//         // Kiểm tra dữ liệu đã lưu
-//         console.log('Bookings:', JSON.parse(localStorage.getItem('bookings')));
-//         console.log('Booked Seats:', JSON.parse(localStorage.getItem('bookedSeats')));
-//     } catch (error) {
-//         console.error('Lỗi khi lưu vào localStorage:', error);
-//         Swal.fire({
-//             icon: 'error',
-//             title: 'Lỗi!',
-//             text: 'Không thể lưu thông tin đặt vé. Vui lòng thử lại.'
-//         });
-//         return;
-//     }
-
-//     Swal.fire({
-//         icon: 'success',
-//         title: 'Thành công!',
-//         text: 'Đặt vé thành công!'
-//     });
-
-//     closeBookingForm();
-// }
-
-// document.addEventListener('DOMContentLoaded', () => {
-//     const form = document.getElementById('bookingForm');
-//     const closeBtn = form.querySelector('.close-btn');
-//     const cancelBtn = form.querySelector('.cancel-btn');
-
-//     form.addEventListener('input', validateForm);
-//     form.addEventListener('change', validateForm);
-//     form.addEventListener('submit', handleSubmit);
-//     closeBtn.addEventListener('click', closeBookingForm);
-//     cancelBtn.addEventListener('click', closeBookingForm);
-// });
-
 const phoneRegex = /^(0[3|5|7|8|9])+([0-9]{8})$/;
 const nameRegex = /^[a-zA-ZÀ-ỹ\s]+$/;
 
@@ -243,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const cancelBtn = bookingForm.querySelector('.cancel-btn');
     const closeBtn = bookingForm.querySelector('.close-btn');
     let selectedTrip = null;
-    let selectedSeat = null;
+    let selectedSeats = [];
 
     // Thêm field-message cho các trường
     ['fullName', 'phone', 'paymentMethod', '.seat-selection'].forEach(selector => {
@@ -271,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         selectedTrip = trip;
-        selectedSeat = null;
+        selectedSeats = [];
 
         // Kiểm tra nếu chuyến xe hết ghế
         if (trip.seats <= 0) {
@@ -285,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         bookingFormOverlay.style.display = 'flex';
 
-        // Hiển thị thông tin chuyến xe theo cách đơn giản
+        // Hiển thị thông tin chuyến xe
         const tripInfo = document.getElementById('tripInfo');
         if (tripInfo) {
             tripInfo.textContent = `${trip.busCompany || 'N/A'} - ${trip.departureTime || 'N/A'} - ${trip.route || 'N/A'}`;
@@ -296,40 +60,50 @@ document.addEventListener('DOMContentLoaded', function () {
         validateForm();
     };
 
-    // Tạo giao diện chọn ghế
-    function renderSeatSelection(trip) {
-        const seatSelection = bookingForm.querySelector('.seat-selection');
-        seatSelection.innerHTML = '';
-        const buses = JSON.parse(localStorage.getItem('buses')) || [];
-        const bus = buses.find(b => b.busId === trip.busId);
-        const totalSeats = bus ? bus.seats : 29;
-        const bookedSeats = getBookedSeats(trip.tripId);
-        let seatHTML = '<div class="seat-grid">';
-        
-        for (let i = 1; i <= totalSeats; i++) {
-            const isBooked = bookedSeats.includes(i);
+   function renderSeatSelection(trip) {
+    const seatSelection = bookingForm.querySelector('.seat-selection');
+    seatSelection.innerHTML = '';
+    const buses = JSON.parse(localStorage.getItem('buses')) || [];
+    const bus = buses.find(b => b.busId === trip.busId);
+    const totalSeats = bus ? bus.seats : 29;
+    const bookedSeats = getBookedSeats(trip.tripId);
+
+    const seatsPerRow = 4; // 2+2 với lối đi
+    const rows = Math.ceil(totalSeats / seatsPerRow);
+    let seatHTML = '<div class="seat-grid">';
+
+    for (let row = 1; row <= rows; row++) {
+        seatHTML += `<div class="seat-row"><span class="row-label">${row}</span>`;
+        for (let i = 1; i <= seatsPerRow; i++) {
+            const seatNum = (row - 1) * seatsPerRow + i;
+            if (seatNum > totalSeats) break;
+            const isBooked = bookedSeats.includes(seatNum);
             seatHTML += `
-                <button class="seat ${isBooked ? 'booked' : ''}" 
-                        data-seat="${i}" 
-                        ${isBooked ? 'disabled' : ''}>
-                    ${i}
-                </button>
+                <label class="seat-label">
+                    <input type="checkbox" class="seat-checkbox" data-seat="${seatNum}" ${isBooked ? 'disabled' : ''}>
+                    <span class="seat">${seatNum}</span>
+                </label>
             `;
+            if (i === 2) seatHTML += '<div class="aisle"></div>'; // Thêm lối đi sau ghế thứ 2
         }
         seatHTML += '</div>';
-        seatSelection.innerHTML = seatHTML;
-
-        // Thêm sự kiện chọn ghế
-        seatSelection.querySelectorAll('.seat:not(.booked)').forEach(seat => {
-            seat.addEventListener('click', function () {
-                seatSelection.querySelectorAll('.seat').forEach(s => s.classList.remove('selected'));
-                this.classList.add('selected');
-                selectedSeat = parseInt(this.dataset.seat);
-                validateForm();
-            });
-        });
     }
+    seatHTML += '</div>';
+    seatSelection.innerHTML = seatHTML;
 
+    // Thêm sự kiện chọn ghế
+    seatSelection.querySelectorAll('.seat-checkbox:not(:disabled)').forEach(checkbox => {
+        checkbox.addEventListener('change', function () {
+            const seatNumber = parseInt(this.dataset.seat);
+            if (this.checked) {
+                selectedSeats.push(seatNumber);
+            } else {
+                selectedSeats = selectedSeats.filter(seat => seat !== seatNumber);
+            }
+            validateForm();
+        });
+    });
+}
     // Lấy danh sách ghế đã đặt
     function getBookedSeats(tripId) {
         const tickets = JSON.parse(localStorage.getItem('tickets')) || [];
@@ -343,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
         bookingFormOverlay.style.display = 'none';
         bookingForm.reset();
         selectedTrip = null;
-        selectedSeat = null;
+        selectedSeats = [];
         bookingForm.querySelector('.seat-selection').innerHTML = '';
         bookingForm.querySelector('.confirm-btn').disabled = true;
         document.querySelectorAll('.field-message').forEach(el => {
@@ -408,13 +182,13 @@ document.addEventListener('DOMContentLoaded', function () {
         // Validate ghế
         const seatField = bookingForm.querySelector('.seat-selection').parentElement;
         const seatMessage = seatField.querySelector('.field-message');
-        if (!selectedSeat) {
+        if (selectedSeats.length === 0) {
             seatMessage.className = 'field-message error';
-            seatMessage.textContent = 'Vui lòng chọn một ghế';
+            seatMessage.textContent = 'Vui lòng chọn ít nhất một ghế';
             isValid = false;
         } else {
             seatMessage.className = 'field-message success';
-            seatMessage.textContent = 'Đã chọn ghế hợp lệ';
+            seatMessage.textContent = `Đã chọn ${selectedSeats.length} ghế: ${selectedSeats.join(', ')}`;
         }
 
         confirmBtn.disabled = !isValid;
@@ -437,57 +211,62 @@ document.addEventListener('DOMContentLoaded', function () {
         const phone = document.getElementById('phone').value.trim();
         const paymentMethod = document.getElementById('paymentMethod').value;
 
-        // Tạo mã vé và khách hàng
-        const ticketId = 'V' + Date.now().toString().slice(-6);
+        // Tạo mã khách hàng
         const customerId = 'KH' + Date.now().toString().slice(-6);
-
-        // Lưu vé vào tickets
-        const newTicket = {
-            ticketId,
-            tripId: selectedTrip.tripId,
-            busId: selectedTrip.busId,
-            seatPosition: selectedSeat,
-            customerName: fullName,
-            customerId,
-            phone,
-            pickup: selectedTrip.route.split(' - ')[0],
-            dropoff: selectedTrip.route.split(' - ')[1],
-            price: selectedTrip.price,
-            status: paymentMethod === 'cash' ? 'pending' : 'paid',
-            status: 'paid',
-            bookingTime: new Date().toISOString().slice(0, 16).replace('T', ' ')
-        };
-
         let tickets = JSON.parse(localStorage.getItem('tickets')) || [];
-        tickets.push(newTicket);
+        let ticketIds = [];
+
+        // Tạo vé cho từng ghế
+        selectedSeats.forEach(seat => {
+            const ticketId = 'V' + (Date.now() + seat).toString().slice(-6);
+            ticketIds.push(ticketId);
+            const newTicket = {
+                ticketId,
+                tripId: selectedTrip.tripId,
+                busId: selectedTrip.busId,
+                seatPosition: seat,
+                customerName: fullName,
+                customerId,
+                phone,
+                pickup: selectedTrip.route.split(' - ')[0],
+                dropoff: selectedTrip.route.split(' - ')[1],
+                price: selectedTrip.price,
+                status: paymentMethod === 'cash' ? 'pending' : 'paid',
+                bookingTime: new Date().toISOString().slice(0, 16).replace('T', ' ')
+            };
+            tickets.push(newTicket);
+        });
+
+        // Lưu vé
         localStorage.setItem('tickets', JSON.stringify(tickets));
 
         // Cập nhật số ghế trong trips
         let trips = JSON.parse(localStorage.getItem('trips')) || [];
         const tripIndex = trips.findIndex(t => t.tripId === selectedTrip.tripId);
         if (tripIndex !== -1) {
-            trips[tripIndex].seats -= 1;
+            trips[tripIndex].seats -= selectedSeats.length;
             localStorage.setItem('trips', JSON.stringify(trips));
         }
 
         // Lưu thông tin khách hàng vào customers
         let customers = JSON.parse(localStorage.getItem('customers')) || [];
         const existingCustomer = customers.find(c => c.phone === phone);
+        const totalPrice = (parseInt(selectedTrip.price.replace(/[^0-9]/g, '')) * selectedSeats.length).toString() + '₫';
         if (existingCustomer) {
-            existingCustomer.bookingHistory += `, ${ticketId} - ${selectedTrip.tripId}`;
+            existingCustomer.bookingHistory += `, ${ticketIds.join(', ')} - ${selectedTrip.tripId}`;
             existingCustomer.totalSpent = (
                 parseInt(existingCustomer.totalSpent.replace(/[^0-9]/g, '')) + 
-                parseInt(selectedTrip.price.replace(/[^0-9]/g, ''))
+                parseInt(selectedTrip.price.replace(/[^0-9]/g, '')) * selectedSeats.length
             ).toString() + '₫';
         } else {
             customers.push({
                 customerId,
                 name: fullName,
                 phone,
-                bookingHistory: `${ticketId} - ${selectedTrip.tripId}`,
-                totalSpent: selectedTrip.price,
-                usualPickup: newTicket.pickup,
-                usualDropoff: newTicket.dropoff
+                bookingHistory: `${ticketIds.join(', ')} - ${selectedTrip.tripId}`,
+                totalSpent: totalPrice,
+                usualPickup: selectedTrip.route.split(' - ')[0],
+                usualDropoff: selectedTrip.route.split(' - ')[1]
             });
         }
         localStorage.setItem('customers', JSON.stringify(customers));
@@ -496,7 +275,7 @@ document.addEventListener('DOMContentLoaded', function () {
         Swal.fire({
             icon: 'success',
             title: 'Đặt vé thành công!',
-            text: `Mã vé: ${ticketId}. Vui lòng lưu mã vé để kiểm tra.`,
+            text: `Mã vé: ${ticketIds.join(', ')}. Vui lòng lưu mã vé để kiểm tra.`,
             showConfirmButton: true
         }).then(() => {
             closeForm();
