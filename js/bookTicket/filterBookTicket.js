@@ -551,3 +551,6 @@ function createTripCard(trip) {
         </div>
     `;
 }
+console.log("dang bi bug");
+console.log("dang bi bug");
+console.log("dang bi bug");
