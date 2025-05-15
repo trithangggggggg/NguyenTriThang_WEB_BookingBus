@@ -6,7 +6,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.7);
     justify-content: center;
     align-items: center;
     z-index: 2000;
@@ -15,76 +15,76 @@
 /* Form */
 #bookingForm {
     background: #ffffff;
-    padding: 16px;
-    border-radius: 12px;
+    padding: 12px;
+    border-radius: 10px;
     width: 90%;
-    max-width: 360px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    max-width: 340px; /* Thu nhỏ form */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
     position: relative;
-    animation: slideUp 0.4s ease-out;
+    animation: slideUp 0.3s ease-out;
     border: 1px solid #e5e7eb;
 }
 
 @keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 /* Trip Info */
 #tripInfo {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     color: #1e293b;
     text-align: center;
-    margin-bottom: 12px;
-    padding: 6px;
+    margin-bottom: 10px;
+    padding: 5px;
     background: linear-gradient(to right, #bae6fd, #e0f2fe);
-    border-radius: 6px;
+    border-radius: 5px;
     border: 1px solid #93c5fd;
 }
 
 /* Form Field */
 .form-field {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     position: relative;
 }
 
 .form-field label {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     color: #1e293b;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     display: block;
 }
 
 .form-field input,
 .form-field select {
     width: 100%;
-    padding: 8px;
+    padding: 6px;
     border: 2px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 13px;
+    border-radius: 5px;
+    font-size: 12px;
     color: #1e293b;
     background: #f9fafb;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .form-field input:focus,
 .form-field select:focus {
     border-color: #2563eb;
-    box-shadow: 0 0 8px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 0 6px rgba(37, 99, 235, 0.15);
     outline: none;
     background: #fff;
 }
 
 /* Notification Message */
 .field-message {
-    font-size: 11px;
-    padding: 5px 8px;
-    border-radius: 5px;
-    margin-top: 4px;
+    font-size: 10px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    margin-top: 3px;
     display: none;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .field-message.error {
@@ -101,55 +101,69 @@
 
 /* Seat Selection */
 .seat-selection {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
     padding: 10px;
     background: #f1f5f9;
     border-radius: 6px;
     border: 1px solid #d1d5db;
-    max-height: 160px;
+    margin-bottom: 10px;
+    max-height: 220px; /* Giảm chiều cao để gọn hơn */
     overflow-y: auto;
 }
 
-.seat-selection .row {
-    display: flex;
-    flex-direction: row;
+.seat-grid {
+    display: grid;
     gap: 6px;
-    overflow-x: auto;
-    white-space: nowrap;
-    padding-bottom: 4px;
+    justify-content: center;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.row-label {
+    width: 18px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #1e293b;
+    text-align: right;
+    margin-right: 6px;
+}
+
+.seat-label {
+    position: relative;
+    display: inline-block;
+}
+
+.seat-checkbox {
+    display: none; /* Ẩn checkbox mặc định */
 }
 
 .seat {
-    flex: 0 0 auto;
-    padding: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px; /* Thu nhỏ ghế */
+    height: 30px;
+    border-radius: 5px;
     border: 2px solid #d1d5db;
-    border-radius: 6px;
-    background: #fff;
+    background: #ffffff;
     font-size: 11px;
     font-weight: 500;
     color: #1e293b;
     cursor: pointer;
-    text-align: center;
-    min-width: 40px;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
-.seat:hover:not(.booked) {
-    border-color: #2563eb;
-    background: #eff6ff;
-    transform: scale(1.05);
-}
-
-.seat.selected {
+.seat-checkbox:checked + .seat {
     background: #22c55e;
     color: #fff;
     border-color: #22c55e;
-    transform: scale(1.05);
+    transform: scale(1.08);
 }
 
-.seat.booked {
+.seat-checkbox:disabled + .seat {
     background: #ef4444;
     color: #fff;
     border-color: #ef4444;
@@ -157,30 +171,41 @@
     opacity: 0.7;
 }
 
+.seat:hover:not(.seat-checkbox:disabled + .seat) {
+    border-color: #2563eb;
+    background: #eff6ff;
+    transform: scale(1.03);
+}
+
+.aisle {
+    width: 20px; /* Giảm khoảng cách lối đi */
+    background: transparent;
+}
+
 /* Form Buttons */
 .form-buttons {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     justify-content: center;
-    margin-top: 12px;
+    margin-top: 10px;
 }
 
 .confirm-btn {
     background: #22c55e;
     color: #fff;
-    padding: 8px 20px;
+    padding: 6px 16px; /* Thu nhỏ nút */
     border: none;
-    border-radius: 6px;
-    font-size: 13px;
+    border-radius: 5px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .confirm-btn:hover:not(:disabled) {
     background: #16a34a;
-    transform: translateY(-2px);
-    box-shadow: 0 3px 8px rgba(22, 163, 74, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.2);
 }
 
 .confirm-btn:disabled {
@@ -193,111 +218,117 @@
 .close-btn {
     background: #ef4444;
     color: #fff;
-    padding: 8px 20px;
+    padding: 6px 16px;
     border: none;
-    border-radius: 6px;
-    font-size: 13px;
+    border-radius: 5px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .cancel-btn:hover,
 .close-btn:hover {
     background: #dc2626;
-    transform: translateY(-2px);
-    box-shadow: 0 3px 8px rgba(220, 38, 38, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.2);
 }
 
 .close-btn {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    padding: 5px 8px;
+    top: 8px;
+    right: 8px;
+    padding: 4px 6px;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
     #bookingForm {
-        padding: 12px;
+        padding: 10px;
         max-width: 320px;
     }
     #tripInfo {
-        font-size: 13px;
+        font-size: 12px;
     }
     .form-field label {
-        font-size: 12px;
+        font-size: 11px;
     }
     .form-field input,
     .form-field select {
-        padding: 7px;
-        font-size: 12px;
+        padding: 5px;
+        font-size: 11px;
     }
     .seat-selection {
-        gap: 5px;
-        max-height: 140px;
-    }
-    .seat-selection .row {
-        gap: 5px;
+        max-height: 200px;
     }
     .seat {
-        padding: 5px;
+        width: 28px;
+        height: 28px;
         font-size: 10px;
-        min-width: 35px;
+    }
+    .aisle {
+        width: 15px;
+    }
+    .row-label {
+        width: 16px;
+        font-size: 10px;
     }
     .form-buttons {
         flex-direction: column;
-        gap: 8px;
-    }
-    .confirm-btn,
-    .cancel-btn,
-    .close-btn {
-        padding: 7px 16px;
-        font-size: 12px;
-    }
-    .field-message {
-        font-size: 10px;
-    }
-}
-
-@media (max-width: 390px) {
-    #bookingForm {
-        padding: 10px;
-        max-width: 280px;
-    }
-    #tripInfo {
-        font-size: 12px;
-    }
-    .form-field label {
-        font-size: 11px;
-    }
-    .form-field input,
-    .form-field select {
-        padding: 6px;
-        font-size: 11px;
-    }
-    .seat-selection {
-        gap: 4px;
-        max-height: 120px;
-    }
-    .seat-selection .row {
-        gap: 4px;
-    }
-    .seat {
-        padding: 4px;
-        font-size: 9px;
-        min-width: 30px;
-    }
-    .form-buttons {
         gap: 6px;
     }
     .confirm-btn,
     .cancel-btn,
     .close-btn {
-        padding: 6px 14px;
+        padding: 5px 14px;
         font-size: 11px;
     }
     .field-message {
         font-size: 9px;
+    }
+}
+
+@media (max-width: 390px) {
+    #bookingForm {
+        padding: 8px;
+        max-width: 300px;
+    }
+    #tripInfo {
+        font-size: 11px;
+    }
+    .form-field label {
+        font-size: 10px;
+    }
+    .form-field input,
+    .form-field select {
+        padding: 4px;
+        font-size: 10px;
+    }
+    .seat-selection {
+        max-height: 180px;
+    }
+    .seat {
+        width: 26px;
+        height: 26px;
+        font-size: 9px;
+    }
+    .aisle {
+        width: 12px;
+    }
+    .row-label {
+        width: 14px;
+        font-size: 9px;
+    }
+    .form-buttons {
+        gap: 5px;
+    }
+    .confirm-btn,
+    .cancel-btn,
+    .close-btn {
+        padding: 4px 12px;
+        font-size: 10px;
+    }
+    .field-message {
+        font-size: 8px;
     }
 }

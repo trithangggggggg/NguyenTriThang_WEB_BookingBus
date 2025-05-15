@@ -238,176 +238,188 @@
       </section>
       <!-- ================================================================================================== -->
       <!-- Quản lý vé -->
-      <section id="ve" class="content-section">
+     <section id="ve" class="content-section">
+    <div class="section-header">
         <h2 class="section-title">
-          <i class="fas fa-ticket-alt"></i> Quản lý vé
+            <i class="fas fa-ticket-alt"></i> Quản lý vé
         </h2>
-        <div class="content-box">
-          <div class="table-container">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Mã vé</th>
-                  <th>Mã chuyến</th>
-                  <th>Mã xe / Biển số</th>
-                  <th>Vị trí ghế</th>
-                  <th>Tên khách hàng</th>
-                  <th>Số điện thoại</th>
-                  <th>Điểm lên xe</th>
-                  <th>Điểm xuống xe</th>
-                  <th>Giá vé</th>
-                  <th>Trạng thái vé</th>
-                  <th>Thời gian đặt vé</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="tickets-table-body" class="small-text"></tbody>
-            </table>
-          </div>
-          <div class="action-bar">
-            <button class="add-button" id="add-ticket-button">Thêm vé</button>
-          </div>
+        <div class="search-bar">
+            <input type="text" id="search-phone" placeholder="Nhập số điện thoại để tìm kiếm">
+            <button class="search-button" id="search-ticket-button"><i class="fas fa-search"></i> Tìm kiếm</button>
         </div>
-        <!-- Modal for adding/editing ticket -->
-        <div id="add-ticket-modal" class="modal-overlay" style="display:none">
-          <div class="modal">
+    </div>
+    <div class="content-box">
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã vé</th>
+                        <th>Mã chuyến</th>
+                        <th>Mã xe / Biển số</th>
+                        <th>Vị trí ghế</th>
+                        <th>Tên khách hàng</th>
+                        <th>Số điện thoại</th>
+                        <th>Điểm lên xe</th>
+                        <th>Điểm xuống xe</th>
+                        <th>Giá vé</th>
+                        <th>Trạng thái vé</th>
+                        <th>Thời gian đặt vé</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="tickets-table-body" class="small-text"></tbody>
+            </table>
+        </div>
+        <div class="action-bar">
+            <button class="add-button" id="add-ticket-button">Thêm vé</button>
+        </div>
+    </div>
+    <!-- Modal for adding/editing ticket -->
+    <div id="add-ticket-modal" class="modal-overlay" style="display:none">
+        <div class="modal">
             <div class="modal-header">
-              <h2 id="ticket-modal-title">Thêm vé mới</h2>
-              <button class="modal-close" id="ticket-modal-close-button">×</button>
+                <h2 id="ticket-modal-title">Thêm vé mới</h2>
+                <button class="modal-close" id="ticket-modal-close-button">×</button>
             </div>
             <form id="add-ticket-form">
-              <div>
-                <label for="ticket-id">Mã vé</label>
-                <input type="text" id="ticket-id" placeholder="VD: TK001">
-                <span class="error-message" id="ticket-id-error"></span>
-              </div>
-              <div>
-                <label for="ticket-trip-id">Mã chuyến</label>
-                <input type="text" id="ticket-trip-id" placeholder="VD: CX004">
-                <span class="error-message" id="ticket-trip-id-error"></span>
-              </div>
-              <div>
-                <label for="ticket-bus-id">Mã xe / Biển số</label>
-                <input type="text" id="ticket-bus-id" placeholder="VD: 29B-12345">
-                <span class="error-message" id="ticket-bus-id-error"></span>
-              </div>
-              <div>
-                <label for="ticket-seat">Vị trí ghế</label>
-                <input type="text" id="ticket-seat" placeholder="VD: A12">
-                <span class="error-message" id="ticket-seat-error"></span>
-              </div>
-              <div>
-                <label for="ticket-customer">Tên khách hàng</label>
-                <input type="text" id="ticket-customer" placeholder="VD: Nguyễn Văn A">
-                <span class="error-message" id="ticket-customer-error"></span>
-              </div>
-              <div>
-                <label for="ticket-phone">Số điện thoại</label>
-                <input type="text" id="ticket-phone" placeholder="VD: 0901234567">
-                <span class="error-message" id="ticket-phone-error"></span>
-              </div>
-              <div>
-                <label for="ticket-pickup">Điểm lên xe</label>
-                <input type="text" id="ticket-pickup" placeholder="VD: Hà Nội">
-                <span class="error-message" id="ticket-pickup-error"></span>
-              </div>
-              <div>
-                <label for="ticket-dropoff">Điểm xuống xe</label>
-                <input type="text" id="ticket-dropoff" placeholder="VD: Nam Định">
-                <span class="error-message" id="ticket-dropoff-error"></span>
-              </div>
-              <div>
-                <label for="ticket-price">Giá vé (₫)</label>
-                <input type="number" id="ticket-price" placeholder="VD: 150000" min="0">
-                <span class="error-message" id="ticket-price-error"></span>
-              </div>
-              <div>
-                <label for="ticket-status">Trạng thái vé</label>
-                <select id="ticket-status">
-                  <option value="booked">Đã đặt</option>
-                  <option value="canceled">Hủy</option>
-                </select>
-                <span class="error-message" id="ticket-status-error"></span>
-              </div>
-              <div>
-                <label for="ticket-time">Thời gian đặt vé</label>
-                <input type="datetime-local" id="ticket-time">
-                <span class="error-message" id="ticket-time-error"></span>
-              </div>
-              <div class="form-buttons">
-                <button type="submit" class="submit-button" id="ticket-submit-button">Thêm vé</button>
-                <button type="button" class="cancel-button" id="ticket-modal-cancel-button">Hủy</button>
-              </div>
+                <div>
+                    <label for="ticket-id">Mã vé</label>
+                    <input type="text" id="ticket-id" placeholder="VD: TK001">
+                    <span class="error-message" id="ticket-id-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-trip-id">Mã chuyến</label>
+                    <input type="text" id="ticket-trip-id" placeholder="VD: CX004">
+                    <span class="error-message" id="ticket-trip-id-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-bus-id">Mã xe / Biển số</label>
+                    <input type="text" id="ticket-bus-id" placeholder="VD: 29B-12345">
+                    <span class="error-message" id="ticket-bus-id-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-seat">Vị trí ghế</label>
+                    <input type="text" id="ticket-seat" placeholder="VD: A12">
+                    <span class="error-message" id="ticket-seat-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-customer">Tên khách hàng</label>
+                    <input type="text" id="ticket-customer" placeholder="VD: Nguyễn Văn A">
+                    <span class="error-message" id="ticket-customer-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-phone">Số điện thoại</label>
+                    <input type="text" id="ticket-phone" placeholder="VD: 0901234567">
+                    <span class="error-message" id="ticket-phone-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-pickup">Điểm lên xe</label>
+                    <input type="text" id="ticket-pickup" placeholder="VD: Hà Nội">
+                    <span class="error-message" id="ticket-pickup-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-dropoff">Điểm xuống xe</label>
+                    <input type="text" id="ticket-dropoff" placeholder="VD: Nam Định">
+                    <span class="error-message" id="ticket-dropoff-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-price">Giá vé (₫)</label>
+                    <input type="number" id="ticket-price" placeholder="VD: 150000" min="0">
+                    <span class="error-message" id="ticket-price-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-status">Trạng thái vé</label>
+                    <select id="ticket-status">
+                        <option value="booked">Đã đặt</option>
+                        <option value="canceled">Hủy</option>
+                    </select>
+                    <span class="error-message" id="ticket-status-error"></span>
+                </div>
+                <div>
+                    <label for="ticket-time">Thời gian đặt vé</label>
+                    <input type="datetime-local" id="ticket-time">
+                    <span class="error-message" id="ticket-time-error"></span>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="submit-button" id="ticket-submit-button">Thêm vé</button>
+                    <button type="button" class="cancel-button" id="ticket-modal-cancel-button">Hủy</button>
+                </div>
             </form>
-          </div>
         </div>
-      </section>
+    </div>
+</section>
       <!-- ================================================================================================== -->
       <!-- Quản lý khách hàng -->
-      <section id="khachhang" class="content-section">
+     <section id="khachhang" class="content-section">
+    <div class="section-header">
         <h2 class="section-title">
-          <i class="fas fa-users"></i> Quản lý khách hàng
+            <i class="fas fa-users"></i> Quản lý khách hàng
         </h2>
-        <div class="content-box">
-          <div class="table-container">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Mã khách hàng</th>
-                  <th>Tên khách hàng</th>
-                  <th>Số điện thoại</th>
-                  <th>Lịch sử đặt vé (Mã vé - Mã chuyến)</th>
-                  <th>Tổng tiền đã chi trả</th>
-                  <th>Điểm lên xe thường dùng</th>
-                  <th>Điểm xuống xe thường dùng</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="customers-table-body"></tbody>
-            </table>
-          </div>
+        <div class="search-bar">
+            <input type="text" id="search-customer-phone" placeholder="Nhập số điện thoại để tìm kiếm">
+            <button class="search-button" id="search-customer-button"><i class="fas fa-search"></i> Tìm kiếm</button>
         </div>
-        <!-- Modal for adding/editing customer -->
-        <div id="add-customer-modal" class="modal-overlay" style="display:none">
-          <div class="modal">
+    </div>
+    <div class="content-box">
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã khách hàng</th>
+                        <th>Tên khách hàng</th>
+                        <th>Số điện thoại</th>
+                        <th>Lịch sử đặt vé (Mã vé - Mã chuyến)</th>
+                        <th>Tổng tiền đã chi trả</th>
+                        <th>Điểm lên xe thường dùng</th>
+                        <th>Điểm xuống xe thường dùng</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="customers-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+    <!-- Modal for adding/editing customer -->
+    <div id="add-customer-modal" class="modal-overlay" style="display:none">
+        <div class="modal">
             <div class="modal-header">
-              <h2 id="customer-modal-title">Thêm khách hàng mới</h2>
-              <button class="modal-close" id="customer-modal-close-button">x</button>
+                <h2 id="customer-modal-title">Thêm khách hàng mới</h2>
+                <button class="modal-close" id="customer-modal-close-button">×</button>
             </div>
             <form id="add-customer-form">
-              <div>
-                <label for="customer-id">Mã khách hàng</label>
-                <input type="text" id="customer-id" placeholder="VD: KH001">
-                <span class="error-message" id="customer-id-error"></span>
-              </div>
-              <div>
-                <label for="customer-name">Tên khách hàng</label>
-                <input type="text" id="customer-name" placeholder="VD: Nguyễn Văn A">
-                <span class="error-message" id="customer-name-error"></span>
-              </div>
-              <div>
-                <label for="customer-phone">Số điện thoại</label>
-                <input type="text" id="customer-phone" placeholder="VD: 0901234567">
-                <span class="error-message" id="customer-phone-error"></span>
-              </div>
-              <div>
-                <label for="customer-email">Email</label>
-                <input type="email" id="customer-email" placeholder="VD: example@gmail.com">
-                <span class="error-message" id="customer-email-error"></span>
-              </div>
-              <div>
-                <label for="customer-address">Địa chỉ</label>
-                <input type="text" id="customer-address" placeholder="VD: 123 Đường Láng, Hà Nội">
-                <span class="error-message" id="customer-address-error"></span>
-              </div>
-              <div class="form-buttons">
-                <button type="submit" class="submit-button" id="customer-submit-button">Thêm khách hàng</button>
-                <button type="button" class="cancel-button" id="customer-modal-cancel-button">Hủy</button>
-              </div>
+                <div>
+                    <label for="customer-id">Mã khách hàng</label>
+                    <input type="text" id="customer-id" placeholder="VD: KH001">
+                    <span class="error-message" id="customer-id-error"></span>
+                </div>
+                <div>
+                    <label for="customer-name">Tên khách hàng</label>
+                    <input type="text" id="customer-name" placeholder="VD: Nguyễn Văn A">
+                    <span class="error-message" id="customer-name-error"></span>
+                </div>
+                <div>
+                    <label for="customer-phone">Số điện thoại</label>
+                    <input type="text" id="customer-phone" placeholder="VD: 0901234567">
+                    <span class="error-message" id="customer-phone-error"></span>
+                </div>
+                <div>
+                    <label for="customer-email">Email</label>
+                    <input type="email" id="customer-email" placeholder="VD: example@gmail.com">
+                    <span class="error-message" id="customer-email-error"></span>
+                </div>
+                <div>
+                    <label for="customer-address">Địa chỉ</label>
+                    <input type="text" id="customer-address" placeholder="VD: 123 Đường Láng, Hà Nội">
+                    <span class="error-message" id="customer-address-error"></span>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="submit-button" id="customer-submit-button">Thêm khách hàng</button>
+                    <button type="button" class="cancel-button" id="customer-modal-cancel-button">Hủy</button>
+                </div>
             </form>
-          </div>
         </div>
-      </section>
+    </div>
+</section>
       <!-- ================================================================================================== -->
       <!-- Quản lý người dùng -->
       <section id="nguoidung" class="content-section">
@@ -565,6 +577,8 @@
   <script src="../../js/auth_managerUser/managerUsers.js"></script>
   <script src="../../js/auth_managerUser/stats.js"></script>
   <script src="../../js/auth_managerUser/managerAdmin.js"></script>
+  <script src="../../js/auth_managerUser/sreach.js"></script>
+  <script src="../../js/auth_managerUser/sreachCus.js"></script>
 </body>
 
 </html>
