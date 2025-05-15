@@ -37,6 +37,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initializeSliders();
+
+    // Add delegated event listener for "Chọn xe" buttons
+    document.addEventListener('click', function (e) {
+        if (e.target.classList.contains('bookTicket-select-btn')) {
+            const tripId = e.target.dataset.tripId;
+            console.log(`Select button clicked for tripId: ${tripId}`);
+            if (typeof selectTrip === 'function') {
+                selectTrip(tripId);
+            } else {
+                console.error('selectTrip function is not defined');
+            }
+        }
+    });
 });
 
 // Initialize a slider (for time or price)
@@ -332,7 +345,10 @@ function saveTrip() {
 // Hiển thị danh sách chuyến xe
 function displayTrips(trips) {
     const tripsContainer = document.querySelector('.trips-container');
-    if (!tripsContainer) return;
+    if (!tripsContainer) {
+        console.error('Không tìm thấy container chuyến xe');
+        return;
+    }
 
     tripsContainer.innerHTML = trips.map(trip => createTripCard(trip)).join('');
 }
