@@ -130,7 +130,7 @@ body {
 }
 
 /* Modal styling */
-.modal-overlay {
+/* .modal-overlay {
     display: none;
     position: fixed;
     top: 0;
@@ -140,9 +140,9 @@ body {
     justify-content: center;
     align-items: center;
     z-index: 1000;
-}
+} */
 
-.modal {
+/* .modal {
     background: white;
     padding: 20px;
     border-radius: 8px;
@@ -156,9 +156,9 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
-}
+} */
 
-.modal-header h2 {
+/* .modal-header h2 {
     margin: 0;
     font-size: 20px;
     color: #333;
@@ -169,9 +169,9 @@ body {
     border: none;
     font-size: 20px;
     cursor: pointer;
-}
+} */
 
-.modal label {
+/* .modal label {
     display: block;
     margin-bottom: 5px;
     font-weight: bold;
@@ -186,7 +186,7 @@ body {
     border: 1px solid #ddd;
     border-radius: 4px;
     box-sizing: border-box;
-}
+} */
 
 .form-buttons {
     display: flex;
