@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 pickup: selectedTrip.route.split(' - ')[0],
                 dropoff: selectedTrip.route.split(' - ')[1],
                 price: selectedTrip.price,
-                status: paymentMethod === 'cash' ? 'pending' : 'paid',
+                status: 'paid',
                 bookingTime: new Date().toISOString().slice(0, 16).replace('T', ' ')
             };
             tickets.push(newTicket);
@@ -265,6 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 phone,
                 bookingHistory: `${ticketIds.join(', ')} - ${selectedTrip.tripId}`,
                 totalSpent: totalPrice,
+                status: 'paid',
                 usualPickup: selectedTrip.route.split(' - ')[0],
                 usualDropoff: selectedTrip.route.split(' - ')[1]
             });
