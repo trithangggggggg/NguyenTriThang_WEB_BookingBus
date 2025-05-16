@@ -154,13 +154,37 @@ body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-/* Tables */
+/* table */
 .table-container {
   overflow-x: auto;
 }
 
 #chuyenxe .table-container {
-  max-height: 400px;
+  max-height: 450px;
+  overflow-y: auto;
+}
+#xe .table-container {
+  max-height: 450px;
+  overflow-y: auto;
+}
+#ve .table-container {
+  max-height: 450px;
+  overflow-y: auto;
+}
+#khachhang .table-container {
+  max-height: 450px;
+  overflow-y: auto;
+}
+#nguoidung .table-container {
+  max-height: 450px;
+  overflow-y: auto;
+}
+#taikhoan .table-container {
+  max-height: 450px;
+  overflow-y: auto;
+}
+#thongke .table-container {
+  max-height: 450px;
   overflow-y: auto;
 }
 
