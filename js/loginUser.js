@@ -1,88 +1,3 @@
-// // ===== ĐĂNG KÝ =====
-// const formRegister = document.getElementById("formRegister");
-// const userName = document.getElementById("userName");
-// const emailRegister = document.getElementById("emailRegister");
-// const passwordRegister = document.getElementById("passwordRegister");
-// const confirmPassword = document.getElementById("confirmPassword");
-
-// const userNameError = document.getElementById("userNameError");
-// const emailRegisterError = document.getElementById("emailRegisterError");
-// const passwordRegisterError = document.getElementById("passwordRegisterError");
-// const confirmError = document.getElementById("confirmError");
-
-// let users = JSON.parse(localStorage.getItem("users")) || [];
-
-// function validateEmail(email) {
-//   const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-//   return regex.test(email);
-// }
-
-// formRegister.addEventListener("submit", (e) => {
-//   e.preventDefault();
-//   let isValid = true;
-
-//   [userNameError, emailRegisterError, passwordRegisterError, confirmError].forEach(err => err.style.display = "none");
-
-//   if (!userName.value.trim()) {
-//     userNameError.textContent = "Vui lòng nhập tên";
-//     userNameError.style.display = "block";
-//     isValid = false;
-//   }
-
-//   if (!emailRegister.value) {
-//     emailRegisterError.textContent = "Vui lòng nhập email";
-//     emailRegisterError.style.display = "block";
-//     isValid = false;
-//   } else if (!validateEmail(emailRegister.value)) {
-//     emailRegisterError.textContent = "Email không đúng định dạng";
-//     emailRegisterError.style.display = "block";
-//     isValid = false;
-//   }
-
-//   if (!passwordRegister.value) {
-//     passwordRegisterError.textContent = "Vui lòng nhập mật khẩu";
-//     passwordRegisterError.style.display = "block";
-//     isValid = false;
-//   } else if (passwordRegister.value.length < 6) {
-//     passwordRegisterError.textContent = "Mật khẩu ít nhất 6 ký tự";
-//     passwordRegisterError.style.display = "block";
-//     isValid = false;
-//   }
-
-//   if (!confirmPassword.value || confirmPassword.value !== passwordRegister.value) {
-//     confirmError.textContent = "Xác nhận mật khẩu không khớp";
-//     confirmError.style.display = "block";
-//     isValid = false;
-//   }
-
-//   if (isValid) {
-//     const isExist = users.some(user => user.email === emailRegister.value);
-//     if (isExist) {
-//       emailRegisterError.textContent = "Email đã tồn tại";
-//       emailRegisterError.style.display = "block";
-//       return;
-//     }
-
-//     const newUser = {
-//       userId: Date.now(),
-//       userName: userName.value.trim(),
-//       email: emailRegister.value,
-//       password: passwordRegister.value, // Ghi chú: nên mã hóa trong thực tế
-//     };
-
-//     users.push(newUser);
-//     localStorage.setItem("users", JSON.stringify(users));
-//     Swal.fire("Thành công!", "Đăng ký thành công!", "success");
-//     formRegister.reset();
-//   }
-// });
-
-// // Xóa lỗi khi người dùng nhập lại
-// [userName, emailRegister, passwordRegister, confirmPassword].forEach(input => {
-//   input.addEventListener("input", () => {
-//     document.getElementById(`${input.id}Error`).style.display = "none";
-//   });
-// });
 
 const formRegister = document.getElementById("formRegister");
 const userName = document.getElementById("userName");
@@ -286,6 +201,7 @@ const foundUser = userLocal.find(user =>
 );
 
 if (foundUser) {
+  localStorage.setItem("currentUser", JSON.stringify(foundUser));
     Swal.fire({
         position: "center",
         icon: "success",
