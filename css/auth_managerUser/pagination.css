@@ -1,0 +1,124 @@
+/* Modal container */
+.modal-user {
+    display: none; /* Ẩn modal mặc định */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Nền mờ */
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal content */
+.modal-content-user {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    width: 100%;
+    max-width: 500px; /* Chiều rộng tối đa */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Modal header */
+.modal-content-user h2 {
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+    color: #333;
+    text-align: center;
+}
+
+/* Form labels */
+.modal-content-user label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* Form inputs */
+.modal-content-user input[type="text"],
+.modal-content-user input[type="email"],
+.modal-content-user input[type="password"],
+.modal-content-user input[type="hidden"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.modal-content-user input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Placeholder text */
+.modal-content-user input::placeholder {
+    color: #aaa;
+}
+
+/* Buttons container */
+.modal-content-user div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Save button */
+.save-button-user {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.save-button-user:hover {
+    background-color: #0056b3;
+}
+
+/* Cancel button */
+.cancel-button-user {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.cancel-button-user:hover {
+    background-color: #c82333;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .modal-content-user {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .modal-content-user h2 {
+        font-size: 1.2rem;
+    }
+
+    .save-button-user,
+    .cancel-button-user {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
