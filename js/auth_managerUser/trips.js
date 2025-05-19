@@ -433,4 +433,12 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+    window.addEventListener('busesUpdated', function () {
+        buses = JSON.parse(localStorage.getItem('buses')) || [];
+        if (modalOverlay.style.display === 'flex') {
+            const currentBusId = document.getElementById('trip-bus-id').value;
+            renderBusOptions(currentBusId);
+        }
+        renderTrips(); // Refresh table to update busCompany
+    });
 });

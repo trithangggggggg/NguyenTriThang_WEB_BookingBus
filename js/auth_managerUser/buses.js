@@ -139,6 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (result.isConfirmed) {
         buses.splice(index, 1);
         localStorage.setItem('buses', JSON.stringify(buses));
+        window.dispatchEvent(new Event('busesUpdated'));
         renderBuses();
         Swal.fire({
           icon: 'success',
@@ -218,6 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     localStorage.setItem('buses', JSON.stringify(buses));
+    window.dispatchEvent(new Event('busesUpdated'));
     renderBuses();
     hideModal();
   });
