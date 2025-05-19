@@ -1,12 +1,6 @@
 // init.js
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Khởi tạo Flatpickr cho trường ngày khởi hành
-    flatpickr('#departure-date', {
-        dateFormat: 'd-m-Y',
-        locale: 'vn',
-        minDate: 'today'
-    });
 
     // Thêm event listener cho nút tìm kiếm (để người dùng chủ động tìm kiếm)
     const searchButton = document.querySelector('.search-btn');
@@ -76,6 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Điền thông tin vào form nếu có lastSearch
     const searchInfo = JSON.parse(localStorage.getItem('lastSearch')) || {};
+    const savedDate = localStorage.getItem('bookTicketDate');
 
     if (searchInfo.departure) {
         const departureSelect = document.getElementById('departure');
@@ -89,16 +84,33 @@ document.addEventListener('DOMContentLoaded', () => {
             destinationSelect.value = searchInfo.destination;
         }
     }
-    if (searchInfo.date) {
+    if (savedDate) {
         const dateInput = document.getElementById('departure-date');
         if (dateInput) {
-            dateInput.value = searchInfo.date;
+            dateInput.value = savedDate;
+            // Cập nhật lại searchInfo với ngày mới
+            searchInfo.date = savedDate;
+            localStorage.setItem('lastSearch', JSON.stringify(searchInfo));
         }
     }
 
     // Không tự động gọi saveTrip() để tránh vòng lặp reload
     // Thay vào đó, có thể gọi filterTrips() để hiển thị danh sách chuyến xe nếu cần
-    if (searchInfo.departure && searchInfo.destination && searchInfo.date && typeof filterTrips === 'function') {
+    if (searchInfo.departure && searchInfo.destination && (searchInfo.date || savedDate) && typeof filterTrips === 'function') {
         filterTrips();
+    }
+});
+document.addEventListener('DOMContentLoaded', function() {
+    const dateInput = document.getElementById('departure-date');
+    // Khi load lại trang, tự động điền lại giá trị ngày nếu có
+    const savedDate = localStorage.getItem('bookTicketDate');
+    if (dateInput && savedDate) {
+        dateInput.value = savedDate;
+    }
+    // Khi người dùng thay đổi ngày, lưu vào localStorage
+    if (dateInput) {
+        dateInput.addEventListener('change', function() {
+            localStorage.setItem('bookTicketDate', dateInput.value);
+        });
     }
 });
