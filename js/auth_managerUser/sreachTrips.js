@@ -21,8 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td>${trip.price}</td>
                 <td>${getStatusText(trip.status)}</td>
                 <td>
-                    <button class="edit-button" data-trip-id="${trip.tripId}">Sửa</button>
-                    <button class="delete-button" data-trip-id="${trip.tripId}">Xóa</button>
+                    <button class="edit-button" data-trip-id="${trip.tripId}"><i class="fas fa-edit"></i></button>
+                    <button class="delete-button" data-trip-id="${trip.tripId}"><i class="fas fa-trash-alt"></i></button>
                 </td>
             `;
             tripsTableBody.appendChild(row);

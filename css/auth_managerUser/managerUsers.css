@@ -103,7 +103,6 @@ body {
 /* Action buttons */
 .actions button {
     padding: 8px 12px;
-    margin: 0 5px;
     border: none;
     border-radius: 4px;
     cursor: pointer;
@@ -112,8 +111,15 @@ body {
 }
 
 .edit-button {
-    background-color: #4caf50;
+    background-color: rgb(76, 175, 80);
     color: white;
+    width: 50px;
+    height: 22px; 
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
 }
 
 .edit-button:hover {
@@ -123,6 +129,12 @@ body {
 .delete-button {
     background-color: #f44336;
     color: white;
+    width: 50px;
+    height: 22px; 
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .delete-button:hover {
@@ -149,6 +161,10 @@ body {
 .cancel-button {
     background-color: #f44336;
     color: white;
+    width: 50px;
+    height: 22px;
+    border-radius: 5px;
+    margin-top: 5px;
 }
 
 .cancel-button:hover {
