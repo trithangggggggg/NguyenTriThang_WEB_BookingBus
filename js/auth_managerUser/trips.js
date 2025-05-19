@@ -1,15 +1,69 @@
+
+
 document.addEventListener('DOMContentLoaded', function () {
     let editIndex = -1; // -1: thêm mới, >=0: chỉnh sửa tại chỉ số
+    let trips = JSON.parse(localStorage.getItem('trips')) || []; // Tải danh sách chuyến xe từ localStorage
 
-    // Hàm render bảng chuyến xe
-    function renderTrips() {
-        let tbody = document.querySelector('#trips-table-body');
-        tbody.innerHTML = '';
-        trips.forEach((trip, index) => {
+    /**
+     * Lấy danh sách chuyến xe từ localStorage
+     * @returns {Array} Mảng các chuyến xe
+     */
+    function getTrips() {
+        const trips = JSON.parse(localStorage.getItem('trips'));
+        if (trips === null) {
+            return [];
+        }
+        return trips;
+    }
+
+    /**
+     * Hiển thị bảng chuyến xe dựa trên kết quả tìm kiếm
+     * @param {string} searchQuery - Mã chuyến cần tìm kiếm
+     */
+    function renderTrips(searchQuery = '') {
+        const trips = getTrips();
+        const tbody = document.querySelector('#trips-table-body');
+        tbody.innerHTML = ''; // Xóa nội dung bảng trước khi hiển thị
+
+        // Nếu không có dữ liệu chuyến xe trong localStorage
+        if (trips.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="8" style="text-align: center; color: #f44336;">
+                        Không có dữ liệu chuyến xe.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        // Lọc danh sách chuyến xe theo mã chuyến
+        let filteredTrips;
+        if (searchQuery) {
+            filteredTrips = trips.filter(function(trip) {
+                return trip.tripId.toLowerCase().includes(searchQuery.toLowerCase());
+            });
+        } else {
+            filteredTrips = trips;
+        }
+
+        // Nếu không tìm thấy chuyến xe khớp với từ khóa
+        if (filteredTrips.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="8" style="text-align: center; color: #f44336;">
+                        Không tìm thấy chuyến xe nào.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        filteredTrips.forEach(function(trip, index) {
             // Lấy thông tin xe từ busId
             const bus = buses.find(b => b.busId === trip.busId);
             let busCompany = bus ? bus.busCompany : '';
-            let row = document.createElement('tr');
+            const row = document.createElement('tr');
             row.setAttribute('data-index', index);
             row.innerHTML = `
                 <td>${trip.tripId}</td>
@@ -21,15 +75,66 @@ document.addEventListener('DOMContentLoaded', function () {
                 <td>
                     <span class="status-badge status-${trip.status}">
                         <i class="${trip.status === 'running' ? 'fas fa-play-circle' : trip.status === 'upcoming' ? 'far fa-clock' : 'fas fa-ban'}"></i>
-                        ${trip.status === 'running' ? 'Chạy' : trip.status === 'upcoming' ? 'Sắp chạy' : 'Hủy'}
+                        ${trip.status === 'running' ? 'Đang chạy' : trip.status === 'upcoming' ? 'Sắp chạy' : 'Đã hủy'}
                     </span>
                 </td>
                 <td class="action-column">
-                    <button class="edit-button" title="Sửa chuyến"><i class="fas fa-edit"></i></button>
-                    <button class="delete-button" title="Xóa chuyến"><i class="fas fa-trash-alt"></i></button>
+                    <button class="edit-button" title="Sửa chuyến xe"><i class="fas fa-edit"></i></button>
+                    <button class="delete-button" title="Xóa chuyến xe"><i class="fas fa-trash-alt"></i></button>
                 </td>
             `;
             tbody.appendChild(row);
+        });
+    }
+
+    // Hàm chuyển đổi mã trạng thái thành văn bản hiển thị
+    function getStatusText(status) {
+        switch (status) {
+            case 'upcoming': return 'Sắp chạy';
+            case 'running': return 'Đang chạy';
+            case 'canceled': return 'Đã hủy';
+            default: return status;
+        }
+    }
+
+    // Chọn các phần tử DOM cho chức năng tìm kiếm
+    const searchInput = document.getElementById('trip-query-input');
+    const searchButton = document.getElementById('trip-search-button');
+
+    // Hiển thị toàn bộ chuyến xe khi tải trang
+    renderTrips();
+
+    // Sự kiện click nút tìm kiếm
+    if (searchButton) {
+        searchButton.addEventListener('click', function() {
+            const searchQuery = searchInput.value.trim();
+            if (!searchQuery) {
+                alert('Vui lòng nhập mã chuyến để tìm kiếm!');
+                searchInput.focus();
+                return;
+            }
+            renderTrips(searchQuery);
+        });
+    }
+
+    // Tìm kiếm theo thời gian thực khi nhập
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const searchQuery = this.value.trim();
+            renderTrips(searchQuery);
+        });
+
+        // Xử lý nhấn Enter trong ô tìm kiếm
+        searchInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                const searchQuery = this.value.trim();
+                if (!searchQuery) {
+                    alert('Vui lòng nhập mã chuyến để tìm kiếm!');
+                    this.focus();
+                    return;
+                }
+                renderTrips(searchQuery);
+            }
         });
     }
 
@@ -37,12 +142,14 @@ document.addEventListener('DOMContentLoaded', function () {
     let pageTitle = document.querySelector('.admin-page-title');
     let sections = document.querySelectorAll('.content-section');
 
+    // Ẩn tất cả các section
     function hideAllSections() {
         for (let i = 0; i < sections.length; i++) {
             sections[i].style.display = 'none';
         }
     }
 
+    // Hiển thị section theo ID
     function showSection(sectionId) {
         hideAllSections();
         let section = document.getElementById(sectionId);
@@ -51,11 +158,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // Cập nhật tiêu đề trang
     function updatePageTitle(menu) {
         let menuText = menu.querySelector('span').innerText;
         pageTitle.innerText = menuText;
     }
 
+    // Thêm sự kiện click cho các mục menu
     for (let i = 0; i < menuItems.length; i++) {
         menuItems[i].onclick = function (event) {
             event.preventDefault();
@@ -65,14 +174,14 @@ document.addEventListener('DOMContentLoaded', function () {
         };
     }
 
+    // Hiển thị section mặc định
     showSection('chuyenxe');
     let defaultMenu = document.querySelector('.menu-item[href="#chuyenxe"]');
     if (defaultMenu) {
         updatePageTitle(defaultMenu);
     }
 
-
-    // Render option xe cho select
+    // Hiển thị danh sách xe trong select
     function renderBusOptions(selectedBusId = '') {
         const select = document.getElementById('trip-bus-id');
         select.innerHTML = '<option value="">-- Chọn xe --</option>';
@@ -85,13 +194,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Khi chọn xe, tự động điền số ghế
+    // Tự động điền số ghế khi chọn xe
     document.getElementById('trip-bus-id').addEventListener('change', function () {
         const selectedBus = buses.find(bus => bus.busId === this.value);
         document.getElementById('trip-seats').value = selectedBus ? selectedBus.seats : '';
     });
 
-    // Modal logic
+    // Logic cho modal
     let addTripButton = document.getElementById('trip-add-trip-button');
     let modalOverlay = document.getElementById('add-trip-modal');
     let modalTitle = document.getElementById('modal-title');
@@ -100,11 +209,13 @@ document.addEventListener('DOMContentLoaded', function () {
     let cancelButton = document.getElementById('trip-modal-cancel-button');
     let addTripForm = document.getElementById('add-trip-form');
 
+    // Hiển thị modal
     function showModal(selectedBusId = '') {
         modalOverlay.style.display = 'flex';
         renderBusOptions(selectedBusId);
     }
 
+    // Ẩn modal
     function hideModal() {
         modalOverlay.style.display = 'none';
         addTripForm.reset();
@@ -115,12 +226,13 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('trip-seats').value = '';
     }
 
+    // Xóa thông báo lỗi
     function clearErrorMessages() {
         const errorMessages = document.querySelectorAll('.trip-error-message');
         errorMessages.forEach(error => error.textContent = '');
     }
 
-    // Validate form và mã chuyến không trùng
+    // Kiểm tra form và mã chuyến không trùng
     function validateForm() {
         let isValid = true;
         clearErrorMessages();
@@ -145,7 +257,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // Validate định dạng ngày giờ YYYY-MM-DD HH:mm
+        // Kiểm tra định dạng ngày giờ YYYY-MM-DD HH:mm
         const departureTimeInput = document.getElementById('trip-departure-time');
         const departureTimeError = document.getElementById('trip-departure-time-error');
         const departureTimeValue = departureTimeInput.value.trim();
@@ -172,7 +284,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // Validate mã chuyến không trùng khi thêm mới
+        // Kiểm tra mã chuyến không trùng khi thêm mới
         const tripIdInput = document.getElementById('trip-id');
         const tripIdError = document.getElementById('trip-id-error');
         const tripIdValue = tripIdInput.value.trim();
@@ -188,6 +300,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return isValid;
     }
 
+    // Sự kiện khi nhấn nút thêm chuyến xe
     addTripButton.onclick = function () {
         modalTitle.textContent = 'Thêm chuyến xe mới';
         submitButton.textContent = 'Thêm chuyến';
@@ -198,10 +311,12 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('trip-seats').value = '';
     };
 
+    // Đóng modal khi nhấn nút đóng
     closeButton.onclick = function () {
         hideModal();
     };
 
+    // Đóng modal khi nhấn nút hủy
     cancelButton.onclick = function () {
         hideModal();
     };
@@ -217,6 +332,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Xử lý gửi form
     addTripForm.onsubmit = function (event) {
         event.preventDefault();
 
@@ -260,8 +376,10 @@ document.addEventListener('DOMContentLoaded', function () {
         const index = parseInt(row.getAttribute('data-index'));
 
         if (target.classList.contains('edit-button')) {
+            console.log('Nút sửa được nhấn');
             editTrip(index);
         } else if (target.classList.contains('delete-button')) {
+            console.log('Nút xóa được nhấn');
             deleteTrip(index);
         }
     });
@@ -315,7 +433,4 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
-
-    // Gọi render lần đầu
-    renderTrips();
 });
