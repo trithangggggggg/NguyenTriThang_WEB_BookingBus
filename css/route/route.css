@@ -452,3 +452,66 @@
     margin-top: 10px;
   }
 }
+
+/* Floating buttons container */
+.floating-buttons {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  /* Positioned on the right side */
+  transform: translateY(-50%);
+  /* Vertically centered */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+/* Style for each floating button */
+.floating-btn {
+  width: 40px;
+  /* Smaller size */
+  height: 40px;
+  /* Smaller size */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #00AEEF;
+  /* Light blue background matching the screenshot */
+  color: white;
+  /* White icon color */
+  font-size: 18px;
+  /* Smaller icon size */
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+  position: relative;
+  /* Needed for tooltip positioning */
+}
+
+.floating-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Tooltip for all buttons */
+.floating-btn .tooltip {
+  visibility: hidden;
+  position: absolute;
+  right: 50px;
+  /* Adjusted for right-side positioning */
+  background-color: #00AEEF;
+  /* Matching light blue */
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  /* Smaller tooltip font */
+  white-space: nowrap;
+  z-index: 1001;
+  /* Ensure tooltip is above other elements */
+}
+
+.floating-btn:hover .tooltip {
+  visibility: visible;
+}
