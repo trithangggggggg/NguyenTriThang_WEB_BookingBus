@@ -23,8 +23,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 <td>${user.email || "N/A"}</td>
                 <td>********</td>
                 <td class="actions">
-                    <button class="edit-button" onclick="openEditModal(${user.userId})">Sửa</button>
-                    <button class="delete-button" onclick="deleteUser(${user.userId})">Xóa</button>
+                    <button class="edit-button" onclick="openEditModal(${user.userId})"><i class="fas fa-edit"></i></button>
+                    <button class="delete-button" onclick="deleteUser(${user.userId})"><i class="fas fa-trash-alt"></i></button>
                 </td>
             `;
             tableBody.appendChild(row);
